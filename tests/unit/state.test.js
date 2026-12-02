@@ -86,9 +86,9 @@ test("the undo step for Clear survives a reload", () => {
 
 test("gifts and vibration are kept; removed features are dropped", () => {
   const base = Object.assign({}, BASE, { gift: null, buzz: true });
-  const out = S.clean({ gift: 20, badges: { first: 1763800000000 }, stats: { solves: 31 }, calm: true, marks: true, remind: true, buzz: false, theme: "dark" }, base, SKINS);
+  const out = S.clean({ gift: 20, badges: { first: 1763800000000 }, stats: { solves: 31 }, calm: true, marks: true, remind: true, meows: false, buzz: false, theme: "dark" }, base, SKINS);
   assert.equal(out.gift, 20);
-  for (const gone of ["badges", "stats", "calm", "marks", "remind"]) assert.equal(gone in out, false, gone);
+  for (const gone of ["badges", "stats", "calm", "marks", "remind", "meows"]) assert.equal(gone in out, false, gone);
   assert.equal(out.buzz, false);
   assert.equal(out.theme, "dark");
   // The old "remind" never turns the new daily reminder on; "reminder" is kept as a true or false.

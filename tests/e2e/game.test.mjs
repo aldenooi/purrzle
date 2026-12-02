@@ -180,7 +180,7 @@ test("the daily reminder stays off when the phone says no", async t => {
   await page.waitForFunction(() => /phone's Settings/.test(document.body.textContent));
 });
 
-test("Settings switches turn sound, music and meows off and back on", async t => {
+test("Settings switches turn music and sounds off and back on, and each has a name", async t => {
   const page = await open(t, Object.assign({}, PLAYER, { music: 55, sound: 70 }));
   await page.click("#t-settings");
   // Saves are batched, so wait for the stored value.
@@ -190,9 +190,13 @@ test("Settings switches turn sound, music and meows off and back on", async t =>
   await stored("music", 0);
   await page.click("#s-music");
   await stored("music", 55); // back at the level it had
-  await page.click("#s-meows");
-  assert.equal(await page.getAttribute("#s-meows", "aria-checked"), "false");
-  await stored("meows", false);
+  await page.click("#s-sound");
+  assert.equal(await page.getAttribute("#s-sound", "aria-checked"), "false");
+  await stored("sound", 0);
+  // Meows follow the Sounds switch; there is no separate one.
+  assert.equal(await page.$("#s-meows"), null);
+  const names = await page.$$eval(".set-tile:not([hidden]) .set-name", els => els.map(e => e.textContent));
+  assert.deepEqual(names, ["Music", "Sounds"]);
 });
 
 test("a damaged save keeps what is still good and the game still starts", async t => {

@@ -58,7 +58,8 @@ var PurrzleState = (function () {
     for (k in raw) if (!(k in base)) out[k] = raw[k];
     // Features that were taken out (Trophies, the old reminder, marks and reduce motion): drop what they saved.
     // The daily reminder came back as "reminder", so an old "remind" never turns it on by itself.
-    ["badges", "stats", "calm", "marks", "remind"].forEach(function (f) { delete out[f]; });
+    // Meows now follow the Sounds switch, so their own switch's setting goes too.
+    ["badges", "stats", "calm", "marks", "remind", "meows"].forEach(function (f) { delete out[f]; });
     out.best = counts(raw.best, levelKey, 1, 3);
     out.daily = counts(raw.daily, levelKey, 1, 3);
     out.times = counts(raw.times, timeKey, 1, 86400 * 365);
@@ -76,7 +77,7 @@ var PurrzleState = (function () {
     // Gifts every 10 levels: gift stays null when missing so the game can work it out.
     out.gift = raw.gift == null ? null : int(raw.gift, 0, 1e9, null);
     if (typeof raw.theme === "string") out.theme = raw.theme;
-    ["noAds", "plus", "tutDone", "buzz", "meows", "reminder"].forEach(function (f) { if (f in raw) out[f] = !!raw[f]; });
+    ["noAds", "plus", "tutDone", "buzz", "reminder"].forEach(function (f) { if (f in raw) out[f] = !!raw[f]; });
     out.play = cleanPlay(raw.play);
     var free = obj(raw.free);
     if (free) out.free = { day: int(free.day, 0, 99991231, 0), n: int(free.n, 0, 1000, 0) };

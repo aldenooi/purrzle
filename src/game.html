@@ -377,11 +377,13 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 .set-x { width: 40px; height: 40px; border-radius: 50%; background: rgb(0 0 0 / .18); box-shadow: inset 0 2px 3px rgb(0 0 0 / .2); }
 .set-x svg { stroke: #fff; }
 
-/* Settings: a row of icon tiles with ON/OFF switches, then big rounded buttons, then small links and the version. */
+/* Settings: a row of icon tiles (icon, a small name, an ON/OFF switch), then big rounded buttons, then small links and the version. */
 .set-tiles { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
 .set-tile { display: grid; justify-items: center; gap: 10px; padding: 14px 6px 12px; border: 0; border-radius: 18px; cursor: pointer; color: var(--accent);
   background: var(--cell); box-shadow: inset 0 0 0 2px var(--line), inset 0 -4px 0 var(--line); transition: transform .08s; -webkit-tap-highlight-color: transparent; }
 .set-tile:active { transform: translateY(2px); }
+.set-name { font: 700 .74rem/1 var(--font-ui); color: var(--ink); margin: -4px 0 -2px; white-space: nowrap; }
+.set-tile[aria-checked="false"] .set-name { color: var(--muted); }
 .set-tile svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .set-tile svg .fill { fill: currentColor; }
 .set-tile svg .eye { fill: var(--cell); stroke: none; }
@@ -405,13 +407,6 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
   .tg { height: 24px; } .tg b { font-size: .68rem; line-height: 24px; } .tg-on { left: 6px; } .tg-off { right: 5px; }
   .tg i { top: 3px; right: 3px; width: 18px; height: 18px; } .set-tile[aria-checked="false"] .tg i { right: calc(100% - 21px); }
 }
-/* Five switches (the phone app with Vibration and Daily reminder): tighter tiles and slimmer switches,
-   and on small phones the switch alone (color and knob side still say on or off). */
-.set-tiles.five { gap: 6px; } .set-tiles.five .set-tile { padding: 12px 3px 10px; }
-.set-tiles.five .tg { height: 24px; } .set-tiles.five .tg b { font-size: .68rem; line-height: 24px; }
-.set-tiles.five .tg-on { left: 7px; } .set-tiles.five .tg-off { right: 5px; }
-.set-tiles.five .tg i { top: 3px; right: 3px; width: 18px; height: 18px; } .set-tiles.five .set-tile[aria-checked="false"] .tg i { right: calc(100% - 21px); }
-@media (max-width: 374px) { .set-tiles.five .tg b { display: none !important; } .set-tiles.five .tg { max-width: 44px; } }
 .set-big { width: 100%; padding: 15px 16px; border-radius: 999px; cursor: pointer; background: var(--surface); color: var(--acc-dk);
   border: 2.5px solid var(--accent); box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 55%, var(--surface)); font: 800 1.2rem/1 var(--font-display); transition: transform .08s, box-shadow .08s; }
 .set-big:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 55%, var(--surface)); }
@@ -2060,11 +2055,10 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
     <h3 class="set-head" aria-level="2"><span id="sheet-title">Settings</span><button class="round set-x" id="sheet-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
     <div class="set-tiles">
-      <button class="set-tile" id="s-music" type="button" role="switch" aria-checked="true" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none"/><circle cx="6.5" cy="18" r="2.6" class="fill"/><circle cx="17.5" cy="16" r="2.6" class="fill"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
-      <button class="set-tile" id="s-sound" type="button" role="switch" aria-checked="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5L12 5v14l-4.5-4H4z" class="fill"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" fill="none"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
-      <button class="set-tile" id="s-meows" type="button" role="switch" aria-checked="true" aria-label="Meows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 19.5c-.8-3-.4-6.1 1-8.2L3.2 5l4 3a7.4 7.4 0 0 1 3.8 0l4-3-.4 6.3c1.4 2.1 1.8 5.2 1 8.2z" class="fill"/><circle cx="6.9" cy="14.2" r="1.15" class="eye"/><circle cx="11.3" cy="14.2" r="1.15" class="eye"/><path d="M19 10.6a3.4 3.4 0 0 1 0 4.8M21.3 8.5a6.4 6.4 0 0 1 0 9" fill="none"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
-      <button class="set-tile" id="s-buzz" type="button" role="switch" aria-checked="true" aria-label="Vibration" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="3" width="9" height="18" rx="2.2" fill="none"/><path d="M3.5 9v6M20.5 9v6" fill="none"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
-      <button class="set-tile" id="s-remind" type="button" role="switch" aria-checked="false" aria-label="Daily reminder" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" class="fill"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
+      <button class="set-tile" id="s-music" type="button" role="switch" aria-checked="true" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none"/><circle cx="6.5" cy="18" r="2.6" class="fill"/><circle cx="17.5" cy="16" r="2.6" class="fill"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="set-name" aria-hidden="true">Music</span><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
+      <button class="set-tile" id="s-sound" type="button" role="switch" aria-checked="true" aria-label="Sounds and meows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5L12 5v14l-4.5-4H4z" class="fill"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" fill="none"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="set-name" aria-hidden="true">Sounds</span><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
+      <button class="set-tile" id="s-buzz" type="button" role="switch" aria-checked="true" aria-label="Vibration" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="3" width="9" height="18" rx="2.2" fill="none"/><path d="M3.5 9v6M20.5 9v6" fill="none"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="set-name" aria-hidden="true">Vibrate</span><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
+      <button class="set-tile" id="s-remind" type="button" role="switch" aria-checked="false" aria-label="Daily reminder" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" class="fill"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="set-name" aria-hidden="true">Reminder</span><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
     </div>
     <button class="set-big" id="s-how" type="button">How to play</button>
     <button class="set-big" id="s-privacy" type="button" hidden>Privacy choices</button>
@@ -2126,7 +2120,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   var WEB = !NATIVE && !PORTAL;
   function plugin(name) { return NATIVE && Cap.registerPlugin ? Cap.registerPlugin(name) : null; }
   var save = { best: {}, times: {}, wallet: 0, owned: ["cozy"], skin: "cozy", play: null, daily: {}, noAds: false, wins: 0, music: 40, sound: 70, theme: "light",
-    gift: null, buzz: true, meows: true };
+    gift: null, buzz: true };
   var play = null, cells = [], marks = [], tick = null, toastT = null;
 
   function load() {
@@ -2305,7 +2299,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   var VOL = { music: 40, sound: 70 };
   function paintTile(id, on) { $(id).setAttribute("aria-checked", on ? "true" : "false"); }
   function paintSettings() {
-    paintTile("s-music", save.music > 0); paintTile("s-sound", save.sound > 0); paintTile("s-meows", save.meows !== false); paintBuzz(); paintRemind();
+    paintTile("s-music", save.music > 0); paintTile("s-sound", save.sound > 0); paintBuzz(); paintRemind();
   }
   function openSheet() {
     ["music", "sound"].forEach(function (k) { if (save[k] > 0) VOL[k] = save[k]; });
@@ -2321,7 +2315,6 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       if (k === "sound") Audio.sfx("tap");
     };
   });
-  $("s-meows").onclick = function () { save.meows = save.meows === false; persist(); paintSettings(); Audio.sfx("hint"); };
   // Home's button carries on with the puzzle in hand, unless it's an old level that was only opened and left untouched.
   function playOn() { return !!(play && !play.done && !play.daily && (play.level === nextLevel() || started(play))); }
   $("h-play").onclick = function () { if (playOn()) resumeLevel(); else startLevel(nextLevel()); };
@@ -3185,7 +3178,6 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   }
   function paintRemind() {
     $("s-remind").hidden = !Notes;
-    $("s-remind").parentNode.classList.toggle("five", !!Notes && !$("s-buzz").hidden);
     paintTile("s-remind", !!save.reminder);
   }
   $("s-remind").onclick = function () {
@@ -3483,7 +3475,6 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     // A little synthesized meow: a buzzy voice through two mouth-shaped filters that open ("eee-aa") and
     // close ("-ow") while the pitch rises and falls. mood: "happy", "ask" (rises like a question), "grumpy".
     function meow(t, pitch, len, vol, mood) {
-      if (save.meows === false) return; // Settings > Meows
       pitch *= .94 + Math.random() * .12;
       var o = ctx.createOscillator(), g = ctx.createGain(), f1 = ctx.createBiquadFilter(), f2 = ctx.createBiquadFilter(), g2 = ctx.createGain();
       var lfo = ctx.createOscillator(), lg = ctx.createGain(), fr = o.frequency;
@@ -3549,7 +3540,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       }
     };
     function sfx(name, arg) {
-      if (!save.sound || !SFX[name] || (save.meows === false && /meow/.test(name)) || !ensure()) return;
+      if (!save.sound || !SFX[name] || !ensure()) return;
       SFX[name](ctx.currentTime + .01, arg);
     }
     // Music: "Rainy window", a slow piano loop (Dmaj9, Bm9, Gmaj9, Asus/A) of broken chords in 8ths, with a
