@@ -31,7 +31,7 @@ The repo root has `codemagic.yaml` with an "iOS TestFlight" workflow.
   4. In Play Console, create the app Purrzle (package `com.alden.purrzle`), go to Testing > Internal testing, and upload the `.aab`.
 
 ## Ads (Google AdMob)
-- Full-screen ad after every win from the third win on, plus optional reward videos (+3 bonus stars, free stars in the shop). Players with Purrzle Plus or Remove ads see no full-screen ads. Every 6th ad is followed by the Plus offer.
+- Full-screen ad after every win from the third win on, plus optional reward videos (+3 bonus stars, free stars in the shop).
 - On launch the app shows Google's consent form where the law needs it (Europe, UK), then Apple's "Allow tracking?" prompt on iPhone, then starts ads.
 - Test builds (the GitHub APK, simulator) always show Google's test ads; store builds (Play bundle, TestFlight) show real ads. Never tap real ads on your own phone. The IDs live in three places:
   1. `src/game.html`: `AD_UNITS` (interstitial and rewarded ad unit IDs for Android and iOS), then run `python3 build.py`.
@@ -39,25 +39,5 @@ The repo root has `codemagic.yaml` with an "iOS TestFlight" workflow.
   3. `ios/App/App/Info.plist`: `GADApplicationIdentifier` (iOS app ID, has a `~`).
 - Privacy policy: `privacy.html` at the repo root, published with the web app.
 
-## Purchases: Purrzle Plus and Remove ads (RevenueCat)
-The app sells a subscription, Purrzle Plus (no ads + every theme), in weekly, monthly and yearly plans, and a one-time Remove ads purchase. RevenueCat checks receipts and renewals (free until $2,500 a month in revenue). Until its API keys are in `src/game.html`, no purchase buttons show.
-
-Suggested prices: Plus $2.99/week, $5.99/month, $29.99/year; Remove ads $3.99.
-
-1. **App Store Connect** (Purrzle app > Monetization):
-   - Sign the Paid Apps agreement and add bank and tax details (Business section).
-   - Subscriptions: create a group "Purrzle Plus" with three auto-renewable subscriptions: `purrzle_plus_weekly`, `purrzle_plus_monthly`, `purrzle_plus_yearly`. Give each a price, a display name and a review screenshot (the Plus screen).
-   - In-App Purchases: create a non-consumable `purrzle_remove_ads`.
-   - Add the standard Apple Terms of Use (EULA) link to the app description, as Apple requires for subscriptions.
-2. **Google Play Console** (Purrzle > Monetize with Play):
-   - Set up a payments profile.
-   - Subscriptions: create `purrzle_plus` with three base plans: `weekly`, `monthly`, `yearly` (auto-renewing).
-   - In-app products: create `purrzle_remove_ads`.
-   - Google Play only lists products after an app build that includes billing has been uploaded (Internal testing is enough).
-3. **RevenueCat** (app.revenuecat.com):
-   - Create a project with an App Store app (bundle id `com.alden.purrzle`, plus an App Store Connect in-app purchase key) and a Play Store app (package `com.alden.purrzle`, plus a Google service account JSON). RevenueCat walks you through both.
-   - Products: import the products above.
-   - Entitlements: `plus` (attach the three Plus subscriptions) and `no_ads` (attach only Remove ads; Plus already removes ads).
-   - Offerings: make the default (current) offering with packages Weekly, Monthly, Annual (the Plus subscriptions) and a custom package with identifier `remove_ads`.
-   - API keys: copy the public iOS key (`appl_...`) and Android key (`goog_...`) into `RC_KEYS` in `src/game.html`, then run `python3 build.py` and `npx cap sync`.
-4. Test with a Sandbox account (iOS, TestFlight) and a license tester (Play Console > Settings > License testing). Test purchases are free.
+## Purchases
+This version has no in-app purchases. The earlier Purrzle Plus and Remove ads code (RevenueCat) was removed after App Review flagged it as hidden under Guideline 5.6. If purchases come back, add them in a new version, make them visible to reviewers, and list them in the review notes.
