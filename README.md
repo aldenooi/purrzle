@@ -2,7 +2,7 @@
 
 A cozy cat logic puzzle for phones: fill the grid with sun and moon cats so every row and column balances. Unlimited levels, 1-3 stars per level based on solve time, and Mystery Boxes bought with stars that hold 22 collectible cat looks in four rarities (odds shown in the shop).
 
-Every 10 levels a gift of bonus stars waits on the map (bigger at 50 and 100). A finished row or column gives a golden shimmer, and the phone vibrates on taps, mistakes and wins (Settings > Vibration).
+Every 10 levels a gift of bonus stars waits on the map (bigger at 50 and 100). A finished row or column gives a golden shimmer, and the phone vibrates on taps, mistakes and wins (Settings > Vibration). In the phone app, an optional daily reminder (Settings > bell, off by default) sends one gentle note at 9 AM, varied by what is waiting in your game (`src/reminders.js`).
 
 - `src/core.js`: puzzle generator, solver and rule checker (plain JavaScript).
 - `src/game.html`: the game screen.

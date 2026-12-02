@@ -91,6 +91,10 @@ test("gifts and vibration are kept; removed features are dropped", () => {
   for (const gone of ["badges", "stats", "calm", "marks", "remind"]) assert.equal(gone in out, false, gone);
   assert.equal(out.buzz, false);
   assert.equal(out.theme, "dark");
+  // The old "remind" never turns the new daily reminder on; "reminder" is kept as a true or false.
+  assert.equal("reminder" in out, false);
+  assert.equal(S.clean({ reminder: 1 }, base, SKINS).reminder, true);
+  assert.equal(S.clean({ reminder: false }, base, SKINS).reminder, false);
   const fresh = S.clean({ best: { 1: 3 } }, base, SKINS);
   assert.equal(fresh.gift, null);
   assert.equal(fresh.buzz, true);

@@ -405,6 +405,13 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
   .tg { height: 24px; } .tg b { font-size: .68rem; line-height: 24px; } .tg-on { left: 6px; } .tg-off { right: 5px; }
   .tg i { top: 3px; right: 3px; width: 18px; height: 18px; } .set-tile[aria-checked="false"] .tg i { right: calc(100% - 21px); }
 }
+/* Five switches (the phone app with Vibration and Daily reminder): tighter tiles and slimmer switches,
+   and on small phones the switch alone (color and knob side still say on or off). */
+.set-tiles.five { gap: 6px; } .set-tiles.five .set-tile { padding: 12px 3px 10px; }
+.set-tiles.five .tg { height: 24px; } .set-tiles.five .tg b { font-size: .68rem; line-height: 24px; }
+.set-tiles.five .tg-on { left: 7px; } .set-tiles.five .tg-off { right: 5px; }
+.set-tiles.five .tg i { top: 3px; right: 3px; width: 18px; height: 18px; } .set-tiles.five .set-tile[aria-checked="false"] .tg i { right: calc(100% - 21px); }
+@media (max-width: 374px) { .set-tiles.five .tg b { display: none !important; } .set-tiles.five .tg { max-width: 44px; } }
 .set-big { width: 100%; padding: 15px 16px; border-radius: 999px; cursor: pointer; background: var(--surface); color: var(--acc-dk);
   border: 2.5px solid var(--accent); box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 55%, var(--surface)); font: 800 1.2rem/1 var(--font-display); transition: transform .08s, box-shadow .08s; }
 .set-big:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 55%, var(--surface)); }
@@ -2057,6 +2064,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       <button class="set-tile" id="s-sound" type="button" role="switch" aria-checked="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5L12 5v14l-4.5-4H4z" class="fill"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" fill="none"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
       <button class="set-tile" id="s-meows" type="button" role="switch" aria-checked="true" aria-label="Meows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 19.5c-.8-3-.4-6.1 1-8.2L3.2 5l4 3a7.4 7.4 0 0 1 3.8 0l4-3-.4 6.3c1.4 2.1 1.8 5.2 1 8.2z" class="fill"/><circle cx="6.9" cy="14.2" r="1.15" class="eye"/><circle cx="11.3" cy="14.2" r="1.15" class="eye"/><path d="M19 10.6a3.4 3.4 0 0 1 0 4.8M21.3 8.5a6.4 6.4 0 0 1 0 9" fill="none"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
       <button class="set-tile" id="s-buzz" type="button" role="switch" aria-checked="true" aria-label="Vibration" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="3" width="9" height="18" rx="2.2" fill="none"/><path d="M3.5 9v6M20.5 9v6" fill="none"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
+      <button class="set-tile" id="s-remind" type="button" role="switch" aria-checked="false" aria-label="Daily reminder" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" class="fill"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
     </div>
     <button class="set-big" id="s-how" type="button">How to play</button>
     <button class="set-big" id="s-privacy" type="button" hidden>Privacy choices</button>
@@ -2071,6 +2079,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
 <script>
 /*CORE*/
 /*STATE*/
+/*REMIND*/
 </script>
 <script>
 (function () {
@@ -2296,7 +2305,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   var VOL = { music: 40, sound: 70 };
   function paintTile(id, on) { $(id).setAttribute("aria-checked", on ? "true" : "false"); }
   function paintSettings() {
-    paintTile("s-music", save.music > 0); paintTile("s-sound", save.sound > 0); paintTile("s-meows", save.meows !== false); paintBuzz();
+    paintTile("s-music", save.music > 0); paintTile("s-sound", save.sound > 0); paintTile("s-meows", save.meows !== false); paintBuzz(); paintRemind();
   }
   function openSheet() {
     ["music", "sound"].forEach(function (k) { if (save[k] > 0) VOL[k] = save[k]; });
@@ -2803,7 +2812,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     }
     play.result = { got: got, gain: gain, prev: prev, best: oldBest || 0, gift: gift, adv: !play.daily && !prev };
     Haptic.go("win");
-    persist(true);
+    persist(true); if (save.reminder) scheduleReminders();
     // Let the finished board sit for a moment: the cats do a little wave, then the results come in.
     // A tap on the board skips the wait.
     var mine = play;
@@ -3148,11 +3157,46 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     });
   };
 
-  /* ---------- old reminders ----------
-     Earlier versions could schedule a morning notification (id 1) or a streak one (id 2).
-     The reminder is gone, so cancel any that are still set on the phone. */
-  var Notes = plugin("LocalNotifications");
-  function clearReminders() { if (Notes) Notes.cancel({ notifications: [{ id: 1 }, { id: 2 }] }).catch(function () {}); }
+  /* ---------- daily reminder (phone app only) ----------
+     Off until the player turns it on in Settings. A week of morning notifications is scheduled ahead
+     (src/reminders.js picks the messages) and rescheduled whenever the game starts, goes to the background
+     or a level is won, so each one still matches the game. If the game isn't opened for a week they run
+     out and nothing more is sent. */
+  var Notes = plugin("LocalNotifications"), R = PurrzleReminders;
+  function reminderInfo() {
+    var n = nextLevel(), q = playOn() && started(play) ? play : save.parked && started(save.parked) && save.parked.level === n ? save.parked : null, u = null;
+    if (q) {
+      var open = 0, filled = 0;
+      for (var i = 0; i < q.board.length; i++) if (q.givens[i] === -1) { open++; if (q.board[i] !== -1) filled++; }
+      u = { level: q.level, half: open > 0 && filled * 2 >= open };
+    }
+    return { level: n, unfinished: u, giftLeft: GIFT_EVERY - (n - 1 - save.gift), boxReady: save.wallet >= BOX.price && missing().length > 0 };
+  }
+  function scheduleReminders() {
+    if (!Notes) return;
+    var old = R.ids.concat([2]).filter(function (id, i, a) { return a.indexOf(id) === i; }).map(function (id) { return { id: id }; });
+    Notes.cancel({ notifications: old }).catch(function () {}).then(function () {
+      if (!save.reminder) return;
+      var list = R.plan(reminderInfo(), new Date()).map(function (m) {
+        return { id: m.id, title: m.title, body: m.body, schedule: { at: m.at, allowWhileIdle: true } };
+      });
+      return Notes.schedule({ notifications: list });
+    }).catch(function () {});
+  }
+  function paintRemind() {
+    $("s-remind").hidden = !Notes;
+    $("s-remind").parentNode.classList.toggle("five", !!Notes && !$("s-buzz").hidden);
+    paintTile("s-remind", !!save.reminder);
+  }
+  $("s-remind").onclick = function () {
+    Audio.sfx("hint");
+    if (save.reminder) { save.reminder = false; persist(); paintSettings(); scheduleReminders(); toast("Daily reminder off"); return; }
+    Notes.requestPermissions().then(function (r) {
+      save.reminder = r.display === "granted"; persist(); paintSettings(); scheduleReminders();
+      toast(save.reminder ? "Daily reminder on: 9 AM" : "Allow notifications for Purrzle in your phone's Settings");
+    }).catch(function () {});
+  };
+  document.addEventListener("visibilitychange", function () { if (document.hidden && booted && save.reminder) scheduleReminders(); });
   // Bigger text: on iPhone and iPad the system text size (Dynamic Type) reaches the page through
   // -apple-system-body. Everything sized in rem grows with it, up to 25% so the board still fits.
   function textSize() {
@@ -3692,7 +3736,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     buildTiles();
     applySkin(); textSize();
     document.body.classList.toggle("native", NATIVE); document.body.classList.toggle("portal", PORTAL); document.body.classList.toggle("web", WEB);
-    paintBuzz(); clearReminders();
+    paintBuzz(); scheduleReminders();
     var screen = data && data.screen;
     if (screen === "game" && play) resumeLevel(); else show(screen || "home");
     var splash = $("splash");

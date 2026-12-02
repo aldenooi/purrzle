@@ -1,7 +1,7 @@
 # Builds artifact.html (Claude preview fragment) and index.html (installable PWA) from src/.
 import pathlib, base64
 root = pathlib.Path(__file__).parent
-game = (root / "src/game.html").read_text().replace("/*CORE*/", (root / "src/core.js").read_text()).replace("/*STATE*/", (root / "src/state.js").read_text())
+game = (root / "src/game.html").read_text().replace("/*CORE*/", (root / "src/core.js").read_text()).replace("/*STATE*/", (root / "src/state.js").read_text()).replace("/*REMIND*/", (root / "src/reminders.js").read_text())
 # The two cat pieces are painted images, inlined so the game stays one offline file.
 for kind in ("sun", "moon"):
     game = game.replace("/*CAT_" + kind.upper() + "*/", "data:image/webp;base64," + base64.b64encode((root / f"src/cat-{kind}.webp").read_bytes()).decode())

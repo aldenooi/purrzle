@@ -16,9 +16,11 @@ after(async () => { await server.close(); await browser.close(); });
 const PLAYER = { best: { 1: 3, 2: 2 }, times: { 1: 20, 2: 70 }, wallet: 5, owned: ["cozy"], skin: "cozy", tutDone: true, music: 0, sound: 0, wins: 2 };
 // A page with `save` in storage (a string is stored as is). Fails the test on any script error.
 async function open(t, save, opts = {}) {
-  const ctx = await browser.newContext(Object.assign({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", reducedMotion: "reduce" }, opts));
+  const { init, initArg, ...ctxOpts } = opts;
+  const ctx = await browser.newContext(Object.assign({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", reducedMotion: "reduce" }, ctxOpts));
   if (save !== undefined) await ctx.addInitScript(s => { if (!sessionStorage.seeded) { localStorage.setItem("tango:v2", s); sessionStorage.seeded = 1; } },
     typeof save === "string" ? save : JSON.stringify(save));
+  if (opts.init) await ctx.addInitScript(opts.init, opts.initArg);
   const page = await ctx.newPage(), errors = [];
   page.on("pageerror", e => errors.push(String(e)));
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
@@ -110,11 +112,72 @@ test("solving a level opens the results with the next level focused", async t =>
   assert.ok(saved >= 1);
 });
 
-test("Settings has no reminder, marks or reduce motion, and home has no trophies", async t => {
+test("Settings has no marks or reduce motion, and home has no trophies", async t => {
   const page = await open(t, PLAYER);
-  for (const id of ["t-trophies", "board-sheet", "s-remind", "s-marks", "s-calm", "win-badges"]) assert.equal(await page.$("#" + id), null, id);
+  for (const id of ["t-trophies", "board-sheet", "s-marks", "s-calm", "win-badges"]) assert.equal(await page.$("#" + id), null, id);
   await page.click("#t-settings");
   assert.equal(await page.isVisible("#s-how"), true);
+  // The daily reminder is only in the phone app.
+  assert.equal(await page.isVisible("#s-remind"), false);
+});
+
+// A stand-in for the phone app: every native add-on answers, and the notifications one records what it is asked.
+function fakePhone(granted) {
+  window.__notes = { scheduled: [], cancels: 0, asked: 0 };
+  const notes = {
+    requestPermissions: async () => { window.__notes.asked++; return { display: granted ? "granted" : "denied" }; },
+    checkPermissions: async () => ({ display: granted ? "granted" : "denied" }),
+    cancel: async () => { window.__notes.cancels++; window.__notes.scheduled = []; },
+    schedule: async o => { window.__notes.scheduled = o.notifications.map(n => ({ id: n.id, title: n.title, body: n.body, at: +n.schedule.at })); return {}; }
+  };
+  const any = new Proxy({}, { get: (o, k) => k === "then" ? undefined : k === "addListener" ? async () => ({ remove() {} }) : async () => ({}) });
+  window.Capacitor = { isNativePlatform: () => true, getPlatform: () => "android", registerPlugin: n => n === "LocalNotifications" ? notes : any, Plugins: {} };
+}
+
+test("the daily reminder: off at first, a varied week when turned on, cleared when turned off", async t => {
+  // Level 9 is next, a gift waits at 10 and there are enough stars for a Mystery Box.
+  const best = { 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 2 };
+  const page = await open(t, Object.assign({}, PLAYER, { best, wallet: 25, gift: 0 }), { init: fakePhone, initArg: true });
+  const notes = () => page.evaluate(() => window.__notes);
+  // Starting the game clears reminders an older version may have left, and schedules nothing while it's off.
+  await page.waitForFunction(() => window.__notes.cancels >= 1);
+  assert.equal((await notes()).scheduled.length, 0);
+  await page.click("#t-settings");
+  assert.equal(await page.isVisible("#s-remind"), true);
+  assert.equal(await page.getAttribute("#s-remind", "aria-checked"), "false");
+  await page.click("#s-remind");
+  await page.waitForFunction(() => window.__notes.scheduled.length === 7);
+  assert.equal(await page.getAttribute("#s-remind", "aria-checked"), "true");
+  const week = (await notes()).scheduled;
+  assert.deepEqual(week.slice(0, 2).map(n => n.body), ["Just 2 levels until your next gift.", "There might be a new cat look inside."]);
+  assert.equal(new Set(week.map(n => n.title)).size, 6, "two special ones, then the four everyday ones take turns");
+  assert.ok(week.every(n => new Date(n.at).getHours() === 9 && n.at > Date.now()));
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("tango:v2")).reminder === true, null, { timeout: 3000 });
+  // A level left half done becomes the first reminder once the game goes to the background.
+  await page.click("#sheet-close");
+  await page.click("#h-play");
+  const empties = await page.evaluate(() => [...document.querySelectorAll("#board .cell")].map((c, i) => /empty/.test(c.getAttribute("aria-label")) ? i : -1).filter(i => i >= 0));
+  for (const i of empties.slice(0, Math.ceil(empties.length / 2))) { await page.focus("#c" + i); await page.keyboard.press("s"); }
+  await page.evaluate(() => { Object.defineProperty(document, "hidden", { value: true, configurable: true }); document.dispatchEvent(new Event("visibilitychange")); });
+  await page.waitForFunction(() => window.__notes.scheduled.length === 7 && /half solved/.test(window.__notes.scheduled[0].body));
+  assert.equal((await notes()).scheduled[0].body, "Level 9 is half solved. Sunny kept your spot warm.");
+  await page.evaluate(() => { Object.defineProperty(document, "hidden", { value: false, configurable: true }); document.dispatchEvent(new Event("visibilitychange")); });
+  // Turning it off clears the week.
+  await page.click("#g-back");
+  await page.click("#t-settings");
+  await page.click("#s-remind");
+  await page.waitForFunction(() => document.getElementById("s-remind").getAttribute("aria-checked") === "false");
+  await page.waitForFunction(() => window.__notes.scheduled.length === 0);
+});
+
+test("the daily reminder stays off when the phone says no", async t => {
+  const page = await open(t, PLAYER, { init: fakePhone, initArg: false });
+  await page.click("#t-settings");
+  await page.click("#s-remind");
+  await page.waitForFunction(() => window.__notes.asked === 1);
+  assert.equal(await page.getAttribute("#s-remind", "aria-checked"), "false");
+  assert.equal((await page.evaluate(() => window.__notes)).scheduled.length, 0);
+  await page.waitForFunction(() => /phone's Settings/.test(document.body.textContent));
 });
 
 test("Settings switches turn sound, music and meows off and back on", async t => {

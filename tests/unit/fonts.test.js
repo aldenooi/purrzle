@@ -9,10 +9,11 @@ const src = p => fs.readFileSync(path.join(__dirname, "../../src", p), "utf8");
 const cfg = JSON.parse(src("font-subset.json"));
 const inSubset = cp => cfg.ranges.some(([lo, hi]) => cp >= parseInt(lo, 16) && cp <= parseInt(hi, 16));
 // Symbols and emoji the game deliberately draws with the system's own fonts.
-const SYSTEM = ["★", "✓", "⭐", "🐱"];
+// (☕ 🌙 ☀ ✨ 🐾 🎁 only appear in reminder notifications, which the phone draws.)
+const SYSTEM = ["★", "✓", "⭐", "🐱", "☕", "🌙", "☀", "\ufe0f", "✨", "🐾", "🎁"];
 
 test("every character in the game is in the font subset", () => {
-  let text = src("game.html") + src("core.js") + src("state.js");
+  let text = src("game.html") + src("core.js") + src("state.js") + src("reminders.js");
   for (const ch of SYSTEM) text = text.split(ch).join("");
   // Escapes in scripts (×), in CSS (\2713) and in HTML (&#215;).
   text = text.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
