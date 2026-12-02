@@ -302,8 +302,8 @@ body.playing { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
   html.on-game #game { height: calc(100svh - env(safe-area-inset-top, 0px) - 16px - env(safe-area-inset-bottom, 0px)); }
   html.on-game #game .chips { margin-top: auto; }
   html.on-game #game .actions { margin-bottom: auto; }
-  /* No banner in the app (or after Remove ads), so the board gets that room too. */
-  html.on-game body.native .board-wrap, html.on-game body.no-ads .board-wrap {
+  /* There is no banner ad, so the board gets that room too. */
+  html.on-game .board-wrap {
     width: min(100%, calc(100svh - 250px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); }
 }
 .gear { width: 48px; height: 48px; border-radius: 50%; color: var(--ink); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .5), 0 4px 0 color-mix(in srgb, var(--surface) 80%, #000), 0 10px 18px -8px var(--shadow); }
@@ -1006,26 +1006,12 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 .sp-bar { width: 140px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 10px; }
 .sp-bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; animation: spFill .55s .05s ease-out forwards; }
 @keyframes spFill { to { width: 100%; } }
-.ad-banner {
-  display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 10px; border: 1.5px dashed var(--line); border-radius: 8px;
-  color: var(--muted); font: 600 .8rem var(--font-display);
-}
-.ad-banner span, .ad-tag { background: var(--muted); color: var(--surface); font: 700 .65rem/1 var(--font-display); padding: 3px 5px; border-radius: 3px; }
-.ad-x { margin-left: auto; border: 0; background: none; color: var(--accent); font: 700 .8rem var(--font-display); cursor: pointer; padding: 6px; }
-.ad-full { position: fixed; inset: 0; z-index: 28; display: grid; place-items: center; background: rgba(20, 16, 14, .82); padding: 16px; }
-.ad-card { width: 100%; max-width: 360px; min-height: 60svh; background: var(--surface); border-radius: 12px; padding: 16px; display: grid; align-content: space-between; justify-items: center; gap: 12px; text-align: center; }
-.ad-card .ad-tag { justify-self: start; }
-.ad-body { margin: 0; font: 700 1.2rem var(--font-display); color: var(--ink); }
-.ad-body small { font: 500 .85rem var(--font-body); color: var(--muted); }
-.ad-card .soft { width: 100%; }
-.ad-card .ad-x { margin: 0; }
 .noads { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 10px; background: var(--surface); box-shadow: 0 6px 16px -8px var(--shadow); }
 .noads div { flex: 1; display: grid; }
 .noads b { font: 700 1.1rem var(--font-display); }
 .noads span { color: var(--muted); font-size: .85rem; font-weight: 600; }
 .noads .chunky { width: auto; font-size: 1rem; padding: 10px 16px; }
 .noads .chunky:disabled { opacity: .6; }
-body.no-ads .ad-banner { display: none; }
 .splash.out { opacity: 0; pointer-events: none; }
 /* How to play: the rules as a list in a sheet, opened from the ? in the puzzle header. */
 .how-card { text-align: left; }
@@ -1066,16 +1052,15 @@ body.no-ads .ad-banner { display: none; }
   /* Wide screens, from a small embedded game window to a full monitor: title, counters, rules and buttons
      stack on the left, the board fills the height on the right, and everything scales with the window
      height so nothing is ever cut off. */
-  html.on-game { --ad-h: clamp(40px, 7svh, 56px); --row-gap: clamp(6px, 1.8svh, 16px); --top: clamp(6px, 2svh, 20px); }
-  html.on-game body.no-ads, html.on-game body.native { --ad-h: 0px; }
+  html.on-game { --ad-h: 0px; --row-gap: clamp(6px, 1.8svh, 16px); --top: clamp(6px, 2svh, 20px); }
   html.on-game body.playing { padding-bottom: clamp(8px, 2svh, 24px); }
   html.on-game .app { max-width: 1280px; }
   html.on-game #game {
     display: grid; column-gap: clamp(20px, 4svh, 44px); row-gap: var(--row-gap); justify-content: center; align-content: center;
     height: calc(100svh - clamp(8px, 2svh, 24px)); padding-top: var(--top);
     grid-template-columns: minmax(250px, 360px) auto;
-    grid-template-rows: auto auto auto auto 1fr auto;
-    grid-template-areas: "head board" "chips board" "rules board" "actions board" ". board" "ad ad";
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas: "head board" "chips board" "rules board" "actions board" ". board";
   }
   html.on-game .g-head { grid-area: head; padding-top: 0; grid-template-columns: 44px 1fr; }
   html.on-game .g-head > :last-child { display: none; }
@@ -1090,7 +1075,6 @@ body.no-ads .ad-banner { display: none; }
   html.on-game .rbtn svg { width: clamp(20px, 3.8svh, 28px); height: clamp(20px, 3.8svh, 28px); }
   html.on-game .board-wrap { grid-area: board; align-self: start;
     width: min(calc(100svh - clamp(8px, 2svh, 24px) - var(--top) - var(--ad-h) - var(--row-gap) - 4px), calc(100vw - 32px - 360px - 44px), 960px); }
-  html.on-game .ad-banner { grid-area: ad; min-height: var(--ad-h); padding-block: 0; }
   html.on-game .mark { width: clamp(24px, 4.4svh, 36px); height: clamp(24px, 4.4svh, 36px); margin: calc(clamp(24px, 4.4svh, 36px) / -2) 0 0 calc(clamp(24px, 4.4svh, 36px) / -2); }
   html.on-game .mark svg { width: clamp(14px, 2.6svh, 21px); height: clamp(14px, 2.6svh, 21px); }
 }
@@ -1135,42 +1119,13 @@ body.no-ads .ad-banner { display: none; }
 .tut-go:not(:disabled) { animation: tutReady .5s cubic-bezier(.3, 1.8, .5, 1); }
 @keyframes tutReady { from { transform: scale(.94); } }
 /* rewarded videos */
-body.native .ad-banner, body.native .ad-x, body.native:not(.iap-ads) #noads, body.native:not(.iap-ads) #s-noads { display: none; }
-/* Purrzle Plus and Restore purchases: phone app only, once the app store has answered. */
-body:not(.iap) .iap-only { display: none !important; }
-.plus-btn { background: linear-gradient(135deg, #8a5cf0, #5b3cc4 70%); box-shadow: inset 0 2px 0 rgb(255 255 255 / .35), 0 5px 0 #3e2690, 0 14px 24px -12px #3e2690; }
-.plus-btn .na-txt b { text-shadow: 0 2px 0 #3e2690; }
-.plus-btn .na-ic::after { display: none; }
-.plus-btn .na-ic svg { width: 28px; height: 28px; }
-.plus-btn.owned .na-price { color: #2fa36b; }
-.noads.plus-card { background: linear-gradient(135deg, #8a5cf0, #5b3cc4 75%); color: #fff; }
-.noads.plus-card span { color: rgb(255 255 255 / .85); }
-.noads.plus-card .chunky { background: linear-gradient(#fff3b0, #ffc94a); color: #7a4300; box-shadow: 0 4px 0 #c9861a; }
-.plus-sheet { text-align: center; }
-.plus-sheet h3 { justify-content: center; }
-.plus-crown { width: 64px; height: 64px; justify-self: center; }
-.plus-perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; text-align: left; }
-.plus-perks li { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--cell); font: 600 1rem/1.25 var(--font-display); }
-.plus-perks li::before { content: "\2713"; flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #6c46dc; color: #fff; font-size: .9rem; }
-.plans { display: grid; gap: 8px; }
-.plan { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; padding: 12px 14px; border-radius: 14px; border: 2.5px solid var(--line);
-  background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
-.plan b { font: 700 1.1rem/1.1 var(--font-display); }
-.plan small { grid-column: 1; color: var(--muted); font-weight: 600; font-size: .82rem; }
-.plan .plan-price { grid-column: 2; grid-row: 1 / span 2; font: 700 1.15rem/1 var(--font-display); }
-.plan[aria-pressed="true"] { border-color: #6c46dc; box-shadow: 0 0 0 3px color-mix(in srgb, #6c46dc 25%, transparent); }
-.plan .plan-tag { position: absolute; top: -10px; right: 12px; padding: 3px 8px; border-radius: 999px; background: #6c46dc; color: #fff; font: 700 .72rem/1 var(--font-display); letter-spacing: .03em; }
-#plus-go { background: linear-gradient(#9d74ff, #6c46dc); box-shadow: 0 5px 0 #3e2690; color: #fff; }
-.plus-legal { margin: 0; color: var(--muted); font-size: .72rem; line-height: 1.4; }
-.plus-links { display: flex; justify-content: center; gap: 16px; font-size: .8rem; font-weight: 700; }
-.plus-links a, .plus-links button { color: var(--muted); background: none; border: 0; padding: 4px; font: inherit; text-decoration: underline; cursor: pointer; }
 /* Game sites like CrazyGames show their own ads and do not allow outside purchases. */
 .portal-only { display: none !important; }
 /* The privacy policy link shows everywhere: App Store and Google Play require it inside the app. */
 body.portal .portal-only { display: flex !important; text-decoration: none; }
-body.portal .ad-banner, body.portal #noads, body.portal #s-noads, body.portal .ad-x, body.portal #s-help { display: none; }
-/* The plain web app has no real ads or payments, so it shows neither. */
-body.web .ad-banner, body.web #noads, body.web #s-noads, body.web .ad-x, body.web #freestars { display: none; }
+body.portal #s-help { display: none; }
+/* The plain web app has no real ads, so it offers no reward videos. */
+body.web #freestars { display: none; }
 .pop-card { align-self: center; border-radius: 20px; margin: 16px; width: calc(100% - 32px); text-align: center; }
 .pop-card h3 { justify-content: center; }
 .pop-card .chunky, .pop-card .soft { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
@@ -1949,14 +1904,6 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       <div><b>Free stars</b><span id="fs-sub">Watch a short video for 3 stars</span></div>
       <button class="chunky" id="fs-go" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>+3</button>
     </div>
-    <div class="noads plus-card iap-only" id="plus-card">
-      <div><b>Purrzle Plus</b><span id="plus-card-sub">No ads and every theme, while you're a member.</span></div>
-      <button class="chunky" id="plus-card-go" type="button">See plans</button>
-    </div>
-    <div class="noads" id="noads">
-      <div><b>Remove ads</b><span id="noads-sub">No banners or ads between levels, forever.</span></div>
-      <button class="chunky" id="noads-buy" type="button">$2.99</button>
-    </div>
   </section>
 
   <!-- PUZZLE -->
@@ -1980,7 +1927,6 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       <button class="rbtn" id="hint" type="button"><span class="rb"><svg viewBox="0 0 24 24"><path d="M12 2.5a7 7 0 0 0-4 12.7V18h8v-2.8A7 7 0 0 0 12 2.5z" fill="#ffd34d" stroke="#e3a21c" stroke-width="1.6"/><path d="M9 20.5h6" stroke="#9b8a7e" stroke-width="2.4" stroke-linecap="round"/><path d="M9.5 7.5a3 3 0 0 1 2.5-1.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span>Hint</button>
       <button class="rbtn" id="clear" type="button"><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>Clear</button>
     </div>
-    <div class="ad-banner" id="ad-banner"><span>Ad</span>Banner ad space (AdMob in the app)<button type="button" class="ad-x" id="ad-banner-x">Remove ads</button></div>
   </section>
 </main>
 </div>
@@ -2038,14 +1984,6 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   </div>
 </section>
 
-<div class="ad-full" id="ad-full" hidden>
-  <div class="ad-card" role="dialog" aria-modal="true" aria-label="Advertisement">
-    <span class="ad-tag">Ad</span>
-    <p class="ad-body" id="ad-body">Full-screen ad space<br><small>In the app, Google AdMob shows a real ad here between levels.</small></p>
-    <button class="soft" id="ad-close" type="button" disabled>Close in 5</button>
-    <button class="ad-x" id="ad-full-x" type="button">Remove ads</button>
-  </div>
-</div>
 
 <div class="sheet-bg" id="how-sheet" hidden>
   <div class="sheet pop-card how-card" role="dialog" aria-modal="true" aria-labelledby="how-title">
@@ -2062,26 +2000,6 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   </div>
 </div>
 
-<div class="sheet-bg" id="plus-sheet" hidden>
-  <div class="sheet pop-card plus-sheet" role="dialog" aria-modal="true" aria-labelledby="plus-title">
-    <svg class="plus-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="#ffc94a" stroke="#c9861a" stroke-width="1.2" stroke-linejoin="round"/></svg>
-    <h3 id="plus-title" aria-level="2">Purrzle Plus</h3>
-    <ul class="plus-perks">
-      <li>No ads between levels</li>
-      <li>Every cat theme unlocked</li>
-      <li>Support two small cats and their maker</li>
-    </ul>
-    <div class="plans" id="plans"></div>
-    <button class="chunky" id="plus-go" type="button">Continue</button>
-    <button class="soft" id="plus-close" type="button">Not now</button>
-    <p class="plus-legal" id="plus-legal">Payment is charged to your account when you confirm. The subscription renews automatically at the same price unless you cancel at least 24 hours before the period ends. Manage or cancel it in your account settings.</p>
-    <div class="plus-links">
-      <button type="button" id="plus-restore">Restore</button>
-      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms of use</a>
-      <a href="https://aldenooi.github.io/purrzle/privacy.html" target="_blank" rel="noopener">Privacy</a>
-    </div>
-  </div>
-</div>
 
 <div class="why" id="why" role="status" hidden>
   <svg class="why-cat" id="why-cat" viewBox="0 0 100 100" aria-hidden="true"><use href="#sun"/></svg>
@@ -2140,18 +2058,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       <button class="set-tile" id="s-meows" type="button" role="switch" aria-checked="true" aria-label="Meows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 19.5c-.8-3-.4-6.1 1-8.2L3.2 5l4 3a7.4 7.4 0 0 1 3.8 0l4-3-.4 6.3c1.4 2.1 1.8 5.2 1 8.2z" class="fill"/><circle cx="6.9" cy="14.2" r="1.15" class="eye"/><circle cx="11.3" cy="14.2" r="1.15" class="eye"/><path d="M19 10.6a3.4 3.4 0 0 1 0 4.8M21.3 8.5a6.4 6.4 0 0 1 0 9" fill="none"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
       <button class="set-tile" id="s-buzz" type="button" role="switch" aria-checked="true" aria-label="Vibration" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="3" width="9" height="18" rx="2.2" fill="none"/><path d="M3.5 9v6M20.5 9v6" fill="none"/><path class="off-x" d="M4 3.5l16 17"/></svg><span class="tg" aria-hidden="true"><b class="tg-on">ON</b><b class="tg-off">OFF</b><i></i></span></button>
     </div>
-    <button class="noads-btn plus-btn iap-only" id="s-plus" type="button">
-      <span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="#ffc94a" stroke="#c9861a" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
-      <span class="na-txt"><b id="sp-title">Purrzle Plus</b><small id="sp-sub">No ads and every theme</small></span>
-      <span class="na-price" id="sp-price">Try</span>
-    </button>
-    <button class="noads-btn" id="s-noads" type="button">
-      <span class="na-ic" aria-hidden="true"><b>AD</b></span>
-      <span class="na-txt"><b id="na-title">Remove ads</b><small id="na-sub">No banners or pop-ups, forever</small></span>
-      <span class="na-price" id="na-price">$2.99</span>
-    </button>
     <button class="set-big" id="s-how" type="button">How to play</button>
-    <button class="set-big iap-only" id="s-restore" type="button">Restore purchases</button>
     <button class="set-big" id="s-privacy" type="button" hidden>Privacy choices</button>
     <div class="set-foot">
       <a id="s-policy" href="https://aldenooi.github.io/purrzle/privacy.html" target="_blank" rel="noopener">Privacy policy</a>
@@ -3045,11 +2952,10 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     nextBusy = Date.now() + 20000;
     var daily = play.daily, lv = play.level + 1;
     var go = function () { nextBusy = 0; if (daily) show("home"); else startLevel(lv); };
-    // An ad between levels after every win from the third on, unless ads were removed (Plus or Remove ads)
-    // or the player just watched a bonus video. Every few ads, the Plus offer follows the ad.
-    if (!adFree() && save.wins >= 3 && !(play.result && play.result.bonus)) {
+    // An ad between levels after every win from the third on, unless the player just watched a bonus video.
+    if (save.wins >= 3 && !(play.result && play.result.bonus)) {
       save.adsSeen = (save.adsSeen || 0) + 1; persist();
-      Ads.interstitial(function () { if (Shop.on() && save.adsSeen % PLUS_EVERY === 0) openPlus(go); else go(); });
+      Ads.interstitial(go);
     } else go();
   };
 
@@ -3106,154 +3012,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
 
   /* ---------- ads ----------
      In the phone app these are Google AdMob ads: a full-screen ad after every win (from the third),
-     and reward videos the player chooses to watch (bonus stars).
-     Players stop the ads with Purrzle Plus (a subscription) or Remove ads (a one-time purchase),
-     both sold through the app store (see Shop below). */
-  var PLUS_EVERY = 6; // show the Plus offer after every 6th ad
-  function adFree() { return !!(save.noAds || save.plus); }
-  function applyAds() {
-    var off = adFree(), price = Shop.price("remove_ads") || "$2.99";
-    document.body.classList.toggle("no-ads", off);
-    $("noads-buy").textContent = save.noAds ? "Owned" : price; $("noads-buy").disabled = !!save.noAds;
-    $("noads-sub").textContent = save.noAds ? "Thanks for supporting Purrzle!" : "No ads between levels, forever. One payment.";
-    $("s-noads").classList.toggle("owned", !!save.noAds);
-    $("na-title").textContent = save.noAds ? "Ads removed" : "Remove ads";
-    $("na-sub").textContent = save.noAds ? "Thanks for supporting Purrzle!" : "No ads between levels, forever";
-    $("na-price").textContent = save.noAds ? "\u2713" : price;
-    $("s-plus").classList.toggle("owned", !!save.plus);
-    $("sp-title").textContent = save.plus ? "You're a Plus member" : "Purrzle Plus";
-    $("sp-sub").textContent = save.plus ? "No ads and every theme. Thank you!" : "No ads and every theme";
-    $("sp-price").textContent = save.plus ? "\u2713" : "Try";
-    $("plus-card-sub").textContent = save.plus ? "You're a member: no ads and every theme. Thank you!" : "No ads and every theme, while you're a member.";
-    $("plus-card-go").textContent = save.plus ? "Manage" : "See plans";
-  }
-  function removeAds() {
-    if (save.noAds) return;
-    Shop.buy("remove_ads");
-  }
-  var adDone = null, adT = null;
-  function showAd(done, reward) {
-    adDone = done; var left = 5, btn = $("ad-close");
-    $("ad-body").innerHTML = reward ? "Reward video<br><small>In the app, Google AdMob plays a short video here, then you get your reward.</small>"
-      : "Full-screen ad space<br><small>In the app, Google AdMob shows a real ad here between levels.</small>";
-    $("ad-full-x").hidden = !!reward;
-    $("ad-full").hidden = false; btn.disabled = true; btn.textContent = "Close in " + left;
-    clearInterval(adT);
-    adT = setInterval(function () {
-      left--;
-      if (left > 0) { btn.textContent = "Close in " + left; return; }
-      clearInterval(adT); btn.disabled = false; btn.textContent = "Close";
-    }, 1000);
-  }
-  $("ad-close").onclick = function () { $("ad-full").hidden = true; clearInterval(adT); if (adDone) { var f = adDone; adDone = null; f(); } };
-  $("ad-full-x").onclick = $("ad-banner-x").onclick = $("noads-buy").onclick = $("s-noads").onclick = removeAds;
-
-  /* ---------- purchases (phone app only) ----------
-     Sold through the App Store and Google Play using RevenueCat, which checks receipts and tracks
-     renewals. Set up in RevenueCat (see mobile/README.md):
-       entitlement "plus"     <- the three Plus subscriptions
-       entitlement "no_ads"   <- the one-time Remove ads purchase
-       current offering       <- packages Weekly, Monthly, Annual and a custom package "remove_ads"
-     Until the API keys below are filled in, the store stays off and no purchase buttons show. */
-  var RC_KEYS = { ios: "", android: "" };
-  var PLANS = [
-    { pkg: "WEEKLY", name: "Weekly", per: "week" },
-    { pkg: "ANNUAL", name: "Yearly", per: "year", tag: "BEST VALUE" },
-    { pkg: "MONTHLY", name: "Monthly", per: "month" }
-  ];
-  var Shop = (function () {
-    var RC = plugin("Purchases"), os = NATIVE ? Cap.getPlatform() : "web", on = false, pkgs = {}, busy = false;
-    function apply(info) {
-      if (!info || !info.entitlements) return;
-      var act = info.entitlements.active || {};
-      var plus = !!act.plus, noAds = !!act.no_ads;
-      if (plus === !!save.plus && noAds === !!save.noAds) return;
-      save.plus = plus; save.noAds = noAds;
-      // Themes borrowed from Plus go back when it ends.
-      if (!plus && save.owned.indexOf(save.skin) < 0) { save.skin = "cozy"; applySkin(); }
-      persist(true); applyAds(); if (!$("store").hidden) renderStore(); renderHome();
-    }
-    function start() {
-      var key = RC_KEYS[os];
-      if (!RC || !key) return;
-      RC.configure({ apiKey: key }).then(function () {
-        RC.addCustomerInfoUpdateListener(apply);
-        RC.getCustomerInfo().then(function (r) { apply(r.customerInfo); }).catch(function () {});
-        return RC.getOfferings();
-      }).then(function (o) {
-        var cur = o && o.current; if (!cur) return;
-        cur.availablePackages.forEach(function (p) { pkgs[p.packageType === "CUSTOM" ? p.identifier : p.packageType] = p; });
-        on = PLANS.some(function (pl) { return pkgs[pl.pkg]; });
-        document.body.classList.toggle("iap", on);
-        document.body.classList.toggle("iap-ads", !!pkgs.remove_ads);
-        applyAds(); if (!$("store").hidden) renderStore();
-      }).catch(function () {});
-    }
-    function buy(id, done) {
-      var p = pkgs[id];
-      if (!p) { toast("The store isn't available right now"); return; }
-      if (busy) return; busy = true;
-      RC.purchasePackage({ aPackage: p }).then(function (r) {
-        busy = false; apply(r.customerInfo); Audio.sfx("coin");
-        toast(id === "remove_ads" ? "Ads removed. Thank you!" : "Welcome to Purrzle Plus!");
-        if (done) done(true);
-      }).catch(function (e) {
-        busy = false;
-        if (!(e && (e.userCancelled || e.code === "1" || e.code === 1))) toast("The purchase didn't go through");
-        if (done) done(false);
-      });
-    }
-    function restore() {
-      if (!RC || !RC_KEYS[os]) return;
-      RC.restorePurchases().then(function (r) {
-        apply(r.customerInfo);
-        toast(save.plus || save.noAds ? "Purchases restored" : "No purchases to restore");
-      }).catch(function () { toast("Couldn't reach the store. Try again later"); });
-    }
-    return {
-      start: start, buy: buy, restore: restore,
-      on: function () { return on; },
-      price: function (id) { return pkgs[id] && pkgs[id].product.priceString; },
-      plan: function (id) { return pkgs[id] && pkgs[id].product; },
-      os: function () { return os; }
-    };
-  })();
-
-  // The Plus offer. `after` runs once it closes (used when it follows an ad).
-  var plusAfter = null, plusPick = "ANNUAL";
-  function openPlus(after) {
-    plusAfter = after || null;
-    if (save.plus) { closePlus(); toast("Manage your membership in your app store account"); return; }
-    if (!Shop.plan(plusPick)) plusPick = PLANS.filter(function (pl) { return Shop.plan(pl.pkg); }).map(function (pl) { return pl.pkg; })[0];
-    var box = $("plans"); box.innerHTML = "";
-    var week = Shop.plan("WEEKLY");
-    PLANS.forEach(function (pl) {
-      var pr = Shop.plan(pl.pkg); if (!pr) return;
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "plan"; b.setAttribute("aria-pressed", pl.pkg === plusPick);
-      var sub = "Renews every " + pl.per;
-      if (pl.pkg === "ANNUAL" && week && pr.price) {
-        var save52 = Math.round(100 - pr.price / (week.price * 52) * 100);
-        if (save52 > 0) sub = "Save " + save52 + "% vs weekly";
-      }
-      b.innerHTML = (pl.tag ? '<span class="plan-tag">' + pl.tag + "</span>" : "") + "<b>" + pl.name + "</b><small>" + sub +
-        '</small><span class="plan-price">' + pr.priceString + "</span>";
-      b.onclick = function () { plusPick = pl.pkg; box.querySelectorAll(".plan").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); };
-      box.appendChild(b);
-    });
-    // Apple's standard terms apply to App Store subscriptions; Google Play has its own.
-    document.querySelector('.plus-links a[href*="apple.com"]').hidden = Shop.os() !== "ios";
-    $("plus-sheet").hidden = false;
-  }
-  function closePlus() {
-    $("plus-sheet").hidden = true;
-    var f = plusAfter; plusAfter = null; if (f) f();
-  }
-  $("plus-go").onclick = function () { if (plusPick) Shop.buy(plusPick, function (ok) { if (ok) closePlus(); }); };
-  $("plus-close").onclick = closePlus;
-  $("plus-restore").onclick = $("s-restore").onclick = function () { Shop.restore(); };
-  $("s-plus").onclick = function () { $("sheet").hidden = true; openPlus(); };
-  $("plus-card-go").onclick = function () { openPlus(); };
+     and reward videos the player chooses to watch (bonus stars). There are no purchases in this version. */
   // AdMob ad unit IDs from admob.google.com. Test builds (and any ID left empty) show Google's test ads,
   // so tapping ads while testing can't get the AdMob account in trouble.
   var AD_UNITS = {
@@ -3417,7 +3176,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   if (AppPlugin && Cap.getPlatform() === "android") AppPlugin.addListener("backButton", function () {
     if (Ads.busy()) return;
     var shown = function (id) { return !$(id).hidden; };
-    var close = [["tut", "tut-skip"], ["plus-sheet", "plus-close"], ["how-sheet", "how-close"], ["sheet", "sheet-close"], ["why", "why-ok"], ["win", "win-x"], ["game", "g-back"]];
+    var close = [["tut", "tut-skip"], ["how-sheet", "how-close"], ["sheet", "sheet-close"], ["why", "why-ok"], ["win", "win-x"], ["game", "g-back"]];
     for (var i = 0; i < close.length; i++) if (shown(close[i][0])) return $(close[i][1]).click();
     if (!shown("home")) return show("home");
     AppPlugin.minimizeApp();
@@ -3516,13 +3275,13 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     card.innerHTML = '<span class="rar-tag">' + RAR[s.r].name + '</span><div class="mini"><span>' + catSvg("sun", s.id) + "</span><span>" + catSvg("moon", s.id) +
       "</span><span>" + catSvg("moon", s.id) + "</span><span>" + catSvg("sun", s.id) + "</span></div><b>" + s.name + "</b><small>" + s.tag + '</small><button type="button"></button>';
     card.querySelector("button").onclick = function () {
-      if (!(ownsReal(s.id) || save.plus)) { toast(RAR[s.r].name + ": " + RAR[s.r].odds + "% per Mystery Box"); return; }
+      if (!ownsReal(s.id)) { toast(RAR[s.r].name + ": " + RAR[s.r].odds + "% per Mystery Box"); return; }
       wear(s.id);
     };
     return card;
   }
   function paintCard(s) {
-    var card = $("card-" + s.id), btn = card.querySelector("button"), owned = ownsReal(s.id) || !!save.plus, on = save.skin === s.id;
+    var card = $("card-" + s.id), btn = card.querySelector("button"), owned = ownsReal(s.id), on = save.skin === s.id;
     card.className = "skin sk-" + s.id + " r-" + s.r + (on ? " equipped" : "") + (owned ? "" : " locked");
     btn.className = owned ? "chunky" : "lockline";
     btn.disabled = on;
@@ -3863,8 +3622,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     if (!$("tut").hidden) return closeTut();
-    var top = ["plus-sheet", "how-sheet", "sheet"].filter(function (id) { return !$(id).hidden; })[0];
-    if (top === "plus-sheet") return closePlus();
+    var top = ["how-sheet", "sheet"].filter(function (id) { return !$(id).hidden; })[0];
     if (top) { $(top).hidden = true; return; }
     if (!$("why").hidden) return hideWhy();
   });
@@ -3882,8 +3640,8 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
      Settings, How to play, the tutorial, Plus, ads and the results page open over the game.
      While one is open: focus moves into it, everything behind it is inert (no taps, Tab or screen
      reader reaching it), Escape closes it, and focus returns to where it was when it closes. */
-  var MODALS = ["win", "sheet", "how-sheet", "plus-sheet", "ad-full", "tut"],
-    ESCAPE = { sheet: "sheet-close", "how-sheet": "how-close", "plus-sheet": "plus-close", tut: "tut-skip", "ad-full": "ad-close" },
+  var MODALS = ["win", "sheet", "how-sheet", "tut"],
+    ESCAPE = { sheet: "sheet-close", "how-sheet": "how-close", tut: "tut-skip" },
     modals = [];
   function modalChanged(el) {
     var at = -1;
@@ -3932,7 +3690,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     // Gifts start at the next 10th level for players who were already further along.
     if (save.gift == null) save.gift = Math.floor((nextLevel() - 1) / GIFT_EVERY) * GIFT_EVERY;
     buildTiles();
-    applySkin(); applyAds(); textSize();
+    applySkin(); textSize();
     document.body.classList.toggle("native", NATIVE); document.body.classList.toggle("portal", PORTAL); document.body.classList.toggle("web", WEB);
     paintBuzz(); clearReminders();
     var screen = data && data.screen;
@@ -3941,9 +3699,8 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     if (screen) splash.hidden = true;
     // A short brand moment, then out of the way: taps go through the splash while it fades.
     else setTimeout(function () { splash.classList.add("out"); setTimeout(function () { splash.hidden = true; }, 300); }, 650);
-    // Ads and the store start once the home screen is up, so they never slow the first frame.
+    // Ads start once the home screen is up, so they never slow the first frame.
     setTimeout(Ads.start, screen ? 0 : 1200);
-    setTimeout(Shop.start, screen ? 0 : 1200);
     // Build the shop's cards while the player is on Home, so the first visit to the Shop is quick too.
     setTimeout(function () {
       var st = $("store");
