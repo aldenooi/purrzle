@@ -101,3 +101,10 @@ test("Mystery Box counters are kept, and a damaged one is dropped", () => {
   assert.deepEqual(clean({ box: { n: "x" } }).box, { n: 0, dry: 0 });
   assert.equal("box" in clean({ box: "broken" }), false);
 });
+
+test("looks that were taken out are swapped for their stars back", () => {
+  const out = clean({ wallet: 7, owned: ["cozy", "calico", "cow", "cow", "midnight"], skin: "calico" });
+  assert.deepEqual(out.owned, ["cozy", "midnight"]);
+  assert.equal(out.skin, "cozy");
+  assert.equal(out.wallet, 47);
+});

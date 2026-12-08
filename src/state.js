@@ -4,6 +4,7 @@
 // stops the game from starting and never wipes the progress that is still good.
 var PurrzleState = (function () {
   var CELLS = 36;
+  var RETIRED = { strawberry: 20, froggy: 20, calico: 20, cow: 20 };
   function obj(x) { return x && typeof x === "object" && !Array.isArray(x) ? x : null; }
   function int(x, lo, hi, dflt) {
     var n = typeof x === "number" ? x : typeof x === "string" && x.trim() !== "" ? +x : NaN;
@@ -66,6 +67,8 @@ var PurrzleState = (function () {
     out.music = int(raw.music, 0, 100, base.music);
     out.sound = int(raw.sound, 0, 100, base.sound);
     var owned = Array.isArray(raw.owned) ? raw.owned : [];
+    // Looks taken out because Sunny and Luna were too alike in them: owners get the stars back.
+    owned.forEach(function (id, i) { if (RETIRED[id] && owned.indexOf(id) === i && (!skins || skins.indexOf(id) < 0)) out.wallet = Math.min(1e7, out.wallet + RETIRED[id]); });
     owned = owned.map(function (id) { return id === "daybreak" ? "cozy" : id; })
       .filter(function (id, i, a) { return typeof id === "string" && (!skins || skins.indexOf(id) >= 0) && a.indexOf(id) === i; });
     if (owned.indexOf("cozy") < 0) owned.unshift("cozy");

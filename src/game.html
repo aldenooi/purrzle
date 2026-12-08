@@ -74,24 +74,6 @@
   --sun: #f0a43a; --sun-core: #ffd98a; --moon: #c9b6ff; --star: #ffd84d; --star-off: #4a3277;
   --bad: #ff5f7e; --bad-soft: rgba(255, 95, 126, .2); --shadow: rgba(0, 0, 0, .5); color-scheme: dark;
 }
-:root[data-skin="strawberry"] { --eye2-base: initial; --alt: #6cbf6a; --brand: #b0304a;
-  --bg: #ffe8ee; --bg2: #fff6ea; --surface: #fffafb; --cell: #fff0f4; --given: #fbd6df; --line: #f5c6d2;
-  --ink: #5a2232; --muted: #a0606f; --accent: #e8445e; --on-accent: #ffffff;
-  --sun: #e0606e; --sun-core: #ffb3bd; --moon: #f6c3d4; --star: #ffb33d; --star-off: #f5c6d2;
-  --bad: #c92f45; --bad-soft: color-mix(in srgb, #c92f45 18%, transparent); --shadow: rgba(140, 50, 70, .2); color-scheme: light;
-}
-:root[data-skin="froggy"] { --eye2-base: initial; --alt: #f0a83c; --brand: #2c5a26;
-  --bg: #e2f2d9; --bg2: #f3f9e4; --surface: #fbfff8; --cell: #eef8e7; --given: #d3eac5; --line: #c0dfac;
-  --ink: #24401c; --muted: #5f7d55; --accent: #3fa34d; --on-accent: #ffffff;
-  --sun: #a2b83a; --sun-core: #c6e27a; --moon: #7dbf8a; --star: #f0b42f; --star-off: #c0dfac;
-  --bad: #d0434f; --bad-soft: color-mix(in srgb, #d0434f 18%, transparent); --shadow: rgba(40, 80, 30, .2); color-scheme: light;
-}
-:root[data-skin="calico"] { --eye2-base: initial; --alt: #e48a3a; --brand: #5a3a26;
-  --bg: #fbf1e3; --bg2: #fff8ee; --surface: #fffdf9; --cell: #fdf5ea; --given: #f1e2cd; --line: #ead7bd;
-  --ink: #46301f; --muted: #8f7458; --accent: #d9733a; --on-accent: #ffffff;
-  --sun: #d9733a; --sun-core: #f5e9da; --moon: #efe7de; --star: #f7b13a; --star-off: #ead7bd;
-  --bad: #cf3f4a; --bad-soft: color-mix(in srgb, #cf3f4a 18%, transparent); --shadow: rgba(90, 60, 30, .2); color-scheme: light;
-}
 :root[data-skin="tiger"] { --eye2-base: initial; --alt: #3a7bd5; --brand: #7a3a0e;
   --bg: #fff0dc; --bg2: #fff8ec; --surface: #fffcf6; --cell: #fff4e6; --given: #f7dfc0; --line: #f0d2ab;
   --ink: #4a2610; --muted: #94684a; --accent: #ef7d1f; --on-accent: #ffffff;
@@ -103,12 +85,6 @@
   --ink: #1e1d24; --muted: #6f6a72; --accent: #2f2d38; --on-accent: #ffffff;
   --sun: #2f2d38; --sun-core: #f3efe8; --moon: #e9e6ea; --star: #e0b13e; --star-off: #d8d2c8;
   --bad: #c33a44; --bad-soft: color-mix(in srgb, #c33a44 18%, transparent); --shadow: rgba(20, 20, 30, .22); color-scheme: light;
-}
-:root[data-skin="cow"] { --eye2-base: initial; --alt: #7cc46a; --brand: #2b5b86;
-  --bg: #e6f3fd; --bg2: #eef8e6; --surface: #fbfdff; --cell: #f0f7fd; --given: #d6e8f5; --line: #c6dcee;
-  --ink: #1f3346; --muted: #5d7489; --accent: #3e94d8; --on-accent: #ffffff;
-  --sun: #e88aa0; --sun-core: #fff3ee; --moon: #f2f2f4; --star: #ffc13d; --star-off: #c6dcee;
-  --bad: #d0434f; --bad-soft: color-mix(in srgb, #d0434f 18%, transparent); --shadow: rgba(30, 60, 90, .2); color-scheme: light;
 }
 :root[data-skin="galaxy"] { --eye2-base: initial; --alt: #4fd6ff; --brand: #ffd6f5;
   --bg: #0b0a24; --bg2: #241a5a; --surface: #16143c; --cell: #1d1a4a; --given: #2a2563; --line: #3a3480;
@@ -194,19 +170,15 @@
 :root[data-skin="snow"], .skin.sk-snow, .skin-preview.sk-snow { --tiles: .3; --acc-beanie: inline; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='20' cy='24' r='3'/%3E%3Ccircle cx='92' cy='16' r='2'/%3E%3Ccircle cx='60' cy='70' r='2.6'/%3E%3Ccircle cx='120' cy='88' r='3.4'/%3E%3Ccircle cx='30' cy='112' r='2.2'/%3E%3Ccircle cx='100' cy='128' r='1.8'/%3E%3C/g%3E%3C/svg%3E"); }
 :root[data-skin="lavender"], .skin.sk-lavender, .skin-preview.sk-lavender { --tiles: .35; --acc-bow: inline; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23a88bd6' opacity='.3'%3E%3Cellipse cx='24' cy='26' rx='3' ry='5'/%3E%3Cellipse cx='29' cy='35' rx='3' ry='5'/%3E%3Cellipse cx='24' cy='44' rx='3' ry='5'/%3E%3Cellipse cx='116' cy='96' rx='3' ry='5'/%3E%3Cellipse cx='121' cy='105' rx='3' ry='5'/%3E%3Cellipse cx='116' cy='114' rx='3' ry='5'/%3E%3C/g%3E%3Cg fill='%23e58fb8' opacity='.3'%3E%3Ccircle cx='96' cy='30' r='3'/%3E%3Ccircle cx='40' cy='130' r='3.5'/%3E%3C/g%3E%3C/svg%3E"); }
 :root[data-skin="royal"], .skin.sk-royal, .skin-preview.sk-royal { --tiles: .2; --acc-crown: inline; --acc-ermine: inline; --sheen: url(#p-sheen); --fx-aura: inline; --aura: #f2c94c; --fx-twinkle: inline; --tw: #ffe7a3; --motif: radial-gradient(circle at 50% -10%, rgba(242, 201, 76, .22), transparent 45%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='%23f2c94c' opacity='.2'%3E%3Cpath d='M30 20 l6 8 -6 8 -6 -8z'/%3E%3Cpath d='M110 80 l8 10 -8 10 -8 -10z'/%3E%3Cpath d='M64 124 l4 6 -4 6 -4 -6z'/%3E%3C/g%3E%3C/svg%3E"); }
-.skin, .skin-preview { --cat-tint: 1; --motif: none; --acc-star: none; --acc-blossom: none; --acc-sprout: none; --acc-bubbles: none; --acc-shades: none; --acc-pumpkin: none; --acc-beanie: none; --acc-bow: none; --acc-crown: none; --acc-berry: none; --acc-frog: none; --acc-bell: none; --acc-tux: none; --acc-witch: none; --acc-horns: none; --acc-ermine: none; --acc-planet: none; --acc-halo: none; --acc-helmet: none; --fx-twinkle: none; --fx-float: none; --fx-aura: none; --pat: none; --pat-moon: initial; --pat-sun: initial; --pat-blend: normal; --pat-op: 1; --sheen: none; --acc-phoenix: none; --acc-tiara: none; --acc-kabuto: none; --acc-pirate: none; --acc-icecream: none; --acc-beeband: none; }
+.skin, .skin-preview { --cat-tint: 1; --motif: none; --acc-star: none; --acc-blossom: none; --acc-sprout: none; --acc-bubbles: none; --acc-shades: none; --acc-pumpkin: none; --acc-beanie: none; --acc-bow: none; --acc-crown: none; --acc-bell: none; --acc-tux: none; --acc-witch: none; --acc-horns: none; --acc-ermine: none; --acc-planet: none; --acc-halo: none; --acc-helmet: none; --fx-twinkle: none; --fx-float: none; --fx-aura: none; --pat: none; --pat-moon: initial; --pat-sun: initial; --pat-blend: normal; --pat-op: 1; --sheen: none; --acc-phoenix: none; --acc-tiara: none; --acc-kabuto: none; --acc-pirate: none; --acc-icecream: none; --acc-beeband: none; }
 :root[data-skin="phoenix"], .skin.sk-phoenix, .skin-preview.sk-phoenix { --tiles: .2; --acc-phoenix: inline; --fw1: #ff7a1a; --fw2: #ffd24a; --pat: url(#p-flame); --pat-moon: url(#p-flameb); --pat-blend: hard-light; --sheen: url(#p-sheen); --fx-aura: inline; --aura: #ff7a1a; --fx-float: inline; --fl: #ffb13a; --motif: radial-gradient(ellipse at 50% 110%, rgba(255, 122, 26, .45), transparent 55%), radial-gradient(circle at 85% 10%, rgba(58, 160, 255, .25), transparent 30%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23ffb13a'%3E%3Ccircle cx='20' cy='30' r='1.6' opacity='.7'/%3E%3Ccircle cx='100' cy='60' r='1.2' opacity='.6'/%3E%3Ccircle cx='60' cy='110' r='1.8' opacity='.7'/%3E%3Ccircle cx='120' cy='120' r='1' opacity='.5'/%3E%3C/g%3E%3C/svg%3E") 0 0/140px 140px; }
 :root[data-skin="crystal"], .skin.sk-crystal, .skin-preview.sk-crystal { --tiles: .3; --acc-tiara: inline; --gem: #ff7ac0; --pat: url(#p-facet); --sheen: url(#p-sheen); --fx-aura: inline; --aura: #b9c8ff; --fx-twinkle: inline; --tw: #ffffff; --motif: linear-gradient(135deg, rgba(255, 166, 210, .25), rgba(143, 176, 255, .25)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%238fb0ff' stroke-width='1.4' opacity='.35'%3E%3Cpath d='M20 14 l8 10 -8 12 -8 -12z'/%3E%3Cpath d='M90 80 l6 8 -6 9 -6 -9z'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Cpath d='M60 40 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 120px; }
 :root[data-skin="samurai"], .skin.sk-samurai, .skin-preview.sk-samurai { --tiles: .2; --acc-kabuto: inline; --sheen: url(#p-sheen); --fx-aura: inline; --aura: #d8343f; --fx-twinkle: inline; --tw: #ffd6e0; --motif: radial-gradient(circle at 80% 12%, rgba(216, 52, 63, .4) 0 38px, transparent 40px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23ff9ec0' opacity='.35'%3E%3Cpath d='M20 30 q8 -12 16 0 q-8 10 -16 0z' transform='rotate(25 28 30)'/%3E%3Cpath d='M110 90 q6 -9 12 0 q-6 8 -12 0z' transform='rotate(-30 116 90)'/%3E%3Cpath d='M60 130 q7 -10 14 0 q-7 9 -14 0z'/%3E%3C/g%3E%3C/svg%3E") 0 0/160px 160px; }
 :root[data-skin="pirate"], .skin.sk-pirate, .skin-preview.sk-pirate { --tiles: .25; --acc-pirate: inline; --sheen: url(#p-sheen); --fx-aura: inline; --aura: #e7b84a; --fx-twinkle: inline; --tw: #ffe7a3; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cg fill='none' stroke='%23e7b84a' stroke-width='1.4' opacity='.22'%3E%3Ccircle cx='40' cy='40' r='16'/%3E%3Cpath d='M40 20 v40 M20 40 h40 M28 28 l24 24 M52 28 l-24 24'/%3E%3Cpath d='M100 120 q20 -10 40 0' stroke-dasharray='4 5'/%3E%3Cpath d='M130 110 l6 6 M136 110 l-6 6'/%3E%3C/g%3E%3C/svg%3E") 0 0/170px 170px; }
 :root[data-skin="icecream"], .skin.sk-icecream, .skin-preview.sk-icecream { --tiles: .35; --acc-icecream: inline; --fx-float: inline; --fl: #ff7aa8; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M20 20 l6 2' stroke='%23ffd34d' opacity='.5'/%3E%3Cpath d='M80 30 l2 6' stroke='%236bc7ff' opacity='.5'/%3E%3Cpath d='M50 80 l6 -2' stroke='%237fd65a' opacity='.5'/%3E%3Cpath d='M100 100 l-4 4' stroke='%23ff6b6b' opacity='.5'/%3E%3Cpath d='M30 100 l2 5' stroke='%23c49bff' opacity='.5'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 120px; }
 :root[data-skin="bee"], .skin.sk-bee, .skin-preview.sk-bee { --tiles: .35; --acc-beeband: inline; --pat: url(#p-bee); --pat-blend: multiply; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M15 2 L28 9.5 V24.5 L15 32 L2 24.5 V9.5Z M45 32 L58 39.5 V54.5 L45 62 L32 54.5 V39.5Z' fill='none' stroke='%23e8a40e' stroke-width='1.4' opacity='.25'/%3E%3C/svg%3E") 0 0/60px 60px; }
-:root[data-skin="strawberry"], .skin.sk-strawberry, .skin-preview.sk-strawberry { --tiles: .35; --acc-berry: inline; --pat-moon: url(#p-milk); --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='%23ea3b52' opacity='.22'%3E%3Cpath d='M20 24 q0 -9 8 -9 q8 0 8 9 q-4 6 -8 6 q-4 0 -8 -6z'/%3E%3Cpath d='M104 92 q0 -7 6 -7 q6 0 6 7 q-3 5 -6 5 q-3 0 -6 -5z'/%3E%3C/g%3E%3Cg fill='%236cbf6a' opacity='.3'%3E%3Cpath d='M22 15 l6 -3 6 3z'/%3E%3Cpath d='M105 85 l5 -2 5 2z'/%3E%3C/g%3E%3Cg fill='%23ea3b52' opacity='.15'%3E%3Ccircle cx='70' cy='40' r='2.4'/%3E%3Ccircle cx='40' cy='120' r='3'/%3E%3Ccircle cx='130' cy='30' r='2'/%3E%3C/g%3E%3C/svg%3E") 0 0/150px 150px; }
-:root[data-skin="froggy"], .skin.sk-froggy, .skin-preview.sk-froggy { --tiles: .35; --acc-frog: inline; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%235fae4b' opacity='.22'%3E%3Cpath d='M30 40 a16 12 0 1 1 1 0 l-1 -12z'/%3E%3Cpath d='M120 120 a12 9 0 1 1 1 0 l-1 -9z'/%3E%3C/g%3E%3Cg fill='%23ff9bc0' opacity='.35'%3E%3Ccircle cx='36' cy='34' r='3'/%3E%3C/g%3E%3C/svg%3E") 0 0/160px 160px; }
-:root[data-skin="calico"], .skin.sk-calico, .skin-preview.sk-calico { --tiles: .4; --acc-bell: inline; --collar: #d9434f; --pat: url(#p-calico); --pat-moon: url(#p-calico2); --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23ea8a2e' opacity='.14'%3E%3Ccircle cx='24' cy='26' r='12'/%3E%3Ccircle cx='110' cy='96' r='16'/%3E%3C/g%3E%3Cg fill='%233a2c27' opacity='.09'%3E%3Ccircle cx='96' cy='24' r='9'/%3E%3Ccircle cx='34' cy='110' r='11'/%3E%3C/g%3E%3C/svg%3E") 0 0/140px 140px; }
 :root[data-skin="tiger"], .skin.sk-tiger, .skin-preview.sk-tiger { --tiles: .35; --pat: url(#p-tiger); --pat-moon: url(#p-tigerw); --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='%233a1d0a' opacity='.08'%3E%3Cellipse cx='30' cy='34' rx='9' ry='8'/%3E%3Ccircle cx='18' cy='22' r='4'/%3E%3Ccircle cx='28' cy='16' r='4'/%3E%3Ccircle cx='39' cy='18' r='4'/%3E%3Ccircle cx='44' cy='27' r='3.6'/%3E%3Cellipse cx='110' cy='104' rx='9' ry='8'/%3E%3Ccircle cx='98' cy='92' r='4'/%3E%3Ccircle cx='108' cy='86' r='4'/%3E%3Ccircle cx='119' cy='88' r='4'/%3E%3Ccircle cx='124' cy='97' r='3.6'/%3E%3C/g%3E%3C/svg%3E") 0 0/150px 150px; }
 :root[data-skin="tux"], .skin.sk-tux, .skin-preview.sk-tux { --tiles: .25; --acc-tux: inline; --pat: url(#p-tuxg); --pat-moon: url(#p-tux); --motif: linear-gradient(90deg, rgba(30, 29, 36, .05) 1px, transparent 1px) 0 0/18px 18px; }
-:root[data-skin="cow"], .skin.sk-cow, .skin-preview.sk-cow { --tiles: .35; --acc-bell: inline; --collar: #3e94d8; --pat: url(#p-cowb); --pat-moon: url(#p-cow); --motif: linear-gradient(0deg, rgba(124, 196, 106, .22), transparent 30%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cg fill='%231f3346' opacity='.06'%3E%3Cpath d='M20 30 q8 -14 22 -6 q6 14 -8 18 q-14 2 -14 -12z'/%3E%3Cpath d='M110 110 q10 -10 22 -2 q2 14 -12 14 q-12 -2 -10 -12z'/%3E%3C/g%3E%3C/svg%3E") 0 0/170px 170px; }
 :root[data-skin="galaxy"], .skin.sk-galaxy, .skin-preview.sk-galaxy { --tiles: .25; --pat: url(#p-galaxyw); --pat-moon: url(#p-galaxy); --pat-op: .9; --acc-planet: inline; --fx-twinkle: inline; --tw: #fff3c9; --motif: radial-gradient(ellipse at 20% 10%, rgba(255, 110, 199, .22), transparent 45%), radial-gradient(ellipse at 90% 80%, rgba(79, 214, 255, .18), transparent 50%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='14' cy='20' r='1.4' opacity='.8'/%3E%3Ccircle cx='88' cy='12' r='1' opacity='.6'/%3E%3Ccircle cx='120' cy='70' r='1.6' opacity='.8'/%3E%3Ccircle cx='40' cy='100' r='1' opacity='.6'/%3E%3Ccircle cx='100' cy='130' r='1.4' opacity='.7'/%3E%3Ccircle cx='66' cy='56' r='.8' opacity='.6'/%3E%3C/g%3E%3C/svg%3E") 0 0/150px 150px; }
 :root[data-skin="witch"], .skin.sk-witch, .skin-preview.sk-witch { --tiles: .25; --acc-witch: inline; --fx-float: inline; --fl: #a8f07a; --pat-moon: url(#p-ink); --pat-blend: multiply; --motif: radial-gradient(circle at 85% 8%, rgba(255, 245, 200, .25), transparent 18%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%238fe05f' opacity='.25'%3E%3Cpath d='M30 30 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z'/%3E%3Cpath d='M120 110 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z'/%3E%3C/g%3E%3Cg fill='%23c9a2ff' opacity='.2'%3E%3Ccircle cx='100' cy='40' r='2'/%3E%3Ccircle cx='50' cy='130' r='2.6'/%3E%3C/g%3E%3C/svg%3E") 0 0/160px 160px; }
 :root[data-skin="astro"], .skin.sk-astro, .skin-preview.sk-astro { --tiles: .25; --acc-helmet: inline; --fx-twinkle: inline; --tw: #bfe3ff; --motif: radial-gradient(circle at 88% 12%, rgba(255, 179, 71, .35) 0 18px, transparent 19px), radial-gradient(circle at 10% 90%, rgba(130, 170, 255, .25) 0 34px, transparent 35px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='30' r='1.2' opacity='.7'/%3E%3Ccircle cx='100' cy='20' r='1' opacity='.6'/%3E%3Ccircle cx='130' cy='90' r='1.4' opacity='.7'/%3E%3Ccircle cx='60' cy='120' r='1' opacity='.5'/%3E%3C/g%3E%3C/svg%3E") 0 0/150px 150px; }
@@ -883,6 +855,7 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
   font: 600 .66rem/1.2 var(--font-body); white-space: nowrap; letter-spacing: .01em; }
 .odds li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--rc); }
 .odds li b { display: block; font: 700 1.05rem/1.1 var(--font-display); }
+.odds li.done { opacity: .45; }
 @media (max-width: 360px) { .odds li { font-size: .6rem; letter-spacing: 0; } }
 
 .bc-note { position: relative; margin: 9px 2px 0; font: 500 .78rem/1.35 var(--font-body); opacity: .92; }
@@ -1194,7 +1167,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
 /* Phone on its side: the next-theme badge moves up beside the logo so it doesn't sit on the Play button. */
 @media (max-height: 560px) and (min-aspect-ratio: 5/4) { html.on-home .goal-badge { top: 0; } }
 /* Short phones (iPhone SE and smaller): a slimmer results hero so "Next level" sits on screen without scrolling. */
-@media (max-height: 720px) {
+@media (max-height: 780px) {
   .win-page { gap: 8px; }
   .win-ribbon { margin-top: 6px; }
   .win-hero { height: 140px; }
@@ -1210,6 +1183,30 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
   .win-card.st { padding: 12px 14px 10px; }
   .st-track { margin-top: 44px; }
 }
+/* Short phones (SE and smaller): tighter still, so the whole results page fits without scrolling. */
+@media (max-height: 680px) {
+  .win { padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .win-page { gap: 6px; }
+  .win-hero { height: 112px; }
+  .rays { width: 230px; height: 230px; }
+  .win-hero .glow { width: 120px; height: 120px; }
+  .win-hero .podium { width: 140px; height: 22px; bottom: 6px; }
+  .win-cats { margin-bottom: 8px; }
+  .win-cats svg { width: 70px; height: 70px; }
+  .win-stars svg { width: 42px; height: 42px; }
+  .win-stars svg:nth-child(2) { width: 56px; height: 56px; translate: 0 -8px; }
+  .win h3 { font-size: 2rem; }
+  .win-card { padding: 10px 12px; gap: 8px; }
+  .win-card.st { padding: 10px 12px 8px; gap: 6px; }
+  .st-head b { font-size: 1.5rem; }
+  .st-track { margin-top: 40px; height: 34px; }
+  .win-btns .chunky { padding: 13px; font-size: 1.15rem; }
+  .win-btns .soft { padding: 11px 8px; }
+}
+/* Whatever is left over (very small screens, big system text, the gift card and the video button together)
+   is handled by fitWin(), which shrinks the page just enough to fit. The results page never scrolls. */
+.win.fit { overflow: hidden; align-content: center; }
+.win.fit .win-page { min-height: 0; }
 /* Long messages wrap instead of running off a narrow screen. In a puzzle (no tab bar) the toast sits lower,
    clear of the Undo, Hint and Clear buttons. */
 .toast { white-space: normal; width: max-content; max-width: calc(100% - 32px); text-align: center; }
@@ -1369,21 +1366,6 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     </symbol>
     <!-- ===== Collectible skins: fur patterns, accessories and effects ===== -->
     <!-- Fur patterns (Rare and up), painted over the fur only, in each cat's own 0-100 space. -->
-    <pattern id="p-calico" patternUnits="userSpaceOnUse" width="100" height="100">
-      <rect width="100" height="100" fill="#fffaf2" opacity=".6"/>
-      <path d="M6 32 Q6 10 24 8 Q42 10 46 24 Q42 40 26 42 Q10 44 6 32Z" fill="#ea8a2e" opacity=".9"/>
-      <path d="M60 16 Q72 4 90 12 Q98 26 92 40 Q80 48 68 40 Q56 30 60 16Z" fill="#3a2c27" opacity=".9"/>
-      <path d="M70 74 Q80 64 92 70 Q94 86 80 90 Q68 88 70 74Z" fill="#ea8a2e" opacity=".85"/>
-      <path d="M8 66 Q14 58 22 64 Q24 76 14 78 Q6 76 8 66Z" fill="#3a2c27" opacity=".8"/>
-    </pattern>
-    <pattern id="p-calico2" patternUnits="userSpaceOnUse" width="100" height="100">
-      <rect width="100" height="100" fill="#fffaf2" opacity=".3"/>
-      <path d="M94 32 Q94 10 76 8 Q58 10 54 24 Q58 40 74 42 Q90 44 94 32Z" fill="#ea8a2e" opacity=".9"/>
-      <path d="M40 16 Q28 4 10 12 Q2 26 8 40 Q20 48 32 40 Q44 30 40 16Z" fill="#3a2c27" opacity=".9"/>
-      <path d="M12 72 Q20 64 30 72 Q30 86 18 88 Q8 84 12 72Z" fill="#3a2c27" opacity=".85"/>
-      <path d="M30 60 Q38 54 46 60 Q44 70 36 70 Q28 68 30 60Z" fill="#3a2c27" opacity=".8"/>
-      <path d="M78 66 Q86 60 92 66 Q94 76 86 78 Q78 76 78 66Z" fill="#ea8a2e" opacity=".8"/>
-    </pattern>
     <pattern id="p-tiger" patternUnits="userSpaceOnUse" width="100" height="100">
       <g fill="#3a1d0a" opacity=".78">
         <path d="M40 12 Q43 19 42 27 Q46 20 45 12Z"/><path d="M48 9 Q51 16 50 22 Q54 16 53 9Z"/><path d="M60 12 Q57 19 58 27 Q54 20 55 12Z"/>
@@ -1401,16 +1383,6 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
         <path d="M95 50 Q85 47 75 52 Q85 55 95 54Z"/><path d="M94 61 Q84 59 75 63 Q84 66 93 65Z"/><path d="M90 72 Q83 70 77 74 Q84 77 90 76Z"/>
         <path d="M12 34 Q21 35 27 42 Q19 42 11 39Z"/><path d="M88 34 Q79 35 73 42 Q81 42 89 39Z"/>
         <path d="M34 86 Q40 82 44 88 Q38 90 34 86Z"/><path d="M66 86 Q60 82 56 88 Q62 90 66 86Z"/>
-      </g>
-    </pattern>
-    <pattern id="p-cow" patternUnits="userSpaceOnUse" width="100" height="100">
-      <rect width="100" height="100" fill="#fff" opacity=".72"/>
-      <g fill="#2a2524" opacity=".92">
-        <path d="M10 30 Q12 14 26 14 Q38 18 36 30 Q32 42 20 40 Q10 40 10 30Z"/>
-        <path d="M66 12 Q78 8 86 18 Q90 30 80 32 Q70 32 66 24 Q62 16 66 12Z"/>
-        <path d="M76 66 Q86 60 92 70 Q90 82 80 82 Q72 78 76 66Z"/>
-        <path d="M12 72 Q18 68 22 74 Q20 80 14 79 Q9 77 12 72Z"/>
-        <path d="M54 84 Q60 80 64 86 Q60 92 55 90Z"/>
       </g>
     </pattern>
     <pattern id="p-tux" patternUnits="userSpaceOnUse" width="100" height="100">
@@ -1463,40 +1435,12 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     <pattern id="p-holow" patternUnits="userSpaceOnUse" width="100" height="100"><rect width="100" height="100" fill="url(#g-holow)"/></pattern>
     <linearGradient id="g-silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9d3de"/><stop offset="1" stop-color="#76818e"/></linearGradient>
     <pattern id="p-silver" patternUnits="userSpaceOnUse" width="100" height="100"><rect width="100" height="100" fill="url(#g-silver)"/></pattern>
-    <pattern id="p-milk" patternUnits="userSpaceOnUse" width="100" height="100"><rect width="100" height="100" fill="#fff4f7" opacity=".5"/></pattern>
-    <pattern id="p-cowb" patternUnits="userSpaceOnUse" width="100" height="100">
-      <rect width="100" height="100" fill="#fff" opacity=".72"/>
-      <g fill="#8a5232" opacity=".9">
-        <path d="M10 30 Q12 14 26 14 Q38 18 36 30 Q32 42 20 40 Q10 40 10 30Z"/>
-        <path d="M66 12 Q78 8 86 18 Q90 30 80 32 Q70 32 66 24 Q62 16 66 12Z"/>
-        <path d="M76 66 Q86 60 92 70 Q90 82 80 82 Q72 78 76 66Z"/>
-        <path d="M12 72 Q18 68 22 74 Q20 80 14 79 Q9 77 12 72Z"/>
-        <path d="M54 84 Q60 80 64 86 Q60 92 55 90Z"/>
-      </g>
-    </pattern>
     <pattern id="p-tuxg" patternUnits="userSpaceOnUse" width="100" height="100">
       <path fill-rule="evenodd" fill="#e07a2c" opacity=".85" d="M0 0H100V100H0Z M50 54 C33 54 27 66 29 80 C33 96 67 96 71 80 C73 66 67 54 50 54Z"/>
       <path d="M50 54 C33 54 27 66 29 80 C33 96 67 96 71 80 C73 66 67 54 50 54Z" fill="#fff" opacity=".55"/>
     </pattern>
     <path id="spark4" d="M0 -1 Q.14 -.14 1 0 Q.14 .14 0 1 Q-.14 .14 -1 0 Q-.14 -.14 0 -1Z"/>
 
-    <symbol id="acc-berry" viewBox="0 0 100 100" overflow="visible">
-      <g filter="url(#acc-drop)" transform="rotate(-14 50 14)">
-        <path d="M33 17 Q33 1 50 1 Q67 1 67 17 Q59 25 50 25 Q41 25 33 17Z" fill="#ea3b52" stroke="#9e1f33" stroke-width="1.2"/>
-        <path d="M33 17 Q33 1 50 1 Q67 1 67 17 Q59 25 50 25 Q41 25 33 17Z" fill="url(#acc-vol)"/>
-        <g fill="#ffe08a"><ellipse cx="41" cy="10" rx="1" ry="1.5"/><ellipse cx="50" cy="8" rx="1" ry="1.5"/><ellipse cx="59" cy="10" rx="1" ry="1.5"/><ellipse cx="45" cy="16" rx="1" ry="1.5"/><ellipse cx="55" cy="16" rx="1" ry="1.5"/><ellipse cx="39" cy="18" rx="1" ry="1.4"/><ellipse cx="61" cy="18" rx="1" ry="1.4"/><ellipse cx="50" cy="21" rx="1" ry="1.4"/></g>
-        <path d="M40 3 L44 -3 L49 2 L53 -4 L56 2 L61 -1 L60 5 Q50 9 40 3Z" fill="#5fb84a" stroke="#2f6b22" stroke-width="1"/>
-      </g>
-    </symbol>
-    <symbol id="acc-frog" viewBox="0 0 100 100" overflow="visible">
-      <g filter="url(#acc-drop)">
-        <circle cx="36" cy="14" r="9.5" fill="#79c85a" stroke="#2f6b22" stroke-width="1.2"/><circle cx="36" cy="14" r="9.5" fill="url(#acc-vol)"/>
-        <circle cx="64" cy="14" r="9.5" fill="#79c85a" stroke="#2f6b22" stroke-width="1.2"/><circle cx="64" cy="14" r="9.5" fill="url(#acc-vol)"/>
-        <circle cx="36" cy="12.5" r="5.8" fill="#fff"/><circle cx="64" cy="12.5" r="5.8" fill="#fff"/>
-        <circle cx="37" cy="13" r="3.2" fill="#1d2a12"/><circle cx="63" cy="13" r="3.2" fill="#1d2a12"/>
-        <circle cx="38.2" cy="11.6" r="1.1" fill="#fff"/><circle cx="64.2" cy="11.6" r="1.1" fill="#fff"/>
-      </g>
-    </symbol>
     <symbol id="acc-bell" viewBox="0 0 100 100" overflow="visible">
       <g filter="url(#acc-drop)">
         <path d="M22 84 Q50 99 78 84" fill="none" stroke="var(--collar, #d9434f)" stroke-width="5.5" stroke-linecap="round"/>
@@ -1723,8 +1667,6 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       <use href="#acc-beanie" y="-4" width="100" height="100" style="display: var(--acc-beanie, none)"/>
       <use href="#acc-bow" width="100" height="100" style="display: var(--acc-bow, none)"/>
       <use href="#acc-crown" y="-4" width="100" height="100" style="display: var(--acc-crown, none)"/>
-      <use href="#acc-berry" width="100" height="100" style="display: var(--acc-berry, none)"/>
-      <use href="#acc-frog" width="100" height="100" style="display: var(--acc-frog, none)"/>
       <use href="#acc-bell" width="100" height="100" style="display: var(--acc-bell, none)"/>
       <use href="#acc-tux" width="100" height="100" style="display: var(--acc-tux, none)"/>
       <use href="#acc-witch" width="100" height="100" style="display: var(--acc-witch, none)"/>
@@ -1779,8 +1721,6 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       <use href="#acc-beanie" y="-4" width="100" height="100" style="display: var(--acc-beanie, none)"/>
       <use href="#acc-bow" width="100" height="100" style="display: var(--acc-bow, none)"/>
       <use href="#acc-crown" y="-4" width="100" height="100" style="display: var(--acc-crown, none)"/>
-      <use href="#acc-berry" width="100" height="100" style="display: var(--acc-berry, none)"/>
-      <use href="#acc-frog" width="100" height="100" style="display: var(--acc-frog, none)"/>
       <use href="#acc-bell" width="100" height="100" style="display: var(--acc-bell, none)"/>
       <use href="#acc-tux" width="100" height="100" style="display: var(--acc-tux, none)"/>
       <use href="#acc-witch" width="100" height="100" style="display: var(--acc-witch, none)"/>
@@ -2085,14 +2025,10 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     { id: "pumpkin", name: "Pumpkin Patch", tag: "Spooky-cozy autumn", r: "common", v: { "eye2-base": "initial", muted: "#885e43", bg: "#fbe6cf", surface: "#fffaf3", cell: "#fff1e2", ink: "#4a2a17", accent: "#e8742a", "on-accent": "#ffffff", line: "#efcfae", sun: "#d9661f", "sun-core": "#ffab5e", moon: "#6c4f8f" } },
     { id: "snow", name: "Snow Day", tag: "Warm winter hats", r: "common", v: { "eye2-base": "initial", muted: "#526c88", bg: "#e3f0fa", surface: "#ffffff", cell: "#eef6fd", ink: "#1f3550", accent: "#d9434f", "on-accent": "#ffffff", line: "#c3d9ec", sun: "#e0873a", "sun-core": "#ffc98f", moon: "#8aa9c9" } },
     { id: "lavender", name: "Lavender", tag: "Bows and blooms", r: "common", v: { "eye2-base": "initial", muted: "#705d90", bg: "#ece4fa", surface: "#fdfbff", cell: "#f3edfd", ink: "#3b2a5a", accent: "#9b6fd6", "on-accent": "#ffffff", line: "#d3c4ee", sun: "#e48a4a", "sun-core": "#ffc49a", moon: "#7a6bc4" } },
-    { id: "strawberry", name: "Strawberry Milk", tag: "Berry beret", r: "common", v: { "eye2-base": "initial", muted: "#a0606f", bg: "#ffe8ee", surface: "#fffafb", cell: "#fff0f4", ink: "#5a2232", accent: "#e8445e", "on-accent": "#ffffff", line: "#f5c6d2", sun: "#e0606e", "sun-core": "#ffb3bd", moon: "#f6c3d4", alt: "#6cbf6a" } },
-    { id: "froggy", name: "Froggy", tag: "Pond-hopper hood", r: "common", v: { "eye2-base": "initial", muted: "#5f7d55", bg: "#e2f2d9", surface: "#fbfff8", cell: "#eef8e7", ink: "#24401c", accent: "#3fa34d", "on-accent": "#ffffff", line: "#c0dfac", sun: "#a2b83a", "sun-core": "#c6e27a", moon: "#7dbf8a", alt: "#f0a83c" } },
     { id: "midnight", name: "Midnight", tag: "Starry night", r: "rare", v: { "eye2-base": "initial", muted: "#a9afd6", bg: "#0f1230", surface: "#1a1d42", cell: "#212553", ink: "#eef0ff", accent: "#ffd56b", "on-accent": "#1a1d42", line: "#383e7a", sun: "#e89a2c", "sun-core": "#ffd27a", moon: "#b8c0f0" } },
     { id: "ocean", name: "Deep Ocean", tag: "Bubbly deep sea", r: "rare", v: { "eye2-base": "initial", muted: "#a2d3df", bg: "#08334a", surface: "#0e4158", cell: "#124c63", ink: "#e6fbff", accent: "#ff9670", "on-accent": "#08334a", line: "#216d86", sun: "#f07a52", "sun-core": "#ffb999", moon: "#7fe0ea" } },
-    { id: "calico", name: "Calico Café", tag: "Patchy and proud", r: "rare", v: { "eye2-base": "initial", muted: "#8f7458", bg: "#fbf1e3", surface: "#fffdf9", cell: "#fdf5ea", ink: "#46301f", accent: "#d9733a", "on-accent": "#ffffff", line: "#ead7bd", sun: "#d9733a", "sun-core": "#f5e9da", moon: "#efe7de", alt: "#e48a3a" } },
     { id: "tiger", name: "Little Tiger", tag: "Bold stripes", r: "rare", v: { "eye2-base": "initial", muted: "#94684a", bg: "#fff0dc", surface: "#fffcf6", cell: "#fff4e6", ink: "#4a2610", accent: "#ef7d1f", "on-accent": "#ffffff", line: "#f0d2ab", sun: "#ef7d1f", "sun-core": "#ffab4a", moon: "#eef0f4", alt: "#3a7bd5" } },
     { id: "tux", name: "Gentlecat", tag: "Top hat and bow tie", r: "rare", v: { "eye2-base": "initial", muted: "#6f6a72", bg: "#efece7", surface: "#fbfaf8", cell: "#f6f4f0", ink: "#1e1d24", accent: "#2f2d38", "on-accent": "#ffffff", line: "#d8d2c8", sun: "#2f2d38", "sun-core": "#f3efe8", moon: "#e9e6ea", alt: "#c9a24a" } },
-    { id: "cow", name: "Moo Moo", tag: "Spots and a cowbell", r: "rare", v: { "eye2-base": "initial", muted: "#5d7489", bg: "#e6f3fd", surface: "#fbfdff", cell: "#f0f7fd", ink: "#1f3346", accent: "#3e94d8", "on-accent": "#ffffff", line: "#c6dcee", sun: "#e88aa0", "sun-core": "#fff3ee", moon: "#f2f2f4", alt: "#7cc46a" } },
     { id: "bee", name: "Busy Bee", tag: "Stripes and fluttering wings", r: "rare", v: { "eye2-base": "initial", muted: "#8a7444", bg: "#fff6d6", surface: "#fffdf4", cell: "#fff7de", ink: "#3e2c12", accent: "#e8a40e", "on-accent": "#ffffff", line: "#f0dc95", sun: "#f2b01e", "sun-core": "#ffd23a", moon: "#c9d6e6", alt: "#7fb7e8" } },
     { id: "arcade", name: "Neon Arcade", tag: "Neon glow", r: "epic", burst: { sh: "spark", c: ["#ff4fbf", "#44e8ff", "#fff3a6"] }, v: { "eye2-base": "initial", muted: "#b9a8de", bg: "#0a0712", surface: "#151024", cell: "#1b142e", ink: "#f7f0ff", accent: "#ff4fbf", "on-accent": "#0a0712", line: "#3d2c66", sun: "#ffd23a", "sun-core": "#fff09a", moon: "#44e8ff" } },
     { id: "galaxy", name: "Cosmic", tag: "Fur full of stars", r: "epic", burst: { sh: "star", c: ["#fff3c9", "#ff6ec7", "#4fd6ff"] }, v: { "eye2-base": "initial", muted: "#aaa4dc", bg: "#0b0a24", surface: "#16143c", cell: "#1d1a4a", ink: "#f2efff", accent: "#ff6ec7", "on-accent": "#16143c", line: "#3a3480", sun: "#ff9d6b", "sun-core": "#ffc79a", moon: "#9fb0ff", alt: "#4fd6ff" } },
@@ -2271,12 +2207,12 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       duo.className = "duo skin-preview sk-" + goal.id;
       duo.innerHTML = catSvg("sun", goal.id) + catSvg("moon", goal.id);
       duo.style.setProperty("--g-bg", goal.v.cell);
-      var len = 2 * Math.PI * 33, frac = Math.min(1, save.wallet / BOX.price);
-      $("g-tag").textContent = frac >= 1 ? "Open!" : save.wallet + "/" + BOX.price;
+      var len = 2 * Math.PI * 33, price = boxPrice(), frac = Math.min(1, save.wallet / price);
+      $("g-tag").textContent = frac >= 1 ? "Open!" : save.wallet + "/" + price;
       $("g-arc").setAttribute("stroke-dasharray", (len * frac).toFixed(1) + " 999");
       $("g-arc").style.opacity = frac > 0 ? 1 : 0;
       $("h-goal").classList.toggle("ready", frac >= 1);
-      $("h-goal").setAttribute("aria-label", frac >= 1 ? "Mystery Box ready to open" : "Next Mystery Box: " + save.wallet + " of " + BOX.price + " stars");
+      $("h-goal").setAttribute("aria-label", frac >= 1 ? "Mystery Box ready to open" : "Next Mystery Box: " + save.wallet + " of " + price + " stars");
     }
     // The gift waiting at the next 10th level, and how many levels are left to reach it.
     var done = Math.min(GIFT_EVERY, n - 1 - save.gift), left = GIFT_EVERY - done, glen = 2 * Math.PI * 33;
@@ -2508,7 +2444,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       tut.badTimer = setTimeout(function () {
         if (!tut || TUT[tut.step] !== L || tut.row[i] !== v) return;
         tutMsg(bad.msg, "bad"); Audio.sfx("oops"); tutRow(bad.cells, bad.edge);
-      }, 450);
+      }, ERROR_DELAY);
       return;
     }
     if (L.say && L.say[v] != null) tutMsg(L.say[v], v === L.answer ? "good" : "");
@@ -2664,7 +2600,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     var res = T.check(play.board, play.edges), names = ["sun", "moon"], words = ["Sunny", "Luna"];
     if (res.solved && !play.done) win();
     clearTimeout(errT);
-    var before = shown.cells.size;
+    var before = shown.cells.size, full = play.board.every(function (v) { return v !== -1; });
     if (changed != null && !reveal) {
       // Keep marks already showing that still apply (except on the square just tapped); new breaks wait for a pause.
       var keep = Array.from(shown.cells).filter(function (i) { return i !== changed && res.badCells.has(i); });
@@ -2674,15 +2610,15 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
           var e = play.edges[j]; return e.a !== changed && e.b !== changed && res.badEdges.has(j);
         }))
       };
-      if (res.badCells.size > shown.cells.size || res.badEdges.size > shown.edges.size)
+      // A full board that isn't the answer also waits: the last square is often tapped through Sunny on the way to Luna.
+      if (res.badCells.size > shown.cells.size || res.badEdges.size > shown.edges.size || (full && !res.solved))
         errT = setTimeout(function () { if (play && !play.done) render(null, true); }, ERROR_DELAY);
     } else {
       shown = { cells: res.badCells, edges: res.badEdges };
     }
     var newBreak = (changed != null || reveal) && shown.cells.size > before;
     if (newBreak) { Audio.sfx("oops"); Haptic.go("oops"); play.oops = true; }
-    var full = play.board.every(function (v) { return v !== -1; });
-    if (changed != null && full && !res.solved) { toast("Not quite! Check the lines in red"); play.oops = true; }
+    if (reveal && full && !res.solved) { toast("Not quite! Check the lines in red"); play.oops = true; }
     // Only squares whose cat, state or name changed are touched: rebuilding all 36 cat pictures on
     // every tap was most of the cost of a move.
     cells.forEach(function (el, i) {
@@ -2823,6 +2759,21 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   }
   // (Not the very tap that finished the puzzle: that click is still bubbling up when the wave starts.)
   $("board").addEventListener("click", function () { if (celebrating && Date.now() - celebrateFrom > 350) revealWin(celebrating); });
+  // The results page always fits on one screen: if it is still taller than the screen, scale it down to fit.
+  function fitWin() {
+    var w = $("win"), pg = w.querySelector(".win-page");
+    if (w.hidden) return;
+    w.classList.remove("fit"); pg.style.zoom = "";
+    var over = w.scrollHeight - w.clientHeight;
+    if (over <= 1) return;
+    var cs = getComputedStyle(w), room = w.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    w.classList.add("fit");
+    pg.style.zoom = Math.max(.55, Math.floor(room / pg.offsetHeight * 1000) / 1000);
+  }
+  var fitQ = 0;
+  function queueFit() { cancelAnimationFrame(fitQ); fitQ = requestAnimationFrame(fitWin); }
+  window.addEventListener("resize", queueFit);
+  new MutationObserver(queueFit).observe($("win"), { attributes: true, attributeFilter: ["hidden"], subtree: true });
   function fillWin(r, live) {
     var got = r.got, gain = r.gain, prev = r.prev, oldBest = r.best, tkey = play.daily ? "d" + play.daily : play.level;
     $("win").dataset.filled = "1";
@@ -3198,8 +3149,10 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
 
   /* ---------- shop: Mystery Boxes ----------
      Stars buy boxes, each box holds one random cat look. The odds are on the shop card before every purchase.
-     No repeats while that rarity still has looks to find; once it is complete, a repeat pays stars back.
-     If 9 boxes in a row hold nothing Epic or better, the 10th is guaranteed to. */
+     A box never holds a look you already own: rarities you have finished drop out and the odds of the rest
+     grow to fill the gap (the shop shows the odds as they stand right now).
+     The price goes up by BOX.step stars for every level solved, from BOX.price up to BOX.max.
+     If 9 boxes in a row hold nothing Epic or better, the 10th is guaranteed to (while any are left to find). */
   var RAR = {
     starter: { name: "Starter" },
     common: { name: "Common", odds: 59, back: 5 },
@@ -3208,7 +3161,17 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     legendary: { name: "Legendary", odds: 3, back: 40 },
     mythic: { name: "Mythic", odds: 1, back: 80 }
   };
-  var TIERS = ["mythic", "legendary", "epic", "rare", "common"], BOX = { price: 20, pity: 10 };
+  var TIERS = ["mythic", "legendary", "epic", "rare", "common"], BOX = { price: 20, step: 1, max: 60, pity: 10 };
+  function boxPrice() { return Math.min(BOX.max, BOX.price + BOX.step * Object.keys(save.best).length); }
+  // Rarities that still have looks to find, best first.
+  function openTiers() { return TIERS.filter(function (r) { return SKINS.some(function (s) { return s.r === r && !ownsReal(s.id); }); }); }
+  function oddsNow() {
+    var open = openTiers(), tot = 0, out = {};
+    open.forEach(function (r) { tot += RAR[r].odds; });
+    TIERS.forEach(function (r) { out[r] = open.indexOf(r) < 0 ? 0 : RAR[r].odds / tot * 100; });
+    return out;
+  }
+  function pct(x) { return x === 0 ? "0%" : x < 1 ? "<1%" : (x < 10 ? Math.round(x * 10) / 10 : Math.round(x)) + "%"; }
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>';
   function skinOf(id) { return SKINS.filter(function (s) { return s.id === id; })[0] || SKINS[0]; }
   function ownsReal(id) { return save.owned.indexOf(id) >= 0; }
@@ -3238,19 +3201,19 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   }
   function renderStore() {
     renderWallet(); paintFree();
-    var left = missing(), b = boxState(), done = !left.length, can = save.wallet >= BOX.price;
+    var left = missing(), b = boxState(), done = !left.length, price = boxPrice(), can = save.wallet >= price, odds = oddsNow();
     $("bc-art").innerHTML = boxArt();
     $("bc-sub").textContent = done ? "You found every cat look. Amazing!" : left.length + " cat looks still to find.";
     var open = $("bc-open");
     open.disabled = done;
     open.classList.toggle("short", !can && !done);
-    open.innerHTML = done ? "All found!" : can ? "Open " + STAR + BOX.price : "Need " + STAR + (BOX.price - save.wallet) + " more";
-    open.setAttribute("aria-label", done ? "Collection complete" : "Open a Mystery Box for " + BOX.price + " stars");
+    open.innerHTML = done ? "All found!" : can ? "Open " + STAR + price : "Need " + STAR + (price - save.wallet) + " more";
+    open.setAttribute("aria-label", done ? "Collection complete" : "Open a Mystery Box for " + price + " stars");
     $("odds").innerHTML = TIERS.slice().reverse().map(function (r) {
-      return '<li style="--rc: var(--r-' + r + ')"><b>' + RAR[r].odds + "%</b>" + RAR[r].name + "</li>";
+      return '<li style="--rc: var(--r-' + r + ')"' + (odds[r] ? "" : ' class="done"') + "><b>" + (odds[r] ? pct(odds[r]) : "Done") + "</b>" + RAR[r].name + "</li>";
     }).join("");
-    var toGo = BOX.pity - b.dry;
-    $("bc-note").textContent = toGo <= 1 ? "Next box is guaranteed Epic or better." : "Epic or better guaranteed within " + toGo + " boxes.";
+    var toGo = BOX.pity - b.dry, topLeft = odds.epic + odds.legendary + odds.mythic > 0;
+    $("bc-note").textContent = done ? "" : (!topLeft ? "No repeats: every box is a new look." : toGo <= 1 ? "Next box is guaranteed Epic or better." : "Epic or better guaranteed within " + toGo + " boxes.") + " Price goes up as you solve levels.";
     $("coll-n").textContent = (SKINS.length - left.length) + "/" + SKINS.length;
     var box = $("skins"), built = !!box.firstChild;
     TIERS.forEach(function (r) {
@@ -3275,7 +3238,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     card.innerHTML = '<span class="rar-tag">' + RAR[s.r].name + '</span><div class="mini"><span>' + catSvg("sun", s.id) + "</span><span>" + catSvg("moon", s.id) +
       "</span><span>" + catSvg("moon", s.id) + "</span><span>" + catSvg("sun", s.id) + "</span></div><b>" + s.name + "</b><small>" + s.tag + '</small><button type="button"></button>';
     card.querySelector("button").onclick = function () {
-      if (!ownsReal(s.id)) { toast(RAR[s.r].name + ": " + RAR[s.r].odds + "% per Mystery Box"); return; }
+      if (!ownsReal(s.id)) { toast(RAR[s.r].name + ": " + pct(oddsNow()[s.r]) + " per Mystery Box"); return; }
       wear(s.id);
     };
     return card;
@@ -3291,25 +3254,25 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
 
   /* Picks what is in a box and saves it straight away, so closing the app mid-animation can't lose or reroll it. */
   function rollBox() {
-    var b = boxState(), pity = b.dry >= BOX.pity - 1;
-    var pool = (pity ? ["epic", "legendary", "mythic"] : ["common", "rare", "epic", "legendary", "mythic"]);
-    var draw = pool, tot = 0, x, r = draw[draw.length - 1];
+    var b = boxState(), open = openTiers(), top = open.filter(function (k) { return k !== "common" && k !== "rare"; });
+    // Only rarities with looks still to find, so a box never repeats one you own.
+    var draw = b.dry >= BOX.pity - 1 && top.length ? top : open, tot = 0, x, r = draw[draw.length - 1];
     draw.forEach(function (k) { tot += RAR[k].odds; });
     x = Math.random() * tot;
     for (var i = 0; i < draw.length; i++) { x -= RAR[draw[i]].odds; if (x < 0) { r = draw[i]; break; } }
-    var all = SKINS.filter(function (s) { return s.r === r; }), fresh = all.filter(function (s) { return !ownsReal(s.id); });
-    var from = fresh.length ? fresh : all, pick = from[Math.floor(Math.random() * from.length)], dup = !fresh.length;
+    var fresh = SKINS.filter(function (s) { return s.r === r && !ownsReal(s.id); }), pick = fresh[Math.floor(Math.random() * fresh.length)];
     b.n++; b.dry = r === "common" || r === "rare" ? b.dry + 1 : 0;
-    if (dup) save.wallet += RAR[r].back; else save.owned.push(pick.id);
+    save.owned.push(pick.id);
     persist(true);
-    return { s: pick, r: r, dup: dup, back: dup ? RAR[r].back : 0 };
+    return { s: pick, r: r, dup: false, back: 0 };
   }
 
   var boxRes = null, boxT = [];
   function buyBox() {
     if (!missing().length) return;
-    if (save.wallet < BOX.price) { toast("You need " + (BOX.price - save.wallet) + " more ★"); return; }
-    save.wallet -= BOX.price;
+    var price = boxPrice();
+    if (save.wallet < price) { toast("You need " + (price - save.wallet) + " more ★"); return; }
+    save.wallet -= price;
     boxRes = rollBox();
     renderWallet(); renderStore();
     var ov = $("box-ov");
@@ -3343,8 +3306,8 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     $("bo-sub").innerHTML = res.dup ? "Already in your collection, so here are <b>" + res.back + " stars</b> back." : "<b>New!</b> " + s.tag + ".";
     $("bo-equip").hidden = res.dup || save.skin === s.id;
     var again = $("bo-again"), left = missing().length;
-    again.disabled = !left || save.wallet < BOX.price;
-    again.innerHTML = left ? "Again " + STAR + BOX.price : "All found!";
+    again.disabled = !left || save.wallet < boxPrice();
+    again.innerHTML = left ? "Again " + STAR + boxPrice() : "All found!";
     card.hidden = false;
     var good = s.r === "epic" || s.r === "legendary" || s.r === "mythic", top = s.r === "legendary" || s.r === "mythic";
     Audio.sfx(good ? "win" : "star", 2);
@@ -3386,7 +3349,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     function ensure() {
       if (!ctx) {
         var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-        ctx = new AC(); master = ctx.createGain(); master.connect(ctx.destination); master.gain.value = muted ? 0 : 1;
+        ctx = new AC(); ctx.onstatechange = onState; master = ctx.createGain(); master.connect(ctx.destination); master.gain.value = muted ? 0 : 1;
         musicBus = ctx.createGain(); sfxBus = ctx.createGain(); musicBus.connect(master); sfxBus.connect(master);
         // The recorded clips skip the room reverb: they already sound like a real room, and on top of it they echoed.
         dryBus = ctx.createGain(); dryBus.connect(master);
@@ -3402,9 +3365,29 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
         var nd = noiseBuf.getChannelData(0); for (var n = 0; n < nd.length; n++) nd[n] = Math.random() * 2 - 1;
         volumes(); loadClips();
       }
-      if (ctx.state === "suspended") ctx.resume();
+      // "interrupted" is iOS's state after the app was in the background or a call came in: it needs a resume too.
+      if (ctx.state !== "running") wake(true);
       return ctx;
     }
+    /* Coming back to the app. Phones pause the audio while the app is in the background, and the old code only
+       restarted it from "suspended", so after switching apps the game stayed silent until it was closed for good.
+       Now every return resumes the context, the music restarts once it is really running, and a context the
+       phone refuses to wake (an iOS WebView bug) is swapped for a fresh one on the next tap. */
+    var stuckT = null;
+    function wake(fromTap) {
+      if (!ctx || document.hidden) return;
+      if (ctx.state !== "running") { try { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+      if (!fromTap) return;
+      clearTimeout(stuckT);
+      stuckT = setTimeout(function () {
+        if (!ctx || ctx.state === "running" || document.hidden) return;
+        var old = ctx; stopMusic(); ctx = null; rain = null;
+        try { old.close(); } catch (e) {}
+        ensure(); volumes();
+      }, 400);
+    }
+    function sleep() { stopMusic(); if (ctx && ctx.state === "running") { try { ctx.suspend(); } catch (e) {} } }
+    function onState() { if (ctx && ctx.state === "running" && save.music > 0 && !document.hidden) startMusic(); }
     function volumes() {
       if (!ctx) return;
       var m = (save.music || 0) / 100, f = (save.sound || 0) / 100;
@@ -3600,11 +3583,18 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       }
     }
     function startMusic() {
-      if (timer || !ctx || document.hidden) return;
+      // Started from onState once the context is really running, so the beat clock isn't frozen.
+      if (timer || !ctx || document.hidden || ctx.state !== "running") return;
       step = 0; nextBeat = ctx.currentTime + .1; startRain(); schedule(); timer = setInterval(schedule, 120); warmPiano();
     }
     function stopMusic() { clearInterval(timer); timer = null; if (ctx) stopRain(); }
-    document.addEventListener("visibilitychange", function () { if (document.hidden) stopMusic(); else if (ctx && save.music) startMusic(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) sleep(); else { wake(); onState(); } });
+    window.addEventListener("pageshow", function () { wake(); onState(); });
+    // In the phone app the WebView doesn't always send visibilitychange, so listen to the app itself too.
+    try {
+      var CapApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+      if (CapApp && CapApp.addListener) CapApp.addListener("appStateChange", function (st) { if (st && st.isActive) { wake(); onState(); } else sleep(); });
+    } catch (e) {}
     // First touch unlocks audio; button taps get a soft click.
     document.addEventListener("pointerdown", function () { if (ensure()) volumes(); }, { once: false, passive: true });
     document.addEventListener("click", function (e) {
