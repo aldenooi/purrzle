@@ -1130,9 +1130,9 @@ var t = 0, k; for (k in save.best) t += save.best[k]; for (k in save.daily || {}
 function starSvgs(n) {
 var s = ""; for (var i = 0; i < 3; i++) s += '<svg class="' + (i < n ? "on" : "") + '" viewBox="0 0 24 24"><use href="#star"/></svg>'; return s;
 }
-function toast(msg) {
+function toast(msg, ms) {
 var el = $("toast"); el.textContent = msg; el.hidden = false;
-clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, 1800);
+clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, ms || 1800);
 }
 var sayT = null;
 function say(text) {
@@ -2001,9 +2001,12 @@ after = done; earned = false; open = true; ready[kind] = false; Audio.hold(true)
 return {
 start: start,
 busy: function () { return open; },
-canReward: function () { return PORTAL || (NATIVE && ready.rewarded); },
 interstitial: function (done) { show("interstitial", function () { done(); }); },
 reward: function (done) {
+if (!PORTAL && !(NATIVE && ready.rewarded)) {
+if (on) load("rewarded");
+return toast("No video is ready right now. Please try again in a minute.", 3200);
+}
 show("rewarded", function (ok) { if (ok) done(); else toast("Watch the whole video to get the reward"); });
 },
 privacy: function () { return privacy; },
@@ -2012,11 +2015,17 @@ privacyForm: function () { if (AdMob) AdMob.showPrivacyOptionsForm().catch(funct
 })();
 function adsChanged() {
 paintBonus(); paintFree();
-$("s-privacy").hidden = !Ads.privacy();
+$("s-privacy").hidden = !NATIVE;
 }
-$("s-privacy").onclick = function () { $("sheet").hidden = true; Ads.privacyForm(); };
+$("s-privacy").onclick = function () {
+$("sheet").hidden = true;
+if (Ads.privacy()) return Ads.privacyForm();
+toast(Cap && Cap.getPlatform && Cap.getPlatform() === "ios"
+? "To change ad tracking, open iPhone Settings > Privacy & Security > Tracking."
+: "To change ad personalization, open your phone's Settings > Google > Ads.", 5000);
+};
 /* ---------- reward videos ---------- */
-function paintBonus() { $("win-bonus").hidden = !(play && play.result) || !!play.result.bonus || !Ads.canReward(); }
+function paintBonus() { $("win-bonus").hidden = WEB || !(play && play.result) || !!play.result.bonus; }
 $("win-bonus").onclick = function () {
 Ads.reward(function () {
 play.result.bonus = true; save.wallet += BONUS; persist(true); renderWallet();
@@ -2026,7 +2035,7 @@ Audio.sfx("coin"); toast("+" + BONUS + " bonus stars!"); paintBonus();
 function freeLeft() { var f = save.free || {}; return FREE_PER_DAY - (f.day === dayKey() ? f.n : 0); }
 function paintFree() {
 var left = freeLeft();
-$("freestars").hidden = WEB || (!Ads.canReward() && left > 0);
+$("freestars").hidden = WEB;
 $("fs-go").disabled = left <= 0;
 $("fs-sub").textContent = left > 0 ? "Watch a short video for " + BONUS + " stars (" + left + " left today)" : "That's all for today. Come back tomorrow!";
 }
@@ -2546,6 +2555,7 @@ var splash = $("splash");
 if (screen) splash.hidden = true;
 else setTimeout(function () { splash.classList.add("out"); setTimeout(function () { splash.hidden = true; }, 300); }, 650);
 setTimeout(Ads.start, screen ? 0 : 1200);
+adsChanged();
 setTimeout(function () {
 var st = $("store");
 if (!st.hidden) return;

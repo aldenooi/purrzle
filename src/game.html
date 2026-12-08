@@ -2163,9 +2163,9 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   function starSvgs(n) {
     var s = ""; for (var i = 0; i < 3; i++) s += '<svg class="' + (i < n ? "on" : "") + '" viewBox="0 0 24 24"><use href="#star"/></svg>'; return s;
   }
-  function toast(msg) {
+  function toast(msg, ms) {
     var el = $("toast"); el.textContent = msg; el.hidden = false;
-    clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, 1800);
+    clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, ms || 1800);
   }
   // Read a short message out on screen readers (VoiceOver, TalkBack) without showing anything.
   var sayT = null;
@@ -3110,24 +3110,36 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     return {
       start: start,
       busy: function () { return open; },
-      canReward: function () { return PORTAL || (NATIVE && ready.rewarded); },
       interstitial: function (done) { show("interstitial", function () { done(); }); },
       reward: function (done) {
+        // The reward buttons stay on screen even when no video has loaded yet (for example before the
+        // app is live, when AdMob may have no ad to give), so say so instead of doing nothing.
+        if (!PORTAL && !(NATIVE && ready.rewarded)) {
+          if (on) load("rewarded");
+          return toast("No video is ready right now. Please try again in a minute.", 3200);
+        }
         show("rewarded", function (ok) { if (ok) done(); else toast("Watch the whole video to get the reward"); });
       },
       privacy: function () { return privacy; },
       privacyForm: function () { if (AdMob) AdMob.showPrivacyOptionsForm().catch(function () {}); }
     };
   })();
-  // Anything that offers a reward video hides itself while no video is loaded.
+  // Everything the app can do is always on screen in the phone app. Reward buttons show even when
+  // no video has loaded (tapping one then says so), and Privacy choices is always in Settings.
   function adsChanged() {
     paintBonus(); paintFree();
-    $("s-privacy").hidden = !Ads.privacy();
+    $("s-privacy").hidden = !NATIVE;
   }
-  $("s-privacy").onclick = function () { $("sheet").hidden = true; Ads.privacyForm(); };
+  $("s-privacy").onclick = function () {
+    $("sheet").hidden = true;
+    if (Ads.privacy()) return Ads.privacyForm();
+    toast(Cap && Cap.getPlatform && Cap.getPlatform() === "ios"
+      ? "To change ad tracking, open iPhone Settings > Privacy & Security > Tracking."
+      : "To change ad personalization, open your phone's Settings > Google > Ads.", 5000);
+  };
 
   /* ---------- reward videos ---------- */
-  function paintBonus() { $("win-bonus").hidden = !(play && play.result) || !!play.result.bonus || !Ads.canReward(); }
+  function paintBonus() { $("win-bonus").hidden = WEB || !(play && play.result) || !!play.result.bonus; }
   $("win-bonus").onclick = function () {
     Ads.reward(function () {
       play.result.bonus = true; save.wallet += BONUS; persist(true); renderWallet();
@@ -3137,7 +3149,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   function freeLeft() { var f = save.free || {}; return FREE_PER_DAY - (f.day === dayKey() ? f.n : 0); }
   function paintFree() {
     var left = freeLeft();
-    $("freestars").hidden = WEB || (!Ads.canReward() && left > 0);
+    $("freestars").hidden = WEB;
     $("fs-go").disabled = left <= 0;
     $("fs-sub").textContent = left > 0 ? "Watch a short video for " + BONUS + " stars (" + left + " left today)" : "That's all for today. Come back tomorrow!";
   }
@@ -3701,6 +3713,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     else setTimeout(function () { splash.classList.add("out"); setTimeout(function () { splash.hidden = true; }, 300); }, 650);
     // Ads start once the home screen is up, so they never slow the first frame.
     setTimeout(Ads.start, screen ? 0 : 1200);
+    adsChanged();
     // Build the shop's cards while the player is on Home, so the first visit to the Shop is quick too.
     setTimeout(function () {
       var st = $("store");
