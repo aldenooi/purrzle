@@ -662,7 +662,8 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 }
 .win::before { content: ""; position: fixed; inset: 0; background: var(--motif, none); pointer-events: none; }
 @keyframes winIn { from { opacity: 0; } }
-.win-page { position: relative; width: 100%; max-width: 400px; min-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.win-page { position: relative; width: 100%; max-width: 400px; min-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.win-page > * { flex: none; }
 @keyframes drop { from { transform: translateY(-40px); opacity: 0; } }
 .win-hero { position: relative; display: grid; place-items: center; width: 100%; height: 170px; margin-top: auto; }
 .rays {
@@ -716,7 +717,7 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 /* "Level N clear": a cozy stitched ribbon. The band drops in with a bounce, the folded tails unfurl behind it,
    and a soft shine passes over now and then. */
 .win-ribbon { --rb-dk: color-mix(in srgb, var(--accent) 62%, #000); --rb-mid: color-mix(in srgb, var(--accent) 80%, #000);
-  position: relative; z-index: 1; margin-top: 12px; padding: 0 30px; color: #fff; animation: drop .6s cubic-bezier(.3, 1.5, .5, 1) both; }
+  position: relative; z-index: 1; margin-top: 0; padding: 0 30px; color: #fff; animation: drop .6s cubic-bezier(.3, 1.5, .5, 1) both; }
 .rb-band { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 11px 22px 13px; border-radius: 12px; overflow: hidden;
   background: linear-gradient(var(--acc-lt), var(--accent) 52%, color-mix(in srgb, var(--accent) 90%, #000));
   outline: 1.5px dashed rgb(255 255 255 / .6); outline-offset: -6px;
@@ -744,27 +745,29 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
   .rb-band { padding: 10px 14px 12px; } .rb-band svg { display: none; }
   .rb-band b { font-size: 1.05rem; } .rb-tail { width: 32px; top: 10px; }
 }
-.win-hero { height: 190px; }
-.rays { width: 380px; height: 380px; background: repeating-conic-gradient(color-mix(in srgb, var(--star) 46%, transparent) 0 8deg, transparent 8deg 20deg); }
-.win-hero .glow { position: absolute; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--star) 70%, #fff) 0, color-mix(in srgb, var(--star) 40%, transparent) 38%, transparent 70%); animation: breathe 2.4s ease-in-out infinite; }
+/* The cat stage is drawn from one height, --hero, so fitWin() can take from it just the height the screen is short. */
+.win { --hero: 190px; }
+.win-hero { height: var(--hero); }
+.rays { width: calc(var(--hero) * 2); height: calc(var(--hero) * 2); background: repeating-conic-gradient(color-mix(in srgb, var(--star) 46%, transparent) 0 8deg, transparent 8deg 20deg); }
+.win-hero .glow { position: absolute; width: var(--hero); height: var(--hero); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--star) 70%, #fff) 0, color-mix(in srgb, var(--star) 40%, transparent) 38%, transparent 70%); animation: breathe 2.4s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: scale(1.12); opacity: .8; } }
-.win-hero .podium { position: absolute; bottom: 10px; width: 210px; height: 34px; border-radius: 50%;
+.win-hero .podium { position: absolute; bottom: calc(var(--hero) * .053); width: calc(var(--hero) * 1.1); height: calc(var(--hero) * .18); border-radius: 50%;
   background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--star) 45%, #fff), color-mix(in srgb, var(--accent) 55%, var(--surface)) 75%);
   box-shadow: 0 7px 0 var(--acc-dk), 0 18px 26px -10px rgb(0 0 0 / .45); animation: rise .45s .1s ease-out both; }
-.win-cats { margin-bottom: 18px; }
-.win-cats svg { width: 116px; height: 116px; filter: drop-shadow(0 8px 6px rgb(0 0 0 / .25)); }
+.win-cats { margin-bottom: calc(var(--hero) * .095); }
+.win-cats svg { width: calc(var(--hero) * .61); height: calc(var(--hero) * .61); filter: drop-shadow(0 8px 6px rgb(0 0 0 / .25)); }
 .win-hero .spark { position: absolute; width: 18px; height: 18px; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   filter: drop-shadow(0 0 4px var(--star)); animation: twinkle 1.8s var(--d, 0s) ease-in-out infinite both; }
 @keyframes twinkle { 0%, 100% { transform: scale(0) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(90deg); opacity: 1; } }
-.win-stars { gap: 2px; margin-top: -18px; position: relative; z-index: 1; }
-.win-stars svg { width: 62px; height: 62px; overflow: visible; filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--star-off) 70%, #000)); }
-.win-stars svg:nth-child(2) { width: 84px; height: 84px; translate: 0 -14px; }
+.win-stars { gap: 2px; margin-top: -16px; position: relative; z-index: 1; }
+.win-stars svg { width: 56px; height: 56px; overflow: visible; filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--star-off) 70%, #000)); }
+.win-stars svg:nth-child(2) { width: 76px; height: 76px; translate: 0 -12px; }
 .win-stars svg.on { fill: url(#g-star); filter: drop-shadow(0 4px 0 var(--gold-dk)) drop-shadow(0 0 12px color-mix(in srgb, var(--star) 70%, transparent)); }
 .win-stars svg .rim { fill: none; stroke: var(--gold-dk); stroke-width: 1.1; stroke-linejoin: round; }
 .win-stars svg:not(.on) .rim, .win-stars svg:not(.on) .shine { display: none; }
 .win-stars svg .shine { fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; opacity: .75; }
 .win-stars svg.on::after { content: none; }
-.win h3 { font-weight: 900; font-size: 2.9rem; color: #fff; letter-spacing: .01em;
+.win h3 { font-weight: 900; font-size: 2.7rem; color: #fff; letter-spacing: .01em;
   text-shadow: 2px 0 0 var(--acc-dk), -2px 0 0 var(--acc-dk), 0 2px 0 var(--acc-dk), 0 -2px 0 var(--acc-dk),
     2px 2px 0 var(--acc-dk), -2px 2px 0 var(--acc-dk), 2px -2px 0 var(--acc-dk), -2px -2px 0 var(--acc-dk),
     0 5px 0 var(--acc-dk), 0 7px 0 color-mix(in srgb, var(--acc-dk) 80%, #000), 0 12px 18px rgb(0 0 0 / .3); }
@@ -797,7 +800,7 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 @media (prefers-reduced-motion: reduce) { .win * { animation-iteration-count: 1 !important; } }
 
 /* star timeline: why you got this many stars */
-.win-card.st { gap: 10px; padding: 16px 16px 14px; }
+.win-card.st { gap: 8px; padding: 14px 16px 12px; }
 .st-head { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .st-head svg { width: 26px; height: 26px; fill: none; stroke: var(--alt); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .st-head b { font: 800 1.9rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
@@ -1193,45 +1196,31 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .tut-card { margin: auto; flex: none; }
 /* Phone on its side: the next-theme badge moves up beside the logo so it doesn't sit on the Play button. */
 @media (max-height: 560px) and (min-aspect-ratio: 5/4) { html.on-home .goal-badge { top: 0; } }
-/* Short phones (iPhone SE and smaller): a slimmer results hero so "Next level" sits on screen without scrolling. */
-@media (max-height: 780px) {
-  .win-page { gap: 8px; }
-  .win-ribbon { margin-top: 6px; }
-  .win-hero { height: 140px; }
-  .rays { width: 290px; height: 290px; }
-  .win-hero .glow { width: 150px; height: 150px; }
-  .win-hero .podium { width: 170px; height: 28px; }
-  .win-cats { margin-bottom: 12px; }
-  .win-cats svg { width: 88px; height: 88px; }
-  .win-stars { margin-top: -14px; }
-  .win-stars svg { width: 50px; height: 50px; }
-  .win-stars svg:nth-child(2) { width: 66px; height: 66px; translate: 0 -10px; }
-  .win h3 { font-size: 2.4rem; }
-  .win-card.st { padding: 12px 14px 10px; }
-  .st-track { margin-top: 44px; }
-}
-/* Short phones (SE and smaller): tighter still, so the whole results page fits without scrolling. */
-@media (max-height: 680px) {
-  .win { padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
-  .win-page { gap: 6px; }
-  .win-hero { height: 112px; }
-  .rays { width: 230px; height: 230px; }
-  .win-hero .glow { width: 120px; height: 120px; }
-  .win-hero .podium { width: 140px; height: 22px; bottom: 6px; }
-  .win-cats { margin-bottom: 8px; }
-  .win-cats svg { width: 70px; height: 70px; }
-  .win-stars svg { width: 42px; height: 42px; }
-  .win-stars svg:nth-child(2) { width: 56px; height: 56px; translate: 0 -8px; }
-  .win h3 { font-size: 2rem; }
-  .win-card { padding: 10px 12px; gap: 8px; }
-  .win-card.st { padding: 10px 12px 8px; gap: 6px; }
-  .st-head b { font-size: 1.5rem; }
-  .st-track { margin-top: 40px; height: 34px; }
-  .win-btns .chunky { padding: 16px; font-size: 1.35rem; }
-  .win-btns .soft { padding: 11px 8px; }
-}
-/* Whatever is left over (very small screens, big system text, the gift card and the video button together)
-   is handled by fitWin(), which shrinks the page just enough to fit. The results page never scrolls. */
+/* Shorter screens: fitWin() tightens the results page in two steps, s1 and then s2, before it would shrink the whole page.
+   In each step the cat stage gives up only the height that is still missing. Steps follow the room left once the
+   notch and home bar are taken off, not the screen's height, so they suit every phone. */
+.win.s1 .win-page { gap: 8px; }
+.win.s1 .win-stars { margin-top: -14px; }
+.win.s1 .win-stars svg { width: 50px; height: 50px; }
+.win.s1 .win-stars svg:nth-child(2) { width: 66px; height: 66px; translate: 0 -10px; }
+.win.s1 h3 { font-size: 2.4rem; }
+.win.s1 .win-card.st { padding: 12px 14px 10px; }
+.win.s1 .st-track { margin-top: 48px; }
+.win.s2 { padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+.win.s2 .win-page { gap: 6px; }
+.win.s2 .win-stars { margin-top: -12px; }
+.win.s2 .win-stars svg { width: 42px; height: 42px; }
+.win.s2 .win-stars svg:nth-child(2) { width: 56px; height: 56px; translate: 0 -8px; }
+.win.s2 h3 { font-size: 2rem; }
+.win.s2 .win-card.st { padding: 10px 12px 8px; gap: 6px; }
+.win.s2 .st-head b { font-size: 1.5rem; }
+.win.s2 .st-track { margin-top: 44px; height: 34px; }
+.win.s2 .st-pin .bub { left: -20px; width: 40px; height: 40px; }
+.win.s2 .st-pin .bub svg { width: 34px; height: 34px; }
+.win.s2 .bonus-btn { padding: 8px 14px; }
+.win.s2 .win-btns .chunky { padding: 16px; font-size: 1.35rem; }
+/* Whatever is still left over (a phone on its side, very large system text) is handled by fitWin(),
+   which shrinks the whole page just enough to fit. The results page never scrolls. */
 .win.fit { overflow: hidden; align-content: center; }
 .win.fit .win-page { min-height: 0; }
 /* Long messages wrap instead of running off a narrow screen. In a puzzle (no tab bar) the toast sits lower,
@@ -2760,17 +2749,33 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   // (Not the very tap that finished the puzzle: that click is still bubbling up when the wave starts.)
   $("board").addEventListener("click", function () { if (celebrating && Date.now() - celebrateFrom > 350) revealWin(celebrating); });
   // The results page always fits on one screen: if it is still taller than the screen, scale it down to fit.
+  // The results page never scrolls. fitWin() fits it to the room left between the notch and the home bar, in steps that
+  // keep the words and buttons full size as long as they can: the cat stage gives up spare height first (down to a floor),
+  // then the page tightens (s1, then s2) with the stage grown back to what fits, and only then does the whole page shrink.
+  var HERO_MIN = [150, 110, 84];
   function fitWin() {
-    var w = $("win"), pg = w.querySelector(".win-page");
+    var w = $("win"), pg = w.querySelector(".win-page"), hero = pg.querySelector(".win-hero");
     if (w.hidden) return;
-    w.classList.remove("fit"); pg.style.zoom = "";
-    var over = w.scrollHeight - w.clientHeight;
-    if (over <= 1) return;
-    var cs = getComputedStyle(w), room = w.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    w.classList.remove("fit", "s1", "s2"); pg.style.zoom = ""; w.scrollTop = 0;
+    var room = 0, over = 0;
+    function measure() {
+      var cs = getComputedStyle(w);
+      room = w.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      // Measure the parts, not the page's box: the box can be held to the screen while its parts run past it.
+      over = pg.lastElementChild.getBoundingClientRect().bottom - pg.getBoundingClientRect().top - room;
+    }
+    for (var step = 0; step < 3; step++) {
+      if (step) w.classList.add("s" + step);
+      w.style.removeProperty("--hero");
+      measure();
+      if (over <= 1) return;
+      var h = hero.offsetHeight - Math.ceil(over);
+      w.style.setProperty("--hero", Math.max(HERO_MIN[step], h) + "px");
+      if (h >= HERO_MIN[step]) return;
+    }
     w.classList.add("fit");
-    // "fit" holds the page's box to the screen and its parts run past it, so measure the parts, not the box.
-    var need = pg.lastElementChild.getBoundingClientRect().bottom - pg.getBoundingClientRect().top;
-    if (need > room) pg.style.zoom = Math.max(.5, Math.floor(room / need * 995) / 1000);
+    measure();
+    if (over > 1) pg.style.zoom = Math.max(.5, Math.floor(room / (room + over) * 995) / 1000);
   }
   var fitQ = 0;
   function queueFit() { cancelAnimationFrame(fitQ); fitQ = requestAnimationFrame(fitWin); }
