@@ -629,9 +629,9 @@ var CatPaint = (function () {
   }
   // Urgent looks paint at once. The rest (shop previews) use the browser's quiet moments, several at a time when there
   // is room; the shop's animations keep a slow phone busy, so a short timeout still lets one through every few frames.
-  var waiting = null;
+  var waiting = null, held = false;
   function pump() {
-    if (!ready || FAILED || !Q.length) return;
+    if (!ready || FAILED || !Q.length || (held && !Q[0].urgent)) return;
     var urgent = Q[0].urgent;
     if (waiting === "now" || (waiting === "idle" && !urgent)) return;
     waiting = urgent ? "now" : "idle";
@@ -642,7 +642,7 @@ var CatPaint = (function () {
     waiting = null;
     var t0 = now();
     try {
-      while (Q.length) {
+      while (Q.length && (Q[0].urgent || !held)) {
         var job = Q[0];
         encode(job, paint(job.kind, job.look, job.size));
         Q.shift();
@@ -656,7 +656,12 @@ var CatPaint = (function () {
     pump();
   }
 
-  var LOOKS = {}, API = { LOOKS: LOOKS, SPOT: SPOT, PATTERNS: Object.keys(PAT), init: init, get: get, paint: paint, lut: lut, at: at, hex: hex, toLab: toLab, ready: function () { return ready; } };
+  // While a level is being played the game holds back pictures nobody is waiting for (shop previews), so taps never
+  // queue behind painting. Urgent ones (the cats on the board) still go.
+  function hold(on) { held = !!on; pump(); }
+
+  var LOOKS = {}, API = { LOOKS: LOOKS, SPOT: SPOT, PATTERNS: Object.keys(PAT), init: init, get: get, paint: paint, hold: hold, lut: lut, at: at, hex: hex, toLab: toLab,
+    ready: function () { return ready; } };
   return API;
 })();
 if (typeof module !== "undefined") module.exports = CatPaint;

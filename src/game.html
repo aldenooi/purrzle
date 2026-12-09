@@ -2096,6 +2096,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     $("why").hidden = true;
     ["home", "levels", "store", "game"].forEach(function (s) { $(s).hidden = s !== screen; });
     var inGame = screen === "game";
+    CatPaint.hold(inGame);
     $("tabs").hidden = inGame; document.body.classList.toggle("playing", inGame);
     document.documentElement.classList.toggle("on-home", screen === "home");
     document.documentElement.classList.toggle("on-game", inGame);

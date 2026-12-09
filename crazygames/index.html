@@ -1523,9 +1523,9 @@ function done(url) { CACHE[job.key] = url; delete JOBS[job.key]; job.cbs.forEach
 if (c.toBlob && typeof URL !== "undefined" && URL.createObjectURL) c.toBlob(function (b) { done(b ? URL.createObjectURL(b) : c.toDataURL()); }, "image/webp", .92);
 else done(c.toDataURL());
 }
-var waiting = null;
+var waiting = null, held = false;
 function pump() {
-if (!ready || FAILED || !Q.length) return;
+if (!ready || FAILED || !Q.length || (held && !Q[0].urgent)) return;
 var urgent = Q[0].urgent;
 if (waiting === "now" || (waiting === "idle" && !urgent)) return;
 waiting = urgent ? "now" : "idle";
@@ -1536,7 +1536,7 @@ function run(idle) {
 waiting = null;
 var t0 = now();
 try {
-while (Q.length) {
+while (Q.length && (Q[0].urgent || !held)) {
 var job = Q[0];
 encode(job, paint(job.kind, job.look, job.size));
 Q.shift();
@@ -1548,7 +1548,9 @@ FAILED = true; Q.length = 0; API.error = e;
 }
 pump();
 }
-var LOOKS = {}, API = { LOOKS: LOOKS, SPOT: SPOT, PATTERNS: Object.keys(PAT), init: init, get: get, paint: paint, lut: lut, at: at, hex: hex, toLab: toLab, ready: function () { return ready; } };
+function hold(on) { held = !!on; pump(); }
+var LOOKS = {}, API = { LOOKS: LOOKS, SPOT: SPOT, PATTERNS: Object.keys(PAT), init: init, get: get, paint: paint, hold: hold, lut: lut, at: at, hex: hex, toLab: toLab,
+ready: function () { return ready; } };
 return API;
 })();
 if (typeof module !== "undefined") module.exports = CatPaint;
@@ -1806,6 +1808,7 @@ if (screen !== "game") { $("win").hidden = true; if (celebrating) { celebrating 
 $("why").hidden = true;
 ["home", "levels", "store", "game"].forEach(function (s) { $(s).hidden = s !== screen; });
 var inGame = screen === "game";
+CatPaint.hold(inGame);
 $("tabs").hidden = inGame; document.body.classList.toggle("playing", inGame);
 document.documentElement.classList.toggle("on-home", screen === "home");
 document.documentElement.classList.toggle("on-game", inGame);
