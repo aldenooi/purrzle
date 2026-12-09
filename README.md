@@ -6,6 +6,8 @@ Every 10 levels a gift of bonus stars waits on the map (bigger at 50 and 100). A
 
 - `src/core.js`: puzzle generator, solver and rule checker (plain JavaScript).
 - `src/game.html`: the game screen.
+- `src/paint.js`: paints Sunny and Luna for every look except Cozy, which keeps the plain pictures. Each look is a list of color ramps and patterns in `LOOKS`; the painter maps the plush picture's own light and shade through them, so the fur texture stays. It uses the parts maps `src/cat-sun-parts.webp` and `src/cat-moon-parts.webp` (ears, eyes, nose, lines), made by `python3 tools/cat-parts.py`; run that again only if the cat pictures change.
+- Each look's board squares are set in `src/game.html` (`--tile-sun`, `--tile-moon`, `--given-sun`, `--given-moon` in its `:root[data-skin="<id>"]` block). `tests/unit/skins.test.js` fails if a cat would blend into its square, or if Sunny and Luna would look too alike.
 - `python3 build.py`: builds `index.html` (installable web app) and refreshes `mobile/www`.
 - `crazygames/`: build for the CrazyGames game site (their SDK runs the ads). Zip `crazygames/index.html` and upload it at developer.crazygames.com.
 - `mobile/`: Capacitor project for the Android and iOS apps. See `mobile/README.md`.
@@ -14,7 +16,7 @@ Every push to `main` builds an Android app file (Actions > Android build > tango
 
 ## Tests and measurements
 
-- `npm test`: puzzle generator, solver, saved-game checks and font coverage (Node 22, no install needed).
+- `npm test`: puzzle generator, solver, saved-game checks, font coverage and skin contrast (Node 22, no install needed).
 - `npm run test:e2e`: plays the built `index.html` in Chromium: keyboard and screen reader support, dialogs, damaged saves, offline start and an axe accessibility audit. Needs `npm ci && npx playwright install chromium` once.
 - `npm run perf`: load time, cost of a tap, memory and axe issues on an emulated mid-range phone. Pass a folder holding an older `index.html` to compare builds.
 - `src/state.js` checks a save when the game starts, so a damaged save drops only the broken parts.
