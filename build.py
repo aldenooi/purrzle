@@ -2,10 +2,13 @@
 import pathlib, base64
 root = pathlib.Path(__file__).parent
 game = (root / "src/game.html").read_text().replace("/*CORE*/", (root / "src/core.js").read_text()).replace("/*STATE*/", (root / "src/state.js").read_text())
+# The cat painter (repaints the two cats for each look) and its parts maps (tools/cat-parts.py).
+game = game.replace("/*PAINT*/", (root / "src/paint.js").read_text())
 # The two cat pieces are painted images, inlined so the game stays one offline file.
 for kind in ("sun", "moon"):
     game = game.replace("/*CAT_" + kind.upper() + "*/", "data:image/webp;base64," + base64.b64encode((root / f"src/cat-{kind}.webp").read_bytes()).decode())
     game = game.replace("/*CAT_" + kind.upper() + "_MASK*/", "data:image/webp;base64," + base64.b64encode((root / f"src/cat-{kind}-mask.webp").read_bytes()).decode())
+    game = game.replace("/*CAT_" + kind.upper() + "_PARTS*/", "data:image/webp;base64," + base64.b64encode((root / f"src/cat-{kind}-parts.webp").read_bytes()).decode())
 # The recorded sounds (the bubble pop for placing a cat, the pop for Settings), inlined the same way.
 for kind in ("place", "pop"):
     game = game.replace("/*" + kind.upper() + "*/", "data:audio/mpeg;base64," + base64.b64encode((root / f"src/{kind}.mp3").read_bytes()).decode())
