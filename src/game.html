@@ -704,7 +704,9 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
   background: var(--surface); color: var(--ink); box-shadow: 0 3px 0 color-mix(in srgb, var(--surface) 80%, #000), 0 8px 14px -8px var(--shadow); }
 .win-x svg { width: 22px; height: 22px; fill: currentColor; }
 .win-x:active { transform: translateY(2px); }
-.win-btns .chunky { font-size: 1.3rem; padding: 17px; }
+.win-btns .chunky { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 1.6rem; padding: 22px 18px; border-radius: 18px; }
+/* An arrow after the label, so Next reads as the way on. */
+#win-next::before { content: ""; order: 1; flex: none; width: 24px; height: 24px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h14M12.5 5.5 19 12l-6.5 6.5' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h14M12.5 5.5 19 12l-6.5 6.5' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; }
 
 /* results page: depth pass */
 .win { --acc-dk: color-mix(in srgb, var(--accent) 68%, #000); --acc-lt: color-mix(in srgb, var(--accent) 70%, #fff);
@@ -1225,7 +1227,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
   .win-card.st { padding: 10px 12px 8px; gap: 6px; }
   .st-head b { font-size: 1.5rem; }
   .st-track { margin-top: 40px; height: 34px; }
-  .win-btns .chunky { padding: 13px; font-size: 1.15rem; }
+  .win-btns .chunky { padding: 16px; font-size: 1.35rem; }
   .win-btns .soft { padding: 11px 8px; }
 }
 /* Whatever is left over (very small screens, big system text, the gift card and the video button together)
@@ -1314,6 +1316,15 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
 .gift-card.open .gc-star { animation: starUp .9s 1.5s cubic-bezier(.3, 1.5, .5, 1) forwards; }
 @keyframes starUp { 0% { opacity: 0; translate: 0 10px; scale: .3; } 60% { opacity: 1; } 100% { opacity: 1; translate: 0 -10px; scale: 1; rotate: 360deg; } }
 .gift-card.open .gc-amt { animation: pop .45s 1.7s cubic-bezier(.3, 1.8, .5, 1) both; }
+/* On the results page the gift is a small chip under the title (icon, what it is, how many stars), so the Next button
+   gets the room. The time card follows it, and the buttons stay at the bottom. */
+.win .gift-card { order: 1; width: auto; max-width: 100%; grid-template-columns: 26px auto auto; gap: 8px; padding: 6px 8px 6px 10px; border-radius: 999px; margin-top: -4px; }
+.win .gc-box { width: 26px; height: 26px; }
+.win .gc-box > svg:first-child { width: 24px; height: 24px; }
+.win .gc-txt b { font-size: .92rem; white-space: nowrap; }
+.win .gc-txt small, .win .gc-bar { display: none; }
+.win .win-card.st { order: 2; }
+.win .win-btns { order: 3; }
 @keyframes lidOff { to { transform: translate(8px, -16px) rotate(22deg); opacity: 0; } }
 @keyframes burst { 0% { opacity: 0; scale: .4; } 30% { opacity: 1; } 100% { opacity: .55; scale: 1; } }
 
