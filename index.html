@@ -2989,6 +2989,7 @@ Everything is synthesized with Web Audio except the placing pop and the Settings
 iOS only allows audio after a tap, so the context starts on the first touch. */
 var Audio = (function () {
 var ctx = null, muted = false, master, musicBus, sfxBus, dryBus, noiseBuf, nextBeat = 0, step = 0, timer = null;
+try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) {}
 function ensure() {
 if (!ctx) {
 var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;

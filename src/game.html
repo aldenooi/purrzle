@@ -3385,6 +3385,9 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
      iOS only allows audio after a tap, so the context starts on the first touch. */
   var Audio = (function () {
     var ctx = null, muted = false, master, musicBus, sfxBus, dryBus, noiseBuf, nextBeat = 0, step = 0, timer = null;
+    // Safari 16.4+: tell iOS the game's sound is ambient (mixes with the user's music, follows the silent
+    // switch), the same as the app sets natively, so the browser doesn't switch the session type under us.
+    try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) {}
     function ensure() {
       if (!ctx) {
         var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
