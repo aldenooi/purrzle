@@ -549,6 +549,13 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 .chip svg { width: 30px; height: 30px; }
 .chip .sw { width: 24px; height: 24px; }
 .chip b { color: #4caf6a; }
+/* A hint's time cost: "+5s" rises from under the timer and the time flashes red. */
+.chip { position: relative; }
+.t-cost { position: absolute; right: 6px; top: 100%; font: 800 1rem/1 var(--font-display); color: var(--bad); pointer-events: none;
+  text-shadow: 0 1px 0 var(--surface), 0 0 6px var(--surface); animation: costUp 1.2s ease-out forwards; }
+@keyframes costUp { 0% { opacity: 0; transform: translateY(6px) scale(.7); } 18% { opacity: 1; transform: translateY(2px) scale(1.1); } 30% { transform: none; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-4px); } }
+.chip.cost #timer { animation: costFlash .9s ease-out; }
+@keyframes costFlash { 0%, 40% { color: var(--bad); } }
 .goals { display: grid; justify-items: center; gap: 2px; }
 .goals .gs { display: flex; gap: 1px; align-items: flex-end; }
 .goals .gs svg { width: 24px; height: 24px; fill: var(--star); transition: fill .3s; filter: drop-shadow(0 2px 0 color-mix(in srgb, var(--sun) 45%, transparent)); }
@@ -2843,8 +2850,17 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     else { play.board[h[0]] = h[1]; render(h[0]); }
     persist();
   };
-  // Hints are free: no ad, no time added.
+  // Each hint adds 5 seconds to the clock, with a "+5s" by the timer, so a solve that leans on hints earns fewer stars.
+  // Still no ad for a hint.
+  var HINT_COST = 5;
   $("hint").onclick = function () { useHint(); };
+  function chargeHint() {
+    play.elapsed += HINT_COST; renderClock();
+    var chip = $("timer").parentNode, tag = document.createElement("span");
+    tag.className = "t-cost"; tag.setAttribute("aria-hidden", "true"); tag.textContent = "+" + HINT_COST + "s";
+    chip.classList.remove("cost"); void chip.offsetWidth; chip.classList.add("cost");
+    chip.appendChild(tag); setTimeout(function () { tag.remove(); }, 1300);
+  }
   // A hint places the next cat you could work out yourself, highlights the cats that prove it, and says why.
   var CAT = ["Sunny", "Luna"];
   // Reason only from cats that are proven: the givens, then each step worked out from them.
@@ -2875,6 +2891,8 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     }
     if (pick == null || pick < 0) return;
     play.hints = (play.hints || 0) + 1;
+    // Charged before the cat goes in, so a hint that finishes the puzzle still counts in the final time.
+    chargeHint();
     set(pick, sol[pick]);
     if (play.done) return;
     cells[pick].focus({ preventScroll: true });
