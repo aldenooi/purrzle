@@ -1145,7 +1145,7 @@ body.web #freestars { display: none; }
 .freestars { background: linear-gradient(135deg, color-mix(in srgb, var(--star) 30%, var(--surface)), var(--surface)); }
 .freestars .chunky { display: inline-flex; align-items: center; gap: 4px; }
 .freestars .chunky:disabled { opacity: .5; }
-/* Watch a video for +3 stars: a glossy gold slab like the Next button, with a red play badge, a star chip and a passing shine. */
+/* Watch a video to double the level's stars: a glossy gold slab like the Next button, with a red play badge, a star chip and a passing shine. */
 .bonus-btn { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
   border: 0; border-radius: 16px; padding: 7px 8px 7px 8px; cursor: pointer; color: #5e3303; font: 700 1.1rem/1 var(--font-display); letter-spacing: .01em;
   text-shadow: 0 1px 0 rgb(255 255 255 / .6);
@@ -1907,7 +1907,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       <div class="gc-bar" id="gc-bar" hidden><i></i></div>
     </div>
     <div class="win-btns">
-      <button class="bonus-btn" id="win-bonus" type="button" aria-label="Watch a video for 3 bonus stars" hidden><span class="bb-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><span class="bb-txt">Watch a video</span><span class="bb-gain" aria-hidden="true">+3<svg viewBox="0 0 24 24"><use href="#star"/></svg></span></button>
+      <button class="bonus-btn" id="win-bonus" type="button" hidden><span class="bb-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><span class="bb-txt">Double your stars</span><span class="bb-gain" aria-hidden="true"><span id="bb-n">+3</span><svg viewBox="0 0 24 24"><use href="#star"/></svg></span></button>
       <button class="chunky" id="win-next" type="button">Next level</button>
       <div class="win-row" hidden>
         <button class="soft" id="win-replay" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>Replay</button>
@@ -2957,6 +2957,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   // Bigger gifts at every 50th and 100th level.
   function giftValue(lv) { return lv % 100 === 0 ? 20 : lv % 50 === 0 ? 10 : 5; }
   function paintWinGift(r, live) {
+    // Only a gift that just opened shows here; the countdown to the next one stays on the map, so it doesn't crowd the results.
     var card = $("win-gift"), g = r.gift, bar = $("gc-bar");
     card.classList.remove("open", "progress"); bar.hidden = true;
     if (g) {
@@ -2965,14 +2966,6 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       $("gc-amt").lastChild.textContent = "+" + g.amt;
       card.hidden = false; void card.offsetWidth; card.classList.add("open");
       if (live) setTimeout(function () { Audio.sfx("gift"); Haptic.go("gift"); }, 1450);
-    } else if (r.adv) {
-      var done = Math.min(GIFT_EVERY, nextLevel() - 1 - save.gift), left = GIFT_EVERY - done, next = save.gift + GIFT_EVERY;
-      $("gc-title").textContent = "Next gift: Level " + next;
-      $("gc-sub").textContent = left === 1 ? "Just 1 more level!" : left + " more levels to go";
-      $("gc-amt").lastChild.textContent = "+" + giftValue(next);
-      card.classList.add("progress"); card.hidden = false; bar.hidden = false;
-      var fill = bar.firstChild; fill.style.transition = "none"; fill.style.width = Math.max(0, done - 1) / GIFT_EVERY * 100 + "%"; void fill.offsetWidth;
-      fill.style.transition = ""; requestAnimationFrame(function () { fill.style.width = done / GIFT_EVERY * 100 + "%"; });
     } else card.hidden = true;
   }
 
@@ -3131,11 +3124,18 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   };
 
   /* ---------- reward videos ---------- */
-  function paintBonus() { $("win-bonus").hidden = WEB || !(play && play.result) || !!play.result.bonus; }
+  // After a win, a video doubles the stars that level just earned. Nothing earned (a replay that didn't beat the best), no button.
+  function paintBonus() {
+    var r = play && play.result, n = r ? r.gain : 0;
+    $("win-bonus").hidden = WEB || !r || !!r.bonus || n <= 0;
+    $("bb-n").textContent = "+" + n;
+    $("win-bonus").setAttribute("aria-label", "Watch a video to double your stars: " + n + " more");
+  }
   $("win-bonus").onclick = function () {
+    var n = play.result.gain;
     Ads.reward(function () {
-      play.result.bonus = true; save.wallet += BONUS; persist(true); renderWallet();
-      Audio.sfx("coin"); toast("+" + BONUS + " bonus stars!"); paintBonus();
+      play.result.bonus = true; save.wallet += n; persist(true); renderWallet();
+      Audio.sfx("coin"); toast("Stars doubled! +" + n); paintBonus();
     });
   };
   function freeLeft() { var f = save.free || {}; return FREE_PER_DAY - (f.day === dayKey() ? f.n : 0); }
