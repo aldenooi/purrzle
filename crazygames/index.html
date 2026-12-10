@@ -3006,24 +3006,27 @@ volumes(); loadClips();
 if (ctx.state !== "running") wake(true);
 return ctx;
 }
-/* Coming back to the app. Phones pause the audio while the app is in the background, and the old code only
-restarted it from "suspended", so after switching apps the game stayed silent until it was closed for good.
-Now every return resumes the context, the music restarts once it is really running, and a context the
-phone refuses to wake (an iOS WebView bug) is swapped for a fresh one on the next tap. */
-var stuckT = null;
+/* Coming back to the app. Phones pause the audio while the app is in the background. Resuming the old
+context wasn't enough on iPhones: the WebView often reports it "running" again while nothing comes out
+(iOS ends the app's audio session and never restarts it for that context), so the game stayed silent.
+Now every return tries a resume so music can come straight back where that works, and the first tap
+after a return swaps in a brand new context. That swap happens inside the tap itself, because iOS only
+lets a context start sounding from a tap; the old code swapped in a timer, so the new one stayed mute. */
+var stale = false, stuckT = null;
 function wake(fromTap) {
 if (!ctx || document.hidden) return;
 if (ctx.state !== "running") { try { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
 if (!fromTap) return;
 clearTimeout(stuckT);
-stuckT = setTimeout(function () {
-if (!ctx || ctx.state === "running" || document.hidden) return;
-var old = ctx; stopMusic(); ctx = null; rain = null;
-try { old.close(); } catch (e) {}
-ensure(); volumes();
-}, 400);
+stuckT = setTimeout(function () { if (ctx && ctx.state !== "running" && !document.hidden) stale = true; }, 400);
 }
-function sleep() { stopMusic(); if (ctx && ctx.state === "running") { try { ctx.suspend(); } catch (e) {} } }
+function renew() {
+if (!stale || !ctx || document.hidden) return;
+stale = false; clearTimeout(stuckT);
+var old = ctx; stopMusic(); ctx = null; rain = null;
+try { old.onstatechange = null; var c = old.close(); if (c && c.catch) c.catch(function () {}); } catch (e) {}
+}
+function sleep() { stopMusic(); if (ctx) stale = true; if (ctx && ctx.state === "running") { try { ctx.suspend(); } catch (e) {} } }
 function onState() { if (ctx && ctx.state === "running" && save.music > 0 && !document.hidden) startMusic(); }
 function volumes() {
 if (!ctx) return;
@@ -3215,7 +3218,12 @@ try {
 var CapApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
 if (CapApp && CapApp.addListener) CapApp.addListener("appStateChange", function (st) { if (st && st.isActive) { wake(); onState(); } else sleep(); });
 } catch (e) {}
-document.addEventListener("pointerdown", function () { if (ensure()) volumes(); }, { once: false, passive: true });
+function unlock(e) {
+if (e.type === "touchend" && ctx && ctx.state === "running" && !stale) return;
+renew(); if (ensure()) volumes();
+}
+document.addEventListener("pointerdown", unlock, { passive: true });
+document.addEventListener("touchend", unlock, { passive: true });
 document.addEventListener("click", function (e) {
 var b = e.target.closest && e.target.closest("button");
 if (b && !b.classList.contains("cell") && !b.disabled) sfx("tap");
