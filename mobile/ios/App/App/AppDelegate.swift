@@ -10,7 +10,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Game sound: the iPhone ends the app's audio session when it goes to the background (or another app
         // takes the speaker), and the web view never turns it back on, so the game came back silent.
-        // "Ambient" lets the user's own music keep playing alongside the game and follows the silent switch;
+        // "Playback" means the game is heard even with the ringer switch on silent (players asked for that);
+        // mix-with-others lets the user's own music keep playing alongside it.
         // the session is switched back on every time the app comes to the front or an interruption ends.
         configureAudioSession()
         NotificationCenter.default.addObserver(self, selector: #selector(reactivateAudioSession),
@@ -24,7 +25,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     private func configureAudioSession() {
         let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+        try? session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
         try? session.setActive(true)
     }
 
