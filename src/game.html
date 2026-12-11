@@ -1250,10 +1250,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
    clear of the Undo, Hint and Clear buttons. */
 .toast { white-space: normal; width: max-content; max-width: calc(100% - 32px); text-align: center; }
 body.playing .toast { bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
-/* Solved: a wave rolls across the board from the top-left corner. Each cat crouches, springs up with a little stretch
-   and tilt, lands with a squash and settles with a small rebound, while a warm shine sweeps over its tile.
-   --wave is the cell's diagonal (0-10), so neighbours move together and the ripple reads as one smooth swell. */
-.board.solved .cell svg { transform-origin: 50% 88%; animation: solvedHop .95s both; animation-delay: calc(var(--wave, 0) * 58ms + 80ms); }
+/* Solved: the cats celebrate on the board before the results come in. Each win picks one of six dances at random
+   (never the same one twice in a row), named by the board's data-fx. Every cell knows where it sits:
+   --wave is its diagonal (0-10), --r and --c its row and column, --ring how far it is from the middle (0-2),
+   --spiral its place on a path that coils in from the top-left corner (0-35).
+   --fx-at is when this cell's cat starts; the tile's shine (::before) follows it. */
+.board.solved .cell svg { transform-origin: 50% 88%; }
+.board.solved .cell::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0; opacity: 0;
+  background: radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--star) 55%, #fff), transparent 75%);
+  animation: tileGlow .95s ease-out both; animation-delay: calc(var(--fx-at, 0ms) + 100ms); }
+@keyframes tileGlow { 30% { opacity: .9; } 100% { opacity: 0; } }
+
+/* 1. Wave: a swell rolls across the board from the top-left corner. Each cat crouches, springs up with a little stretch
+   and tilt, lands with a squash and settles with a small rebound. Neighbours on a diagonal move together. */
+.board.solved[data-fx="wave"] .cell { --fx-at: calc(var(--wave, 0) * 58ms + 80ms); }
+.board.solved[data-fx="wave"] .cell svg { animation: solvedHop .95s both; animation-delay: var(--fx-at); }
 .board.solved .cell:nth-child(odd) svg { --tilt: -5deg; } .board.solved .cell:nth-child(even) svg { --tilt: 5deg; }
 @keyframes solvedHop {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
@@ -1264,12 +1275,91 @@ body.playing .toast { bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
   88% { transform: translateY(0) scale(1.03, .97); animation-timing-function: ease-out; }
   100% { transform: none; }
 }
-.board.solved .cell::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0; opacity: 0;
-  background: radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--star) 55%, #fff), transparent 75%);
-  animation: tileGlow .95s ease-out both; animation-delay: calc(var(--wave, 0) * 58ms + 180ms); }
-@keyframes tileGlow { 30% { opacity: .9; } 100% { opacity: 0; } }
+
+/* 2. Ripple: a purr spreads out from the middle of the board in rings. Each cat puffs up big and wobbles back,
+   while a golden ring flashes round its tile. */
+.board.solved[data-fx="ripple"] .cell { --fx-at: calc(var(--ring, 0) * 190ms + 80ms); }
+.board.solved[data-fx="ripple"] .cell svg { transform-origin: 50% 60%; animation: rippleBoop 1s both; animation-delay: var(--fx-at); }
+.board.solved[data-fx="ripple"] .cell::before { background: none; box-shadow: inset 0 0 0 3px var(--star), 0 0 14px 2px color-mix(in srgb, var(--star) 70%, transparent);
+  animation: ringFlash .8s ease-out both; animation-delay: calc(var(--fx-at) + 60ms); }
+@keyframes rippleBoop {
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1.2); }
+  28% { transform: scale(1.3) translateY(-6%); animation-timing-function: ease-in-out; }
+  48% { transform: scale(.9) rotate(-6deg); }
+  66% { transform: scale(1.08) rotate(4deg); }
+  84% { transform: scale(.97) rotate(-1deg); }
+  100% { transform: none; }
+}
+@keyframes ringFlash { 0% { opacity: 0; transform: scale(.6); } 30% { opacity: 1; transform: scale(1.04); } 100% { opacity: 0; transform: scale(1.18); } }
+
+/* 3. Twirl: column by column, left to right, each cat hops and spins all the way round like a coin, then lands. */
+.board.solved[data-fx="twirl"] .cell { --fx-at: calc(var(--c, 0) * 120ms + var(--r, 0) * 22ms + 80ms); }
+.board.solved[data-fx="twirl"] .cell svg { transform-origin: 50% 50%; animation: twirlSpin .95s both; animation-delay: var(--fx-at); }
+@keyframes twirlSpin {
+  0% { transform: perspective(300px); animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  12% { transform: perspective(300px) translateY(4%) scale(1.06, .92); animation-timing-function: cubic-bezier(.25, .7, .4, 1); }
+  55% { transform: perspective(300px) translateY(-22%) rotateY(300deg) scale(1.05); animation-timing-function: cubic-bezier(.4, 0, .8, .5); }
+  72% { transform: perspective(300px) translateY(0) rotateY(360deg) scale(1.1, .9); animation-timing-function: ease-out; }
+  86% { transform: perspective(300px) translateY(-4%) rotateY(360deg) scale(.98, 1.02); }
+  100% { transform: perspective(300px) rotateY(360deg); }
+}
+
+/* 4. Chorus: all the Sunnys jump together, then all the Lunas answer, then everyone gives a little bounce.
+   Each tile flashes in its own cat's color as it jumps. */
+.board.solved[data-fx="chorus"] .cell { --fx-at: calc(var(--c, 0) * 14ms + 80ms); }
+.board.solved[data-fx="chorus"] .cell.v1 { --fx-at: calc(var(--c, 0) * 14ms + 500ms); }
+.board.solved[data-fx="chorus"] .cell svg { animation: chorusJump 1.35s both; animation-delay: var(--fx-at); }
+.board.solved[data-fx="chorus"] .cell.v0 svg { --tilt: -8deg; } .board.solved[data-fx="chorus"] .cell.v1 svg { --tilt: 8deg; }
+.board.solved[data-fx="chorus"] .cell::before { background: radial-gradient(70% 60% at 50% 40%, #fff, transparent 80%); animation-duration: .6s; }
+@keyframes chorusJump {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  8% { transform: translateY(4%) scale(1.12, .86); animation-timing-function: cubic-bezier(.2, .8, .35, 1); }
+  26% { transform: translateY(-34%) scale(.94, 1.1) rotate(var(--tilt)); animation-timing-function: cubic-bezier(.55, 0, .85, .35); }
+  40% { transform: translateY(0) scale(1.14, .86); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  50% { transform: none; }
+  /* The Lunas start 420ms later, so this second bounce lands for everyone at about the same moment. */
+  76% { transform: translateY(-10%) scale(.98, 1.04); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
+  88% { transform: translateY(0) scale(1.05, .95); animation-timing-function: ease-out; }
+  100% { transform: none; }
+}
+
+/* 5. Sway: like a happy crowd, the rows sway side to side, each row a beat after the one above and in the
+   opposite direction, then settle with a nod. */
+.board.solved[data-fx="sway"] .cell { --fx-at: calc(var(--r, 0) * 70ms + 80ms); --dir: 1; }
+.board.solved[data-fx="sway"] .cell[data-odd] { --dir: -1; }
+.board.solved[data-fx="sway"] .cell svg { animation: swayDance 1.3s ease-in-out both; animation-delay: var(--fx-at); }
+@keyframes swayDance {
+  0% { transform: none; }
+  18% { transform: translateX(calc(var(--dir) * -7%)) rotate(calc(var(--dir) * -14deg)); }
+  40% { transform: translateX(calc(var(--dir) * 7%)) rotate(calc(var(--dir) * 14deg)); }
+  60% { transform: translateX(calc(var(--dir) * -5%)) rotate(calc(var(--dir) * -9deg)); }
+  78% { transform: translateY(-6%) scale(1.05, .95); }
+  90% { transform: translateY(2%) scale(.98, 1.02); }
+  100% { transform: none; }
+}
+
+/* 6. Spiral: one by one, the cats pop up in a spiral that coils in from the top-left corner to the middle,
+   and a little star twinkles over each tile. */
+.board.solved[data-fx="spiral"] .cell { --fx-at: calc(var(--spiral, 0) * 30ms + 60ms); }
+.board.solved[data-fx="spiral"] .cell svg { transform-origin: 50% 70%; animation: spiralPop .55s both; animation-delay: var(--fx-at); }
+.board.solved[data-fx="spiral"] .cell::after { content: ""; position: absolute; left: 50%; top: 4%; width: 46%; aspect-ratio: 1; margin-left: -23%;
+  pointer-events: none; z-index: 2; opacity: 0; background: var(--star); filter: drop-shadow(0 0 4px #fff);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: twinkle .6s ease-out both; animation-delay: calc(var(--fx-at) + 120ms); }
+@keyframes spiralPop {
+  0% { transform: none; animation-timing-function: ease-in; }
+  20% { transform: scale(.72); animation-timing-function: cubic-bezier(.2, 1.6, .4, 1); }
+  55% { transform: scale(1.28) translateY(-8%) rotate(-6deg); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+@keyframes twinkle { 0% { opacity: 0; transform: translateY(20%) scale(.2) rotate(0deg); } 35% { opacity: 1; transform: translateY(-30%) scale(1) rotate(45deg); }
+  100% { opacity: 0; transform: translateY(-80%) scale(.4) rotate(120deg); } }
+
+/* Reduced motion: whichever dance was picked, each cat just gives one soft pulse, in the same order. */
 @media (prefers-reduced-motion: reduce) {
-  .board.solved .cell svg { animation: solvedCalm .6s ease-in-out both; animation-delay: calc(var(--wave, 0) * 40ms); }
+  .board.solved[data-fx] .cell svg { animation: solvedCalm .6s ease-in-out both; animation-delay: calc(var(--fx-at, 0ms) * .7); }
+  .board.solved[data-fx] .cell::after { animation: none; opacity: 0; }
+  .board.solved[data-fx] .cell::before { animation-name: tileGlow; transform: none; }
 }
 @keyframes solvedCalm { 50% { transform: scale(1.06); } }
 .board.solved .cell.v0, .board.solved .cell.v1 { transition: filter .3s; }
@@ -2509,7 +2599,13 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     boardEl.innerHTML = ""; cells = []; marks = []; signsAt = [];
     for (var i = 0; i < N * N; i++) {
       var b = document.createElement("button");
-      b.type = "button"; b.className = "cell"; b.id = "c" + i; b.style.setProperty("--wave", Math.floor(i / N) + i % N);
+      var r = Math.floor(i / N), c = i % N;
+      b.type = "button"; b.className = "cell"; b.id = "c" + i;
+      // Where the square sits, for the win dances (see .board.solved in the styles).
+      b.style.setProperty("--wave", r + c); b.style.setProperty("--r", r); b.style.setProperty("--c", c);
+      b.style.setProperty("--ring", Math.floor(Math.max(Math.abs(r - (N - 1) / 2), Math.abs(c - (N - 1) / 2))));
+      b.style.setProperty("--spiral", spiralAt()[i]);
+      if (r % 2) b.setAttribute("data-odd", "");
       // One square in the board is in the Tab order; arrow keys move between squares.
       b.tabIndex = i === focusAt ? 0 : -1;
       b.addEventListener("click", tap.bind(null, i));
@@ -2756,11 +2852,32 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     // A tap on the board skips the wait.
     var mine = play;
     celebrating = mine; celebrateFrom = Date.now();
+    $("board").dataset.fx = pickDance();
     $("board").classList.add("solved");
     clearTimeout(celebrateT);
     celebrateT = setTimeout(function () { revealWin(mine); }, WIN_DELAY);
   }
   var WIN_DELAY = 1900, celebrating = null, celebrateT = null, celebrateFrom = 0;
+  // The win dances (CSS .board.solved[data-fx]): one at random each time, never the same twice in a row.
+  var DANCES = ["wave", "ripple", "twirl", "chorus", "sway", "spiral"], lastDance = null;
+  function pickDance() {
+    var pool = DANCES.filter(function (d) { return d !== lastDance; });
+    return (lastDance = pool[Math.floor(Math.random() * pool.length)]);
+  }
+  // Each square's place on a path that coils clockwise from the top-left corner into the middle (the Spiral dance).
+  var spiral = null;
+  function spiralAt() {
+    if (spiral) return spiral;
+    var at = new Array(N * N), top = 0, left = 0, bottom = N - 1, right = N - 1, k = 0, j;
+    while (top <= bottom && left <= right) {
+      for (j = left; j <= right; j++) at[top * N + j] = k++;
+      for (j = top + 1; j <= bottom; j++) at[j * N + right] = k++;
+      if (top < bottom) for (j = right - 1; j >= left; j--) at[bottom * N + j] = k++;
+      if (left < right) for (j = bottom - 1; j > top; j--) at[j * N + left] = k++;
+      top++; left++; bottom--; right--;
+    }
+    return (spiral = at);
+  }
   function revealWin(mine) {
     if (celebrating !== mine) return;
     celebrating = null; clearTimeout(celebrateT);
