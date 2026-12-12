@@ -3276,7 +3276,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       return '<li style="--rc: var(--r-' + r + ')"' + (odds[r] ? "" : ' class="done"') + "><b>" + (odds[r] ? pct(odds[r]) : "Done") + "</b>" + RAR[r].name + "</li>";
     }).join("");
     var toGo = BOX.pity - b.dry, topLeft = odds.epic + odds.legendary + odds.mythic > 0;
-    $("bc-note").textContent = done ? "" : (!topLeft ? "No repeats: every box is a new look." : toGo <= 1 ? "Next box is guaranteed Epic or better." : "Epic or better guaranteed within " + toGo + " boxes.") + " Price goes up as you solve levels.";
+    $("bc-note").textContent = done ? "" : (!topLeft ? "No repeats: every box is a new look." : toGo <= 1 ? "Next box is guaranteed Epic or better." : "Epic or better guaranteed within " + toGo + " boxes.");
     $("coll-n").textContent = (SKINS.length - left.length) + "/" + SKINS.length;
     var box = $("skins"), built = !!box.firstChild;
     TIERS.forEach(function (r) {
