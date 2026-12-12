@@ -1,7 +1,7 @@
 <title>Purrzle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@400..800&family=Luckiest+Guy&display=swap">
 <style>
 /* Layout: a phone app shell. Top status bar, one screen at a time (home, level map, shop, puzzle),
    and a bottom tab bar. The cats on the board are the hero.
@@ -15,9 +15,10 @@
   --bad: #e8676b; --bad-soft: rgba(232, 103, 107, .16);
   --shadow: rgba(60, 50, 40, .14);
   --on-accent-shadow: color-mix(in srgb, var(--accent) 55%, #000);
-  --font-display: "Fredoka", "Avenir Next Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
-  --font-ui: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: "Fredoka", "Avenir Next Rounded", system-ui, -apple-system, sans-serif;
+  --font-display: "Grandstander", "Avenir Next Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-ui: "Grandstander", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Grandstander", "Avenir Next Rounded", system-ui, -apple-system, sans-serif;
+  --font-title: "Luckiest Guy", "Grandstander", "Arial Rounded MT Bold", system-ui, sans-serif;
 }
 /* Shop skins come after the system blocks so they win when equipped. */
 :root[data-skin="midnight"] { --eye2-base: initial; --on-accent-shadow: transparent; --alt: #8e9bef; --brand: #ffe3a1;
@@ -1165,8 +1166,7 @@ body.web #freestars { display: none; }
 .bonus-btn:active::after { animation: none; }
 .win-row:has(#win-share) { grid-template-columns: 1fr 1fr 1fr; }
 
-/* Sharper type for menus and instructions: Settings, How to play and the tutorial's sentences.
-   Fredoka stays for the logo, buttons and big headlines. */
+/* Menus and instructions: Settings, How to play and the tutorial sentences. Titles inside them use Luckiest Guy (end of this sheet). */
 #sheet .sheet, #sheet .sheet *, #how-sheet .sheet, #how-sheet .sheet *, .tut-text, .tut-msg, .tut-rules li { font-family: var(--font-ui) !important; }
 .set-head { font: 800 1.45rem/1 var(--font-ui) !important; letter-spacing: -.01em; text-shadow: 0 1px 0 var(--acc-dk); }
 #sheet .na-txt b { font-weight: 800 !important; font-size: 1.12rem !important; letter-spacing: -.01em; text-shadow: 0 1px 0 var(--acc-dk); }
@@ -1352,6 +1352,12 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   .gift-card.open .gc-burst { animation: none; opacity: .55; }
   .gift-card.open .gc-star { animation: none; opacity: 1; translate: 0 -10px; }
 }
+/* Titles: Luckiest Guy for the logo, screen and sheet titles, the win headline and the big buttons. It has capitals only,
+   so these read as short shouts; everything else stays in Grandstander. */
+.logo, .status h2, .g-head h2, .win h3, .sheet h3, #sheet .sheet .set-head, #sheet .sheet .set-head > span, #how-sheet .sheet h3, .chunky, .pillbtn, .rb-band b, .st-head b, .na-txt b {
+  font-family: var(--font-title) !important; font-weight: 400 !important; letter-spacing: .02em; }
+.pillbtn small, .chunky small { font-family: var(--font-body) !important; font-weight: 600 !important; letter-spacing: 0; }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3241,7 +3247,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       '<rect x="18" y="54" width="84" height="54" rx="10" fill="url(#mb-b)" stroke="#c4487a" stroke-width="2"/>' +
       '<rect x="52" y="54" width="16" height="54" fill="url(#mb-g)"/>' +
       '<g fill="#fff" opacity=".5"><circle cx="32" cy="94" r="3"/><circle cx="27" cy="88" r="1.6"/><circle cx="31" cy="86.5" r="1.6"/><circle cx="36" cy="87.5" r="1.6"/><circle cx="88" cy="74" r="3"/><circle cx="83" cy="68" r="1.6"/><circle cx="87" cy="66.5" r="1.6"/><circle cx="92" cy="67.5" r="1.6"/></g>' +
-      '<text x="60" y="97" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#fff" stroke="#c4487a" stroke-width="1.5" paint-order="stroke">?</text>' +
+      '<text x="60" y="97" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="700" font-size="30" fill="#fff" stroke="#c4487a" stroke-width="1.5" paint-order="stroke">?</text>' +
       '<g class="mb-lid" style="transform-box: fill-box; transform-origin: 50% 100%">' +
       '<path d="M22 40 L29 14 L47 36Z M98 40 L91 14 L73 36Z" fill="url(#mb-l)" stroke="#c4487a" stroke-width="2" stroke-linejoin="round"/>' +
       '<path d="M28 35 L31 22 L39 34Z M92 35 L89 22 L81 34Z" fill="#ffe3ec"/>' +
