@@ -3401,9 +3401,11 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
      iOS only allows audio after a tap, so the context starts on the first touch. */
   var Audio = (function () {
     var ctx = null, muted = false, master, musicBus, sfxBus, dryBus, noiseBuf, nextBeat = 0, step = 0, timer = null;
-    // Safari 16.4+: tell iOS the game's sound is ambient (mixes with the user's music, follows the silent
-    // switch), the same as the app sets natively, so the browser doesn't switch the session type under us.
-    try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) {}
+    // Safari 16.4+: tell iOS this is real playback, so the game is heard with the ringer switch on silent
+    // (left alone, iOS treats Web Audio as "ambient" and the silent switch mutes it). It still mixes with
+    // the player's own music. Set again on every return, as the app sets it natively too.
+    function sessionType() { try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch (e) {} }
+    sessionType();
     function ensure() {
       if (!ctx) {
         var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
@@ -3435,6 +3437,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
        lets a context start sounding from a tap; the old code swapped in a timer, so the new one stayed mute. */
     var stale = false, stuckT = null;
     function wake(fromTap) {
+      sessionType();
       if (!ctx || document.hidden) return;
       if (ctx.state !== "running") { try { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
       if (!fromTap) return;
@@ -3447,10 +3450,26 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       if (!stale || !ctx || document.hidden) return;
       stale = false; clearTimeout(stuckT);
       var old = ctx; stopMusic(); ctx = null; rain = null;
+      // Sounds built for the old context are rebuilt for the new one: on iPhones, buffers carried over from a
+      // closed context could play silent, which left the music (made of those piano buffers) mute after a return.
+      pianoCache = {}; bufs = {};
       try { old.onstatechange = null; var c = old.close(); if (c && c.catch) c.catch(function () {}); } catch (e) {}
     }
-    function sleep() { stopMusic(); if (ctx) stale = true; if (ctx && ctx.state === "running") { try { ctx.suspend(); } catch (e) {} } }
-    function onState() { if (ctx && ctx.state === "running" && save.music > 0 && !document.hidden) startMusic(); }
+    function sleep() { stopMusic(); clockAt = -1; if (ctx) stale = true; if (ctx && ctx.state === "running") { try { ctx.suspend(); } catch (e) {} } }
+    function onState() { if (ctx && ctx.state === "running" && save.music > 0 && !document.hidden && !held) startMusic(); }
+    /* Music watchdog. The music only restarted on a few events (a state change, the Settings slider, a delay
+       after a tap), and on iPhones some of them never come after a return, so the sound effects worked but the
+       music stayed off. Every couple of seconds, start the music if it should be playing.
+       If the context claims to be running but its clock has stopped, mark it stale so the next tap renews it. */
+    var held = false, clockAt = -1, clockSame = 0;
+    setInterval(function () {
+      if (!ctx || document.hidden) return;
+      if (ctx.state === "running") {
+        clockSame = ctx.currentTime === clockAt ? clockSame + 1 : 0; clockAt = ctx.currentTime;
+        if (clockSame >= 2) stale = true;
+      }
+      onState();
+    }, 2000);
     function volumes() {
       if (!ctx) return;
       var m = (save.music || 0) / 100, f = (save.sound || 0) / 100;
@@ -3459,7 +3478,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       dryBus.gain.setTargetAtTime(f * f * .9, ctx.currentTime, .02);
       // Start the music a moment after the tap: building the first piano notes takes a while on phones,
       // and doing it inside the first tap made that tap (often the Shop) feel slow to open.
-      if (m > 0) setTimeout(function () { if (save.music > 0) startMusic(); }, 600); else stopMusic();
+      if (m > 0) setTimeout(onState, 600); else stopMusic();
     }
     function note(bus, freq, t, dur, type, vol, glideTo) {
       var o = ctx.createOscillator(), g = ctx.createGain();
@@ -3671,7 +3690,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       if (b && !b.classList.contains("cell") && !b.disabled) sfx("tap");
     });
     // Quiet the music while a video ad plays.
-    function hold(on) { if (on) stopMusic(); else if (ctx && save.music) startMusic(); }
+    function hold(on) { held = !!on; if (on) stopMusic(); else onState(); }
     // CrazyGames' own mute button.
     function mute(on) { muted = !!on; if (master) master.gain.value = muted ? 0 : 1; }
     return { sfx: sfx, volumes: volumes, hold: hold, mute: mute };
