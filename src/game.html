@@ -1257,8 +1257,10 @@ body:has(#win:not([hidden])) .toast { top: calc(16px + env(safe-area-inset-top, 
    --wave is its diagonal (0-10), --r and --c its row and column, --ring how far it is from the middle (0-2),
    --spiral its place on a path that coils in from the top-left corner (0-35).
    --fx-at is when this cell's cat starts; the tile's shine (::before) follows it. */
-.board.solved .cell svg { transform-origin: 50% 88%; }
-.board.solved .cell::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0; opacity: 0;
+/* Only transform, rotate and opacity move, and each cat gets its own layer while it dances, so the phone's
+   graphics chip does the work and nothing is repainted frame by frame. */
+.board.solved .cell svg { transform-origin: 50% 88%; will-change: transform, rotate; }
+.board.solved .cell::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0; opacity: 0; will-change: opacity, transform;
   background: radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--star) 55%, #fff), transparent 75%);
   animation: tileGlow .95s ease-out both; animation-delay: calc(var(--fx-at, 0ms) + 100ms); }
 @keyframes tileGlow { 30% { opacity: .9; } 100% { opacity: 0; } }
@@ -1294,16 +1296,27 @@ body:has(#win:not([hidden])) .toast { top: calc(16px + env(safe-area-inset-top, 
 }
 @keyframes ringFlash { 0% { opacity: 0; transform: scale(.6); } 30% { opacity: 1; transform: scale(1.04); } 100% { opacity: 0; transform: scale(1.18); } }
 
-/* 3. Twirl: column by column, left to right, each cat hops and spins all the way round like a coin, then lands. */
-.board.solved[data-fx="twirl"] .cell { --fx-at: calc(var(--c, 0) * 120ms + var(--r, 0) * 22ms + 80ms); }
-.board.solved[data-fx="twirl"] .cell svg { transform-origin: 50% 50%; animation: twirlSpin .95s both; animation-delay: var(--fx-at); }
-@keyframes twirlSpin {
-  0% { transform: perspective(300px); animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
-  12% { transform: perspective(300px) translateY(4%) scale(1.06, .92); animation-timing-function: cubic-bezier(.25, .7, .4, 1); }
-  55% { transform: perspective(300px) translateY(-22%) rotateY(300deg) scale(1.05); animation-timing-function: cubic-bezier(.4, 0, .8, .5); }
-  72% { transform: perspective(300px) translateY(0) rotateY(360deg) scale(1.1, .9); animation-timing-function: ease-out; }
-  86% { transform: perspective(300px) translateY(-4%) rotateY(360deg) scale(.98, 1.02); }
-  100% { transform: perspective(300px) rotateY(360deg); }
+/* 3. Twirl: column by column, left to right, each cat winds up, leaps and pirouettes a full turn in the air,
+   then lands with a squash. The jump (transform) and the spin (the separate rotate property) are two animations,
+   so the spin turns at an even speed while the jump eases up and down like a real hop. */
+.board.solved[data-fx="twirl"] .cell { --fx-at: calc(var(--c, 0) * 110ms + var(--r, 0) * 20ms + 80ms); }
+.board.solved[data-fx="twirl"] .cell svg { transform-origin: 50% 58%;
+  animation: twirlHop 1s both, twirlTurn 1s both; animation-delay: var(--fx-at); }
+@keyframes twirlHop {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  12% { transform: translateY(4%) scale(1.1, .88); animation-timing-function: cubic-bezier(.2, .75, .35, 1); }
+  40% { transform: translateY(-28%) scale(.96, 1.05); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  66% { transform: translateY(0) scale(1.12, .88); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  80% { transform: translateY(-6%) scale(.98, 1.03); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
+  90% { transform: translateY(0) scale(1.03, .97); animation-timing-function: ease-out; }
+  100% { transform: none; }
+}
+@keyframes twirlTurn {
+  0% { rotate: 0deg; animation-timing-function: ease-out; }
+  12% { rotate: -14deg; animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
+  66% { rotate: 360deg; animation-timing-function: ease-out; }
+  76% { rotate: 366deg; animation-timing-function: ease-in-out; }
+  100% { rotate: 360deg; }
 }
 
 /* 4. Chorus: all the Sunnys jump together, then all the Lunas answer, then everyone gives a little bounce.
@@ -1345,16 +1358,16 @@ body:has(#win:not([hidden])) .toast { top: calc(16px + env(safe-area-inset-top, 
 .board.solved[data-fx="spiral"] .cell { --fx-at: calc(var(--spiral, 0) * 30ms + 60ms); }
 .board.solved[data-fx="spiral"] .cell svg { transform-origin: 50% 70%; animation: spiralPop .55s both; animation-delay: var(--fx-at); }
 .board.solved[data-fx="spiral"] .cell::after { content: ""; position: absolute; left: 50%; top: 4%; width: 46%; aspect-ratio: 1; margin-left: -23%;
-  pointer-events: none; z-index: 2; opacity: 0; background: var(--star); filter: drop-shadow(0 0 4px #fff);
+  pointer-events: none; z-index: 2; opacity: 0; background: var(--star); will-change: transform, opacity;
   clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
-  animation: twinkle .6s ease-out both; animation-delay: calc(var(--fx-at) + 120ms); }
+  animation: spiralStar .6s ease-out both; animation-delay: calc(var(--fx-at) + 120ms); }
 @keyframes spiralPop {
   0% { transform: none; animation-timing-function: ease-in; }
   20% { transform: scale(.72); animation-timing-function: cubic-bezier(.2, 1.6, .4, 1); }
   55% { transform: scale(1.28) translateY(-8%) rotate(-6deg); animation-timing-function: ease-in-out; }
   100% { transform: none; }
 }
-@keyframes twinkle { 0% { opacity: 0; transform: translateY(20%) scale(.2) rotate(0deg); } 35% { opacity: 1; transform: translateY(-30%) scale(1) rotate(45deg); }
+@keyframes spiralStar { 0% { opacity: 0; transform: translateY(20%) scale(.2) rotate(0deg); } 35% { opacity: 1; transform: translateY(-30%) scale(1) rotate(45deg); }
   100% { opacity: 0; transform: translateY(-80%) scale(.4) rotate(120deg); } }
 
 /* Reduced motion: whichever dance was picked, each cat just gives one soft pulse, in the same order. */
