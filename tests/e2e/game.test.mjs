@@ -100,6 +100,8 @@ test("solving a level opens the results with the next level focused", async t =>
   const page = await open(t, PLAYER);
   await page.click("#h-play");
   for (let k = 0; k < 40 && await page.isHidden("#win"); k++) await page.click("#hint", { force: true }).catch(() => page.evaluate(() => document.getElementById("hint").click()));
+  // The cats did one of the six win dances before the results came in.
+  assert.match(await page.evaluate(() => document.getElementById("board").dataset.fx), /^(wave|ripple|twirl|chorus|sway|spiral)$/);
   await page.waitForFunction(() => !document.getElementById("win").hidden);
   await page.waitForFunction(() => document.activeElement && document.activeElement.id === "win-next");
   // The announcement is written a moment after the results open, so screen readers notice the change.
