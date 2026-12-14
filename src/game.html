@@ -1052,7 +1052,7 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 @keyframes hintPulse { 50% { transform: scale(1.06); } }
 .toast {
   position: fixed; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
-  background: var(--ink); color: var(--surface); padding: 10px 18px; border-radius: 10px; font: 600 1rem var(--font-display); z-index: 20; white-space: nowrap;
+  background: var(--ink); color: var(--surface); padding: 10px 18px; border-radius: 10px; font: 600 1rem var(--font-display); z-index: 50; white-space: nowrap;
 }
 /* Big screens (laptops, desktop browsers): the same full-screen layout, just roomier. No phone frame. */
 @media (min-width: 700px) {
@@ -1250,6 +1250,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
    clear of the Undo, Hint and Clear buttons. */
 .toast { white-space: normal; width: max-content; max-width: calc(100% - 32px); text-align: center; }
 body.playing .toast { bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
+/* Over the results screen, messages show at the top so they never cover the Next button. */
+body:has(#win:not([hidden])) .toast { top: calc(16px + env(safe-area-inset-top, 0px)); bottom: auto; }
 /* Solved: the cats celebrate on the board before the results come in. Each win picks one of six dances at random
    (never the same one twice in a row), named by the board's data-fx. Every cell knows where it sits:
    --wave is its diagonal (0-10), --r and --c its row and column, --ring how far it is from the middle (0-2),
