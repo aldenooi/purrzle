@@ -1447,6 +1447,10 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
 .logo, .status h2, .g-head h2, .win h3, .sheet h3, #sheet .sheet .set-head, #sheet .sheet .set-head > span, #how-sheet .sheet h3, .chunky, .pillbtn, .rb-band b, .st-head b, .na-txt b {
   font-family: var(--font-title) !important; font-weight: 400 !important; letter-spacing: .02em; }
 .pillbtn small, .chunky small { font-family: var(--font-body) !important; font-weight: 600 !important; letter-spacing: 0; }
+/* Luckiest Guy draws its capitals high in the line, so the Mystery Box button (Open ★ 22, Need ★ 17 more) sets its words a little lower
+   and lifts the star to match: both sit in the middle of the button. */
+.bc-txt .chunky { padding-top: calc(11px + .14em); padding-bottom: calc(11px - .14em); }
+.bc-txt .chunky svg { translate: 0 -.11em; }
 
 </style>
 
@@ -3384,7 +3388,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       return '<li style="--rc: var(--r-' + r + ')"' + (odds[r] ? "" : ' class="done"') + "><b>" + (odds[r] ? pct(odds[r]) : "Done") + "</b>" + RAR[r].name + "</li>";
     }).join("");
     var toGo = BOX.pity - b.dry, topLeft = odds.epic + odds.legendary + odds.mythic > 0;
-    $("bc-note").textContent = done ? "" : (!topLeft ? "No repeats: every box is a new look." : toGo <= 1 ? "Next box is guaranteed Epic or better." : "Epic or better guaranteed within " + toGo + " boxes.") + " Price goes up as you solve levels.";
+    $("bc-note").textContent = done ? "" : (!topLeft ? "No repeats: every box is a new look." : toGo <= 1 ? "Next box is guaranteed Epic or better." : "Epic or better guaranteed within " + toGo + " boxes.");
     $("coll-n").textContent = (SKINS.length - left.length) + "/" + SKINS.length;
     var box = $("skins"), built = !!box.firstChild;
     TIERS.forEach(function (r) {
