@@ -1,11 +1,5 @@
 {
   "appId": "com.alden.purrzle",
   "appName": "Purrzle",
-  "webDir": "www",
-  "plugins": {
-    "LocalNotifications": {
-      "smallIcon": "ic_stat_purrzle",
-      "iconColor": "#F5A35B"
-    }
-  }
+  "webDir": "www"
 }

@@ -2752,11 +2752,6 @@ var f = save.free && save.free.day === dayKey() ? save.free : (save.free = { day
 f.n++; save.wallet += BONUS; persist(true); Audio.sfx("coin"); toast("+" + BONUS + " stars!"); renderStore();
 });
 };
-/* ---------- old reminders ----------
-Earlier versions could schedule a morning notification (id 1) or a streak one (id 2).
-The reminder is gone, so cancel any that are still set on the phone. */
-var Notes = plugin("LocalNotifications");
-function clearReminders() { if (Notes) Notes.cancel({ notifications: [{ id: 1 }, { id: 2 }] }).catch(function () {}); }
 function textSize() {
 var probe = document.createElement("span");
 probe.style.cssText = "position:absolute;visibility:hidden;font:-apple-system-body";
@@ -3315,7 +3310,7 @@ if (save.gift == null) save.gift = Math.floor((nextLevel() - 1) / GIFT_EVERY) * 
 buildTiles();
 applySkin(); textSize();
 document.body.classList.toggle("native", NATIVE); document.body.classList.toggle("portal", PORTAL); document.body.classList.toggle("web", WEB);
-paintBuzz(); clearReminders();
+paintBuzz();
 var screen = data && data.screen;
 if (screen === "game" && play) resumeLevel(); else show(screen || "home");
 var splash = $("splash");

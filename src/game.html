@@ -3158,11 +3158,6 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     });
   };
 
-  /* ---------- old reminders ----------
-     Earlier versions could schedule a morning notification (id 1) or a streak one (id 2).
-     The reminder is gone, so cancel any that are still set on the phone. */
-  var Notes = plugin("LocalNotifications");
-  function clearReminders() { if (Notes) Notes.cancel({ notifications: [{ id: 1 }, { id: 2 }] }).catch(function () {}); }
   // Bigger text: on iPhone and iPad the system text size (Dynamic Type) reaches the page through
   // -apple-system-body. Everything sized in rem grows with it, up to 25% so the board still fits.
   function textSize() {
@@ -3776,7 +3771,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     buildTiles();
     applySkin(); textSize();
     document.body.classList.toggle("native", NATIVE); document.body.classList.toggle("portal", PORTAL); document.body.classList.toggle("web", WEB);
-    paintBuzz(); clearReminders();
+    paintBuzz();
     var screen = data && data.screen;
     if (screen === "game" && play) resumeLevel(); else show(screen || "home");
     var splash = $("splash");
