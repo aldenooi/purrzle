@@ -80,7 +80,11 @@ shutil.copy(root / "mobile/sw-app.js", root / "mobile/www/sw.js")
 core = root / "mobile/node_modules/@capacitor/core/dist/capacitor.js"
 if core.exists(): shutil.copy(core, root / "mobile/www/capacitor.js")
 # No offline worker in the app: its files are already on the phone.
-(root / "mobile/www/index.html").write_text(head.replace("<body>\n", '<body>\n<script src="capacitor.js"></script>\n') + game + "\n</body>\n</html>\n")
+# The phone app never runs on CrazyGames, so its copy of the game has the portal switch fixed off
+# and no mention of their SDK: App Review sees one code path, the one every player gets.
+app_game = game.replace("var CG = window.CrazyGames && window.CrazyGames.SDK, PORTAL = !!CG;", "var CG = null, PORTAL = false;")
+assert app_game != game and "CrazyGames" not in app_game, "portal switch not found in the game script"
+(root / "mobile/www/index.html").write_text(head.replace("<body>\n", '<body>\n<script src="capacitor.js"></script>\n') + app_game + "\n</body>\n</html>\n")
 
 # CrazyGames build: one file with their SDK (which runs the ads there) and no offline worker.
 # Zip the crazygames folder and upload it at developer.crazygames.com.
