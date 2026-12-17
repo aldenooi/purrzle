@@ -3528,8 +3528,8 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
      A box never holds a look you already own: rarities you have finished drop out and the odds of the rest
      grow to fill the gap (the shop shows the odds as they stand right now).
      The price goes up by BOX.step stars for every level solved, from BOX.price up to BOX.max.
-     Guarantees (src/boxes.js): a Legendary and one more Epic or better within the first 3 boxes, and after that
-     if 9 boxes in a row hold nothing Epic or better, the 10th is guaranteed to (while any are left to find). */
+     Guarantees (src/boxes.js): a Legendary and one more Epic or better within the first 3 boxes, and every
+     10th box Epic or better (while any are left to find). */
   var RAR = {
     starter: { name: "Starter" },
     common: { name: "Common", odds: 59, back: 5 },
@@ -3633,12 +3633,12 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   /* Picks what is in a box and saves it straight away, so closing the app mid-animation can't lose or reroll it. */
   function rollBox() {
     // Only rarities with looks still to find, so a box never repeats one you own; a guarantee narrows them further.
-    var b = boxState(), draw = PurrzleBoxes.rule(b, found(), openTiers()).tiers, tot = 0, x, r = draw[draw.length - 1];
+    var b = boxState(), rule = PurrzleBoxes.rule(b, found(), openTiers()), draw = rule.tiers, tot = 0, x, r = draw[draw.length - 1];
     draw.forEach(function (k) { tot += RAR[k].odds; });
     x = Math.random() * tot;
     for (var i = 0; i < draw.length; i++) { x -= RAR[draw[i]].odds; if (x < 0) { r = draw[i]; break; } }
     var fresh = SKINS.filter(function (s) { return s.r === r && !ownsReal(s.id); }), pick = fresh[Math.floor(Math.random() * fresh.length)];
-    save.box = PurrzleBoxes.after(b, r);
+    save.box = PurrzleBoxes.after(b, rule.why);
     save.owned.push(pick.id);
     persist(true);
     return { s: pick, r: r, dup: false, back: 0 };

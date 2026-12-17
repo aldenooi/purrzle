@@ -1081,11 +1081,13 @@ var w = welcome(box, found), legends = open.filter(isLegend), tops = open.filter
 if (w.legend && w.left <= 1 && legends.length) return { tiers: legends, why: "legendary" };
 if (w.top && w.top >= w.left && tops.length) return { tiers: tops, why: "welcome" };
 if ((box.dry || 0) >= RULES.pity - 1 && tops.length) return { tiers: tops, why: "pity" };
+if (!open.some(function (r) { return !isTop(r); })) return { tiers: open, why: "pity" };
 return { tiers: open, why: "" };
 }
 function note(box, found, open) {
 var w = welcome(box, found), legends = open.filter(isLegend).length, tops = open.filter(isTop).length;
 if (!tops) return "No repeats: every box is a new look.";
+if (tops === open.length) return "Every box from here is Epic or better!";
 if (w.legend && legends) {
 if (w.left <= 1) return "Next box is guaranteed Legendary or better!";
 return w.top >= 2 ? "Legendary + Epic or better within your next " + w.left + " boxes!" : "Legendary or better guaranteed within " + w.left + " boxes!";
@@ -1094,7 +1096,7 @@ var toGo = RULES.pity - (box.dry || 0);
 if (w.top) toGo = Math.min(toGo, w.left - w.top + 1);
 return toGo <= 1 ? "Next box is guaranteed Epic or better." : "Epic or better guaranteed within " + toGo + " boxes.";
 }
-function after(box, r) { return { n: (box.n || 0) + 1, dry: isTop(r) ? 0 : (box.dry || 0) + 1 }; }
+function after(box, why) { return { n: (box.n || 0) + 1, dry: why === "pity" ? 0 : (box.dry || 0) + 1 }; }
 return { RULES: RULES, welcome: welcome, rule: rule, note: note, after: after, isTop: isTop };
 })();
 if (typeof module !== "undefined") module.exports = PurrzleBoxes;
@@ -3037,8 +3039,8 @@ Stars buy boxes, each box holds one random cat look. The odds are on the shop ca
 A box never holds a look you already own: rarities you have finished drop out and the odds of the rest
 grow to fill the gap (the shop shows the odds as they stand right now).
 The price goes up by BOX.step stars for every level solved, from BOX.price up to BOX.max.
-Guarantees (src/boxes.js): a Legendary and one more Epic or better within the first 3 boxes, and after that
-if 9 boxes in a row hold nothing Epic or better, the 10th is guaranteed to (while any are left to find). */
+Guarantees (src/boxes.js): a Legendary and one more Epic or better within the first 3 boxes, and every
+10th box Epic or better (while any are left to find). */
 var RAR = {
 starter: { name: "Starter" },
 common: { name: "Common", odds: 59, back: 5 },
@@ -3138,12 +3140,12 @@ btn.innerHTML = owned ? (on ? "Wearing" : "Wear") : LOCK + "In boxes";
 function wear(id) { save.skin = id; applySkin(); persist(true); renderStore(); }
 /* Picks what is in a box and saves it straight away, so closing the app mid-animation can't lose or reroll it. */
 function rollBox() {
-var b = boxState(), draw = PurrzleBoxes.rule(b, found(), openTiers()).tiers, tot = 0, x, r = draw[draw.length - 1];
+var b = boxState(), rule = PurrzleBoxes.rule(b, found(), openTiers()), draw = rule.tiers, tot = 0, x, r = draw[draw.length - 1];
 draw.forEach(function (k) { tot += RAR[k].odds; });
 x = Math.random() * tot;
 for (var i = 0; i < draw.length; i++) { x -= RAR[draw[i]].odds; if (x < 0) { r = draw[i]; break; } }
 var fresh = SKINS.filter(function (s) { return s.r === r && !ownsReal(s.id); }), pick = fresh[Math.floor(Math.random() * fresh.length)];
-save.box = PurrzleBoxes.after(b, r);
+save.box = PurrzleBoxes.after(b, rule.why);
 save.owned.push(pick.id);
 persist(true);
 return { s: pick, r: r, dup: false, back: 0 };

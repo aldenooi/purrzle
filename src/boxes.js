@@ -3,8 +3,9 @@
 // The welcome run: within a player's first 3 boxes they find a Legendary or better, and one more look
 // that is Epic or better (so 2 of the first 3 are Epic or better, one of them Legendary or Mythic).
 // Each guarantee waits for the last box that can still keep it, so the first box is a normal roll and
-// a lucky early find counts. After that, the usual rule: 9 boxes in a row with nothing Epic or better
-// and the 10th is guaranteed to hold one.
+// a lucky early find counts. On top of that, every 10th box is guaranteed Epic or better. That countdown
+// goes down with every box and only starts over on the guaranteed box itself: a lucky Epic along the way
+// doesn't reset it (it used to, which kept the shop's count stuck near 9 or 10 for players who find Epics often).
 //
 // Boxes opened so far are counted from the looks the player owns as well as the box counter, so a player
 // who opened boxes before the counter existed (or before this rule) is not handed a second welcome run.
@@ -29,6 +30,7 @@ var PurrzleBoxes = (function () {
     if (w.legend && w.left <= 1 && legends.length) return { tiers: legends, why: "legendary" };
     if (w.top && w.top >= w.left && tops.length) return { tiers: tops, why: "welcome" };
     if ((box.dry || 0) >= RULES.pity - 1 && tops.length) return { tiers: tops, why: "pity" };
+    if (!open.some(function (r) { return !isTop(r); })) return { tiers: open, why: "pity" };
     return { tiers: open, why: "" };
   }
 
@@ -36,6 +38,7 @@ var PurrzleBoxes = (function () {
   function note(box, found, open) {
     var w = welcome(box, found), legends = open.filter(isLegend).length, tops = open.filter(isTop).length;
     if (!tops) return "No repeats: every box is a new look.";
+    if (tops === open.length) return "Every box from here is Epic or better!";
     if (w.legend && legends) {
       if (w.left <= 1) return "Next box is guaranteed Legendary or better!";
       return w.top >= 2 ? "Legendary + Epic or better within your next " + w.left + " boxes!" : "Legendary or better guaranteed within " + w.left + " boxes!";
@@ -45,8 +48,8 @@ var PurrzleBoxes = (function () {
     return toGo <= 1 ? "Next box is guaranteed Epic or better." : "Epic or better guaranteed within " + toGo + " boxes.";
   }
 
-  // What a box find does to the counters.
-  function after(box, r) { return { n: (box.n || 0) + 1, dry: isTop(r) ? 0 : (box.dry || 0) + 1 }; }
+  // What opening a box does to the counters: the countdown starts over only on the guaranteed box.
+  function after(box, why) { return { n: (box.n || 0) + 1, dry: why === "pity" ? 0 : (box.dry || 0) + 1 }; }
 
   return { RULES: RULES, welcome: welcome, rule: rule, note: note, after: after, isTop: isTop };
 })();
