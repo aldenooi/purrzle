@@ -185,3 +185,20 @@ test("no accessibility problems found by axe on the main screens", async t => {
   await page.click('.tab[data-to="home"]'); await page.click("#h-play"); await audit("puzzle");
   await page.click("#g-how"); await audit("how to play");
 });
+
+test("a new player's first 3 Mystery Boxes hold a Legendary and another Epic or better", async t => {
+  const page = await open(t, Object.assign({}, PLAYER, { wallet: 200 }));
+  await page.click('.tab[data-to="store"]');
+  assert.match(await page.textContent("#bc-note"), /Legendary \+ Epic or better within your next 3 boxes/);
+  for (let i = 0; i < 3; i++) {
+    await page.click("#bc-open");
+    await page.click("#bo-box");
+    await page.waitForSelector("#bo-card:not([hidden])", { timeout: 8000 });
+    await page.click("#bo-done");
+  }
+  const found = await page.evaluate(() => JSON.parse(localStorage.getItem("tango:v2")).owned.filter(id => id !== "cozy")
+    .map(id => document.getElementById("card-" + id).className.match(/r-(\w+)/)[1]));
+  assert.equal(found.length, 3);
+  assert.ok(found.some(r => r === "legendary" || r === "mythic"), found.join());
+  assert.ok(found.filter(r => ["epic", "legendary", "mythic"].includes(r)).length >= 2, found.join());
+});

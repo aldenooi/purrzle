@@ -827,4 +827,80 @@ if (typeof module !== "undefined") module.exports = CatPaint;
       pat: [{ t: "facets", mode: "shade", amt: .7, seed: 17, step: 44 }, { t: "facetEdges", seed: 17, step: 44, r: ["#ffffff"], op: .45, fuzz: 0 }],
       dots: [{ t: "star", n: 7, c: ["#ffffff"], min: 2, max: 3.4, spark: .9, seed: 19 }] }
   };
+  // Blueberry: Sunny is berries-and-cream pink, Luna a ripe blueberry.
+  L.berry = {
+    sun: { fur: ["#943a58", "#d06a88", "#ec96ac", "#ffc4d0", "#ffeef2"], ear: ["#b8456a", "#f07aa0", "#ffb3cc"], blush: ["#ff6f9a", .45],
+      pat: [{ t: "muzzle", r: CREAM, op: .7, soft: 14, fuzz: 2 }] },
+    moon: { fur: ["#1c2060", "#36409a", "#5a6ad0", "#8c9cee", "#d4dcff"], ear: ["#6a3a8a", "#c07ad0", "#f0c0ff"], mark: ["#2a2a7a", "#7a8aff", "#d8e0ff", "#ffffff"],
+      line: ["#0a0c30", "#161a4a", "#262c6a"], lid: ["#080a28", "#141846", "#242a66"], blush: ["#c08aff", .35],
+      pat: [{ t: "muzzle", r: ["#5a6098", "#a0a8d8", "#d8dcf6", "#eceefc", "#fbfbff"], op: .55, soft: 14, fuzz: 2 }] }
+  };
+  // Lemonade: a lemon-yellow Sunny and a mint Luna.
+  L.lemon = {
+    sun: { fur: ["#7a4e00", "#c48a00", "#eab400", "#ffd84a", "#fff4b0"], pat: [{ t: "muzzle", r: CREAM, op: .65, soft: 14, fuzz: 2 }] },
+    moon: { fur: ["#0f4a4a", "#1f807a", "#3ab8aa", "#86e0d2", "#e0fff8"], ear: ["#2a6a6a", "#ff9ab0", "#ffd0dc"], mark: ["#8a6400", "#f6c818", "#fff2a0", "#ffffff"],
+      line: ["#021a1a", "#062e2e", "#0c4444"], lid: ["#021616", "#062a2a", "#0c3e3e"],
+      pat: [{ t: "muzzle", r: ["#5a9a94", "#a4dcd4", "#dcf6f0", "#effcf8", "#ffffff"], op: .55, soft: 14, fuzz: 2 }] }
+  };
+  // Panda Pals: Sunny the red panda (white face, brows and ear tips), Luna the giant panda (black ears and eye patches;
+  // her closed eyes turn light so they show on the patches).
+  L.panda = {
+    sun: { fur: ["#5a1a06", "#a8400e", "#d8641e", "#f0924a", "#ffd0a0"], ear: ["#5a1a06", "#f6e8dc", "#ffffff"],
+      pat: [{ t: "muzzle", r: SNOW, op: .95, soft: 8, fuzz: 3, size: .95 }, { t: "tips", to: 60, r: SNOW, op: .8, soft: 4, fuzz: 3 },
+            { t: "blobs", at: { sun: [[98, 152, 20, 12, -.25], [264, 152, 20, 12, .25]], moon: [] }, r: SNOW, op: .92, soft: 5, fuzz: 2 }] },
+    moon: { fur: ["#7a808a", "#c2c8d0", "#eef0f2", "#f8f9fa", "#ffffff"], ear: ["#0a0a0e", "#16161c", "#24242c", "#383842", "#55555f"], nose: ["#0c0c10", "#24242c", "#4a4a56"],
+      line: ["#141418", "#24242c", "#3a3a44"], lid: ["#c8ccd4", "#eceef2", "#ffffff"], blush: ["#ff9ab8", .4],
+      pat: [{ t: "points", r: ["#0a0a0e", "#16161c", "#24242c", "#383842", "#55555f"], op: .97, soft: 6, fuzz: 2, face: false },
+            { t: "blobs", at: { moon: [[110, 216, 50, 36, -.7], [251, 216, 50, 36, .7], [52, 70, 46, 56, -.45], [308, 70, 46, 56, .45]], sun: [] }, r: ["#0a0a0e", "#16161c", "#24242c", "#383842", "#55555f"], op: .97, soft: 5, fuzz: 3 }] }
+  };
+  // Koi Pond: Sunny is a red-and-white koi, Luna a black-and-gold one.
+  L.koi = {
+    sun: { fur: ["#9a8a80", "#dcd2ca", "#f8f4f0", "#fdfbf8", "#ffffff"], ear: ["#c8604a", "#ff9a84", "#ffd0c4"],
+      pat: [{ t: "blobs", at: { sun: [[150, 96, 76, 44, -.3], [292, 252, 40, 30, .5], [62, 300, 26, 20, 0]], moon: [] }, r: ["#8a1a06", "#d8401a", "#f86a2a", "#ff9a5a", "#ffd0b0"], op: .96, soft: 5, fuzz: 4 }] },
+    moon: { fur: ["#0c0e14", "#1a1e2a", "#2e3444", "#4c5468", "#8a94a8"], line: ["#9a9aa8", "#cfcfda", "#eeeef4"], lid: ["#b8b8c8", "#dcdce6", "#f4f4f8"],
+      ear: ["#5a3a2a", "#c89a6a", "#f0d0a0"], rim: ["#ffe7a3", .3, "all"],
+      pat: [{ t: "blobs", at: { moon: [[226, 98, 66, 40, .3], [70, 272, 40, 30, -.4], [300, 300, 28, 20, .2]], sun: [] }, r: ["#7a4a00", "#c88a10", "#f2b632", "#ffd86a", "#fff2c0"], op: .95, soft: 5, fuzz: 4 }] }
+  };
+  // Aurora: northern lights drift through the fur, rose and gold on Sunny, green and violet on Luna.
+  L.aurora = {
+    sun: { fur: ["#8a5a7a", "#d0a8c8", "#f2dcef", "#faeef8", "#ffffff"], rim: ["#ffe0f4", .5, "all"], mark: ["#c87a10", "#ffd56a", "#fff6c8", "#ffffff"], glow: ["#ffe8a0", 10, .7],
+      pat: [{ t: "clouds", seed: 6, cells: 3, lo: .45, hi: .72, r: ["#6a2a8a", "#b45ad0", "#ff8ac8", "#ffc4e4", "#fff0fa"], op: .75, fuzz: 0 },
+            { t: "clouds", seed: 15, cells: 4, lo: .58, hi: .8, r: ["#0a6a5a", "#1ab88a", "#5cf2b4", "#b8ffe0", "#f0fff8"], op: .55, fuzz: 0 }],
+      dots: [{ t: "star", n: 10, c: ["#ffffff", "#fff3c9"], min: 1.4, max: 2.8, spark: .5, seed: 23 }] },
+    moon: { fur: ["#04203a", "#0a4a6e", "#1a7aa0", "#4ab8d0", "#bff0f8"], rim: ["#bfffe6", .7, "all"], mark: ["#1a8a6a", "#5cf2b4", "#d8fff0", "#ffffff"], glow: ["#5cf2b4", 12, .85],
+      line: ["#010a18", "#03142a", "#062040"], lid: ["#010816", "#031226", "#061e3a"],
+      pat: [{ t: "clouds", seed: 3, cells: 3, lo: .44, hi: .7, r: ["#04402e", "#0a9a6a", "#3af0a8", "#a8ffd8", "#f0fff8"], op: .8, fuzz: 0 },
+            { t: "clouds", seed: 21, cells: 4, lo: .56, hi: .8, r: ["#2a0a5a", "#6a2ab8", "#b48cff", "#dcc8ff", "#f8f2ff"], op: .6, fuzz: 0 }],
+      dots: [{ t: "star", n: 18, c: ["#ffffff", "#e0fff4"], min: 1.3, max: 2.8, spark: .4, seed: 27 }] }
+  };
+  // Mermaid: shimmering scales, coral on Sunny and sea-green fading to violet on Luna.
+  L.mermaid = {
+    sun: { fur: ["#9a2e3a", "#e0606a", "#ff8a8a", "#ffbcb4", "#fff0ec"], ear: ["#c0405a", "#ff8aa8", "#ffc8d8"], gloss: .25,
+      pat: [{ t: "scales", mode: "shade", amt: .45, rad: 14, face: 150 }, { t: "muzzle", r: ["#c87a7a", "#f6c0b8", "#ffe6e0", "#fff4f0", "#ffffff"], op: .7, soft: 12, fuzz: 2 }],
+      dots: [{ t: "star", n: 8, c: ["#ffffff", "#fff0f4"], min: 1.4, max: 2.6, spark: .5, seed: 31 }] },
+    moon: { fur: ["#0a3a4a", "#147a86", "#28b0b0", "#70dcd2", "#d4fff6"], ear: ["#3a4aa0", "#9a8aff", "#dcd4ff"], mark: ["#6a4ad0", "#b8a4ff", "#f0eaff", "#ffffff"], glow: ["#d8ccff", 10, .6],
+      line: ["#02181e", "#062c34", "#0c424c"], lid: ["#021418", "#06262e", "#0c3a44"], gloss: .25,
+      pat: [{ t: "scales", mode: "shade", amt: .5, rad: 14, face: 150 },
+            { t: "grad", at: [180, 380, 180, 150], stops: [[0, 1], [1, 0]], r: ["#2a1a7a", "#5a40c0", "#9a7bff", "#cbb8ff", "#f4f0ff"], op: .55, fuzz: 0 }],
+      dots: [{ t: "star", n: 8, c: ["#ffffff", "#e0fff8"], min: 1.4, max: 2.6, spark: .5, seed: 33 }] }
+  };
+  // Pharaoh: a sand-gold sphinx with blue eyes and kohl wings, and a lapis Luna flecked with gold.
+  L.pharaoh = {
+    sun: { fur: ["#6a4210", "#b88430", "#e6b860", "#f8d890", "#fff4d0"], iris: ["#06142a", "#0e3070", "#2a6ad0", "#7ab0ff", "#e0f0ff"],
+      mark: ["#8a5000", "#ffc23a", "#fff4b0", "#ffffff"], glow: ["#ffe7a3", 10, .6], gloss: .2,
+      pat: [{ t: "paint", r: ["#04081a", "#0a1236", "#142050", "#22306a", "#34448a"], op: .95, soft: 1, fuzz: 1, at: [[84, 212, 60, 206, 36, 190, 5], [88, 228, 74, 242, 66, 266, 3]] }] },
+    moon: { fur: ["#0a1650", "#1a2e94", "#2e4ed0", "#6a8af0", "#c8d6ff"], mark: ["#8a5a00", "#f2b632", "#fff0a0", "#ffffff"], glow: ["#ffd56b", 12, .8],
+      line: ["#020820", "#061238", "#0c1c54"], lid: ["#020618", "#061034", "#0c1a50"], rim: ["#ffe7a3", .45, "all"], gloss: .3,
+      pat: [{ t: "paint", r: ["#6a4200", "#b8860a", "#f2b632", "#ffd86a", "#fff0b0"], op: .95, soft: 1, fuzz: 1, at: [[84, 214, 60, 208, 38, 194, 4], [88, 228, 74, 242, 66, 262, 2.6]] }],
+      dots: [{ t: "star", n: 14, c: ["#ffd56b", "#fff0a0"], min: 1.4, max: 2.6, spark: .4, seed: 41 }] }
+  };
+  // Kitsune: a fox-orange Sunny and a white spirit-fox Luna, both with red markings; Luna's mark glows with foxfire.
+  L.kitsune = {
+    sun: { fur: ["#7a2e06", "#cc6414", "#f2922a", "#ffbe62", "#ffe8c0"], iris: ["#2a0a00", "#7a2a00", "#d06a10", "#ffb84a", "#fff0b0"],
+      pat: [{ t: "muzzle", r: SNOW, op: .95, soft: 8, fuzz: 3 }, { t: "tips", to: 66, r: ["#1a0a06", "#2e140a", "#4a2212", "#6a341e", "#8a4a2e"], op: .85, soft: 3, fuzz: 3 },
+            { t: "paint", r: ["#7a0a14", "#b0141f", "#e0303a", "#ff6a6a", "#ffb0b0"], op: .9, soft: 1, fuzz: 1 }] },
+    moon: { fur: ["#8a8ea8", "#d0d4e4", "#f2f4fa", "#f9fafd", "#ffffff"], mark: ["#1a4ad0", "#6aa8ff", "#d8ecff", "#ffffff"], glow: ["#6aa8ff", 14, .9], rim: ["#bfe0ff", .5, "all"],
+      line: ["#1a1a2a", "#2a2a40", "#3e3e58"], lid: ["#16162a", "#262640", "#3a3a58"], ear: ["#b0242e", "#ff6a6a", "#ffc0c0"],
+      pat: [{ t: "paint", r: ["#7a0a14", "#b0141f", "#e0303a", "#ff6a6a", "#ffb0b0"], op: .9, soft: 1, fuzz: 1 }, { t: "tips", to: 56, r: ["#7a0a14", "#b0141f", "#e0303a", "#ff6a6a", "#ffb0b0"], op: .7, soft: 3, fuzz: 3 }] }
+  };
 })(CatPaint.LOOKS);
