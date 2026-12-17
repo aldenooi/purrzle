@@ -82,7 +82,7 @@ var PurrzleState = (function () {
     out.play = cleanPlay(raw.play);
     var free = obj(raw.free);
     if (free) out.free = { day: int(free.day, 0, 99991231, 0), n: int(free.n, 0, 1000, 0) };
-    // Mystery Box counters: boxes opened, and opens since the last Epic or better (the guarantee).
+    // Mystery Box counters: boxes opened, and boxes since the last guaranteed Epic or better (src/boxes.js).
     var box = obj(raw.box);
     if ("box" in raw) out.box = box ? { n: int(box.n, 0, 1e9, 0), dry: int(box.dry, 0, 1e9, 0) } : undefined;
     if (!out.box) delete out.box;

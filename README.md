@@ -1,6 +1,6 @@
 # Purrzle
 
-A cozy cat logic puzzle for phones: fill the grid with sun and moon cats so every row and column balances. Unlimited levels, 1-3 stars per level based on solve time, and Mystery Boxes bought with stars that hold 24 collectible cat looks in five rarities (odds shown in the shop). A box never repeats a look you own, and the price rises by 1 star for each level solved (20 to 35).
+A cozy cat logic puzzle for phones: fill the grid with sun and moon cats so every row and column balances. Unlimited levels, 1-3 stars per level based on solve time, and Mystery Boxes bought with stars that hold 32 collectible cat looks in five rarities (odds shown in the shop). A new player's first 3 boxes always hold a Legendary (or Mythic) and one more Epic or better; and every 10th box is Epic or better, with a countdown in the shop (`src/boxes.js`). A box never repeats a look you own, and the price rises by 1 star for each level solved (20 to 35).
 
 Every 10 levels a gift of bonus stars waits on the map (bigger at 50 and 100). A finished row or column gives a golden shimmer, and the phone vibrates on taps, mistakes and wins (Settings > Vibration).
 
