@@ -3,7 +3,8 @@
 // `clean` keeps every part that still makes sense and drops the rest, so a bad save never
 // stops the game from starting and never wipes the progress that is still good.
 var PurrzleState = (function () {
-  var CELLS = 36;
+  // A board is 6x6, or 8x8 on a challenge level (every 10th).
+  var SIZES = [36, 64];
   var RETIRED = { strawberry: 20, froggy: 20, calico: 20, cow: 20 };
   function obj(x) { return x && typeof x === "object" && !Array.isArray(x) ? x : null; }
   function int(x, lo, hi, dflt) {
@@ -24,13 +25,14 @@ var PurrzleState = (function () {
   }
   function levelKey(k) { return /^[1-9]\d{0,8}$/.test(k); }
   function timeKey(k) { return /^d?[1-9]\d{0,8}$/.test(k); }
-  function cellsOk(a, allowEmpty) {
+  function cellsOk(a, allowEmpty, CELLS) {
     return Array.isArray(a) && a.length === CELLS && a.every(function (v) { return v === 0 || v === 1 || (allowEmpty && v === -1); });
   }
   // A puzzle in progress: only kept if every part is the right shape.
   function cleanPlay(p) {
     p = obj(p);
-    if (!p || !cellsOk(p.board, true) || !cellsOk(p.givens, true) || !cellsOk(p.solution, false)) return null;
+    var CELLS = p && Array.isArray(p.board) && SIZES.indexOf(p.board.length) >= 0 ? p.board.length : 0;
+    if (!p || !cellsOk(p.board, true, CELLS) || !cellsOk(p.givens, true, CELLS) || !cellsOk(p.solution, false, CELLS)) return null;
     if (!Array.isArray(p.edges) || !p.edges.every(function (e) {
       return obj(e) && int(e.a, 0, CELLS - 1, -1) === e.a && int(e.b, 0, CELLS - 1, -1) === e.b && (e.type === "=" || e.type === "x");
     })) return null;
@@ -42,11 +44,11 @@ var PurrzleState = (function () {
     out.elapsed = int(p.elapsed, 0, 86400 * 365, 0);
     out.history = Array.isArray(p.history) ? p.history.filter(function (h) {
       // ["all", board] is the undo step for Clear.
-      if (Array.isArray(h) && h.length === 2 && h[0] === "all") return cellsOk(h[1], true);
+      if (Array.isArray(h) && h.length === 2 && h[0] === "all") return cellsOk(h[1], true, CELLS);
       return Array.isArray(h) && h.length === 2 && int(h[0], 0, CELLS - 1, -1) === h[0] && (h[1] === -1 || h[1] === 0 || h[1] === 1);
     }) : [];
     out.done = !!p.done;
-    if (["easy", "medium", "hard"].indexOf(p.difficulty) < 0) out.difficulty = "hard";
+    if (["easy", "medium", "hard", "challenge"].indexOf(p.difficulty) < 0) out.difficulty = "hard";
     return out;
   }
   // raw: what was read from storage. base: the defaults. skins: the skin ids this version knows.
