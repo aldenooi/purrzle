@@ -991,17 +991,6 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 .skin .lockline svg { width: 14px; height: 14px; fill: currentColor; }
 .skin .mini svg { overflow: visible; }
 
-/* The Mystery Box is a rendered 3D picture (tools/render-box.py) in two layers: the box and its lid, so the lid can fly off.
-   Under the lid the box is open, and its inside glows with the find's color. */
-.mb3 { position: relative; display: block; width: 100%; height: 100%; }
-.mb3 img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-.mb3-glow { position: absolute; left: 46%; top: 44%; width: 46%; height: 24%; translate: -50% -50%; border-radius: 50%; opacity: 0;
-  background: radial-gradient(closest-side, #fff, var(--rc, #fff) 55%, transparent); filter: blur(2px); }
-.box-ov[data-stage="open"] .mb3-glow { opacity: 1; transition: opacity .15s; }
-.mb3-shadow { position: absolute; left: 50%; top: 88%; width: 74%; height: 16%; translate: -50% -50%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 0 0 / .32), transparent); }
-.mb3 .mb-lid { transform-origin: 50% 40%; }
-
 /* ---------- Mystery Box opening ----------
    Stages (data-stage on .box-ov): box (waiting for a tap), shake (the rarity ladder climbs, one gem per tier, while the box
    shakes harder and light leaks from under the lid), open (flash, shockwave, lid flies off), card (the find).
@@ -1021,11 +1010,11 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 .bo-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 45%, #fff, color-mix(in srgb, var(--rc) 70%, #fff) 60%); }
 .bo-ring { position: absolute; left: 50%; top: 45%; width: 160px; height: 160px; translate: -50% -50%; border-radius: 50%; pointer-events: none; opacity: 0;
   border: 10px solid var(--rc); box-shadow: 0 0 30px var(--rc), inset 0 0 30px var(--rc); }
-.bo-box { position: relative; width: min(64vw, 260px); aspect-ratio: 1; border: 0; padding: 0; background: none; cursor: pointer; margin-top: -40px;
+.bo-box { position: relative; width: min(56vw, 230px); aspect-ratio: 1; border: 0; padding: 0; background: none; cursor: pointer; margin-top: -40px;
   animation: boDrop .55s cubic-bezier(.3, 1.5, .5, 1); }
 @keyframes boDrop { from { transform: translateY(-60vh) rotate(-12deg); } }
 /* Light leaking out from under the lid while the box shakes; it grows with every tier the ladder climbs. */
-.bo-box::before { content: ""; position: absolute; left: 8%; right: 8%; top: 44%; height: 16%; border-radius: 50%; pointer-events: none; z-index: 1;
+.bo-box::before { content: ""; position: absolute; left: 6%; right: 6%; top: 36%; height: 16%; border-radius: 50%; pointer-events: none; z-index: 1;
   background: radial-gradient(ellipse, #fff 0 18%, var(--rc) 45%, transparent 72%); mix-blend-mode: screen; opacity: 0; transform: scaleY(.4);
   transition: opacity .3s, transform .3s; }
 .box-ov[data-stage="shake"] .bo-box::before { opacity: calc(var(--amp) / 14); transform: scaleY(calc(.4 + var(--amp) / 16)); }
@@ -1045,7 +1034,7 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 .box-ov[data-stage="open"] .bo-box { animation: boPop .45s ease-in forwards; }
 .box-ov[data-stage="open"] .bo-box .mb-lid { animation: boLid .5s ease-out forwards; }
 @keyframes boPop { 50% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(.5) translateY(30px); opacity: 0; } }
-@keyframes boLid { 30% { opacity: 1; } to { transform: translate(50px, -190px) rotate(38deg) scale(.85); opacity: 0; } }
+@keyframes boLid { to { transform: translate(40px, -170px) rotate(50deg); opacity: 0; } }
 .box-ov[data-stage="open"] .bo-flash { animation: boFlash .7s ease-out; }
 @keyframes boFlash { 0% { opacity: 0; } 15% { opacity: .95; } 100% { opacity: 0; } }
 .box-ov[data-stage="open"] .bo-ring { animation: boRing .75s ease-out; }
@@ -3663,11 +3652,25 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   function found() { return save.owned.filter(function (id) { return id !== "cozy"; }).map(function (id) { return skinOf(id).r; }); }
   function palette(s) { var css = ""; for (var k in s.v) css += "--" + k + ":" + s.v[k] + ";"; return css; }
   function catSvg(kind, look, big) { return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + (look ? catSymbol(kind, look, big) : kind) + '"/></svg>'; }
-  // The Mystery Box: two rendered layers (tools/render-box.py). The lid is .mb-lid so the opening can throw it off.
-  var BOX_IMG = { body: "/*BOX_BODY*/", lid: "/*BOX_LID*/" };
   function boxArt() {
-    return '<span class="mb3" aria-hidden="true"><span class="mb3-shadow"></span><img alt="" src="' + BOX_IMG.body + '"><span class="mb3-glow"></span>' +
-      '<img class="mb-lid" alt="" src="' + BOX_IMG.lid + '"></span>';
+    return '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<defs><linearGradient id="mb-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3c9"/><stop offset="1" stop-color="#f0679a"/></linearGradient>' +
+      '<linearGradient id="mb-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0de"/><stop offset="1" stop-color="#ff86ad"/></linearGradient>' +
+      '<linearGradient id="mb-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a6"/><stop offset="1" stop-color="#f6b324"/></linearGradient></defs>' +
+      '<ellipse cx="60" cy="112" rx="42" ry="6" fill="#000" opacity=".22"/>' +
+      '<rect x="18" y="54" width="84" height="54" rx="10" fill="url(#mb-b)" stroke="#c4487a" stroke-width="2"/>' +
+      '<rect x="52" y="54" width="16" height="54" fill="url(#mb-g)"/>' +
+      '<g fill="#fff" opacity=".5"><circle cx="32" cy="94" r="3"/><circle cx="27" cy="88" r="1.6"/><circle cx="31" cy="86.5" r="1.6"/><circle cx="36" cy="87.5" r="1.6"/><circle cx="88" cy="74" r="3"/><circle cx="83" cy="68" r="1.6"/><circle cx="87" cy="66.5" r="1.6"/><circle cx="92" cy="67.5" r="1.6"/></g>' +
+      '<text x="60" y="97" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="700" font-size="30" fill="#fff" stroke="#c4487a" stroke-width="1.5" paint-order="stroke">?</text>' +
+      '<g class="mb-lid" style="transform-box: fill-box; transform-origin: 50% 100%">' +
+      '<path d="M22 40 L29 14 L47 36Z M98 40 L91 14 L73 36Z" fill="url(#mb-l)" stroke="#c4487a" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M28 35 L31 22 L39 34Z M92 35 L89 22 L81 34Z" fill="#ffe3ec"/>' +
+      '<rect x="12" y="36" width="96" height="22" rx="8" fill="url(#mb-l)" stroke="#c4487a" stroke-width="2"/>' +
+      '<rect x="52" y="36" width="16" height="22" fill="url(#mb-g)"/>' +
+      '<path d="M60 36 C48 22 36 30 46 38 Z M60 36 C72 22 84 30 74 38 Z" fill="url(#mb-g)" stroke="#c98a12" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<circle cx="60" cy="37" r="4.5" fill="#ffd84d" stroke="#c98a12" stroke-width="1.6"/>' +
+      '<path d="M18 42 h84" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>' +
+      '</g></svg>';
   }
   function renderStore() {
     renderWallet(); paintFree();
