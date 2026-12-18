@@ -2,7 +2,14 @@
 // Cell values: -1 empty, 0 sun, 1 moon. Board is a flat array of N*N.
 // Edge constraints: {a, b, type} where type is "=" (same) or "x" (different).
 var TangoCore = (function () {
-  var N = 6, HALF = N / 2;
+  // Boards are 6x6, and every 10th level is an 8x8 challenge. N, HALF and LINES describe the board being
+  // worked on: every entry point calls use() with its size first (taken from the board's length).
+  var N = 6, HALF = 3, LINES = null, LINE_CACHE = {};
+  function use(n) {
+    N = n; HALF = n / 2;
+    LINES = LINE_CACHE[n] || (LINE_CACHE[n] = lines());
+  }
+  function sizeOf(board) { return Math.round(Math.sqrt(board.length)); }
 
   function rng(seed) {
     // mulberry32
@@ -62,6 +69,7 @@ var TangoCore = (function () {
 
   // Count solutions up to `limit`. Returns {count, solution}.
   function solve(givens, edges, limit) {
+    use(sizeOf(givens));
     var board = givens.slice(), eidx = edgeIndex(edges), count = 0, first = null;
     for (var i = 0; i < N * N; i++) if (board[i] !== -1 && !okAt(board, i, eidx)) return { count: 0, solution: null };
     function rec(pos) {
@@ -118,8 +126,8 @@ var TangoCore = (function () {
     for (c = 0; c < N; c++) { var b = []; for (k = 0; k < N; k++) b.push(k * N + c); out.push({ cells: b, row: false, n: c }); }
     return out;
   }
-  var LINES = lines();
   function nextStep(board, edges, tier) {
+    use(sizeOf(board));
     var i, k, L, e, v;
     // 1. A sign next to a placed cat.
     for (k = 0; k < edges.length; k++) {
@@ -153,7 +161,7 @@ var TangoCore = (function () {
       for (k = 0; k < N; k++) { if (board[c[k]] === -1) holes.push(c[k]); else cnt[board[c[k]]]++; }
       for (v = 0; v < 2; v++) if (cnt[v] === HALF && holes.length)
         return { i: holes[0], v: 1 - v, cells: c.filter(function (j) { return board[j] === v; }), rule: "count",
-          why: nm.charAt(0).toUpperCase() + nm.slice(1) + " already has its 3 " + NAMES[v] + "s, so the rest are " + NAMES[1 - v] + "." };
+          why: nm.charAt(0).toUpperCase() + nm.slice(1) + " already has its " + HALF + " " + NAMES[v] + "s, so the rest are " + NAMES[1 - v] + "." };
     }
     if (tier < 2) return null;
     // 5. Line logic: one cat in this cell leaves the row or column with no legal way to finish.
@@ -174,23 +182,27 @@ var TangoCore = (function () {
       for (k = 0; k < hole.length; k++) if (seen[k][0] !== seen[k][1]) {
         v = seen[k][0] ? 0 : 1;
         return { i: hole[k], v: v, cells: cs.filter(function (j) { return board[j] !== -1; }), rule: "line",
-          why: "Try " + NAMES[1 - v] + " here and " + lineName(L.row, L.n) + " can't be finished without breaking a rule (3 of each, no 3 in a row, and the signs). So it must be " + NAMES[v] + "." };
+          why: "Try " + NAMES[1 - v] + " here and " + lineName(L.row, L.n) + " can't be finished without breaking a rule (" + HALF + " of each, no 3 in a row, and the signs). So it must be " + NAMES[v] + "." };
       }
     }
     return null;
   }
   // Can a person solve this from the givens, step by step, with no guessing?
   function logicSolvable(givens, edges, tier) {
+    use(sizeOf(givens));
     var b = givens.slice(), s;
     while ((s = nextStep(b, edges, tier))) b[s.i] = s.v;
     return b.every(function (x) { return x !== -1; });
   }
 
-  // difficulty: "easy" | "medium" | "hard"
-  function generate(seed, difficulty) {
+  // difficulty: "easy" | "medium" | "hard". size: 6 (default) or 8.
+  function generate(seed, difficulty, size) {
+    size = size || 6; use(size);
     var rand = rng(seed);
     var sol = randomSolution(rand);
-    var nEdges = difficulty === "hard" ? 5 + Math.floor(rand() * 3) : 7 + Math.floor(rand() * 3);
+    // Bigger boards get more signs to start with, in step with their number of squares.
+    var nEdges = (difficulty === "hard" ? 5 + Math.floor(rand() * 3) : 7 + Math.floor(rand() * 3)) * size * size / 36;
+    nEdges = Math.round(nEdges);
     var edges = shuffle(allEdges(), rand).slice(0, nEdges).map(function (p) {
       return { a: p[0], b: p[1], type: sol[p[0]] === sol[p[1]] ? "=" : "x" };
     });
@@ -213,11 +225,13 @@ var TangoCore = (function () {
       // Easy: hand back a few cells so there are more footholds.
       shuffle(removed, rand).slice(0, 4).forEach(function (i) { givens[i] = sol[i]; });
     }
-    return { size: N, givens: givens, edges: edges, solution: sol, seed: seed, difficulty: difficulty };
+    use(size);
+    return { size: size, givens: givens, edges: edges, solution: sol, seed: seed, difficulty: difficulty };
   }
 
   // Find rule breaks on a player board. Returns sets of cell indexes and edge indexes.
   function check(board, edges) {
+    use(sizeOf(board));
     var badCells = new Set(), badEdges = new Set(), triples = new Set(), runs = [], r, c, k;
     function line(get) {
       var cnt = [0, 0], idx = [];
@@ -248,21 +262,28 @@ var TangoCore = (function () {
   }
 
   // Level n always maps to the same puzzle, so levels are unlimited and repeatable.
-  function levelDifficulty(n) { return n <= 5 ? "easy" : n <= 20 ? "medium" : "hard"; }
+  // Every 10th level is a challenge: a bigger 8x8 board (4 of each cat per line) with fewer clues.
+  var CHALLENGE_EVERY = 10;
+  function isChallenge(n) { return n % CHALLENGE_EVERY === 0; }
+  function levelSize(n) { return isChallenge(n) ? 8 : 6; }
+  function levelDifficulty(n) { return isChallenge(n) ? "challenge" : n <= 5 ? "easy" : n <= 20 ? "medium" : "hard"; }
   function level(n) {
-    var seed = (Math.imul(n, 2654435761) ^ 0x5bd1e995) >>> 0;
-    var p = generate(seed, levelDifficulty(n));
+    var seed = (Math.imul(n, 2654435761) ^ 0x5bd1e995) >>> 0, p;
+    // The first two challenges (levels 10 and 20) keep a few more signs; from level 30 on they're as lean as they get.
+    if (isChallenge(n)) { p = generate(seed, n <= 20 ? "medium" : "hard", 8); p.difficulty = "challenge"; }
+    else p = generate(seed, levelDifficulty(n));
     p.level = n;
     return p;
   }
   // Seconds needed for 3 and 2 stars; anything slower still earns 1 star.
-  var STAR_TIMES = { easy: [40, 90], medium: [60, 150], hard: [90, 240] };
+  var STAR_TIMES = { easy: [40, 90], medium: [60, 150], hard: [90, 240], challenge: [180, 420] };
   function stars(difficulty, seconds) {
     var t = STAR_TIMES[difficulty];
     return seconds <= t[0] ? 3 : seconds <= t[1] ? 2 : 1;
   }
 
-  return { N: N, generate: generate, level: level, levelDifficulty: levelDifficulty,
+  return { N: 6, generate: generate, isChallenge: isChallenge, levelSize: levelSize, CHALLENGE_EVERY: CHALLENGE_EVERY, sizeOf: sizeOf,
+    level: level, levelDifficulty: levelDifficulty,
     STAR_TIMES: STAR_TIMES, stars: stars, solve: solve, check: check, rng: rng,
     nextStep: nextStep, logicSolvable: logicSolvable };
 })();

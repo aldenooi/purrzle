@@ -108,3 +108,14 @@ test("looks that were taken out are swapped for their stars back", () => {
   assert.equal(out.skin, "cozy");
   assert.equal(out.wallet, 47);
 });
+
+test("an 8x8 challenge in progress is kept, and a mixed-size one is dropped", () => {
+  const big = playing(10);
+  assert.equal(big.board.length, 64);
+  assert.deepEqual(clean({ play: big }).play, big);
+  assert.equal(clean({ play: Object.assign({}, big, { solution: playing(9).solution }) }).play, null);
+  assert.equal(clean({ play: Object.assign({}, big, { board: big.board.concat(new Array(17).fill(-1)) }) }).play, null);
+  // An old 6x6 save of level 10 (from before challenges) still plays as it was.
+  const old = Object.assign(playing(9), { level: 10 });
+  assert.ok(clean({ play: old }).play);
+});

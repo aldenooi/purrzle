@@ -202,3 +202,26 @@ test("a new player's first 3 Mystery Boxes hold a Legendary and another Epic or 
   assert.ok(found.some(r => r === "legendary" || r === "mythic"), found.join());
   assert.ok(found.filter(r => ["epic", "legendary", "mythic"].includes(r)).length >= 2, found.join());
 });
+
+test("every 10th level is an 8x8 challenge that pays double stars", async t => {
+  const best = {}; for (let i = 1; i <= 9; i++) best[i] = 3;
+  const page = await open(t, Object.assign({}, PLAYER, { best, wallet: 40, gift: 0 }));
+  await page.click("#h-gift");
+  await page.waitForSelector('.node.chal[data-lv="10"] .nchal');
+  await page.click('.node[data-lv="10"]');
+  assert.equal(await page.textContent("#g-title"), "Challenge 10");
+  assert.equal(await page.getAttribute("#board", "aria-label"), "Puzzle board, 8 by 8");
+  assert.equal(await page.locator("#board .cell").count(), 64);
+  const play = await (await page.waitForFunction(() => { const p = JSON.parse(localStorage.getItem("tango:v2")).play; return p && p.level === 10 && p; })).jsonValue();
+  for (let i = 0; i < 64; i++) if (play.givens[i] === -1) for (let k = 0; k <= play.solution[i]; k++) await page.click("#c" + i);
+  await page.waitForSelector("#win:not([hidden])", { timeout: 5000 });
+  assert.equal(await page.textContent("#win-label"), "Challenge 10 clear");
+  assert.ok(await page.isVisible("#win-x2"));
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("tango:v2")));
+  // 3 stars, doubled, plus the level 10 gift of 5.
+  assert.equal(saved.wallet, 40 + 6 + 5);
+  // The next level is a normal 6x6 board again.
+  await page.click("#win-next");
+  await page.waitForFunction(() => document.querySelectorAll("#board .cell").length === 36);
+  assert.equal(await page.textContent("#g-title"), "Level 11");
+});

@@ -644,7 +644,7 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
   box-shadow: 0 14px 34px -18px var(--shadow);
 }
 .board { contain: layout;
-  position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr));
+  position: relative; display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); grid-template-rows: repeat(var(--n, 6), minmax(0, 1fr));
   aspect-ratio: 1; max-width: 100%; gap: 5px;
 }
 /* Beveled tiles, tinted by the cat sitting on them. */
@@ -876,6 +876,12 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 .st-head { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .st-head svg { width: 26px; height: 26px; fill: none; stroke: var(--alt); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .st-head b { font: 800 1.9rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+/* Challenge levels (every 10th, 8x8): a purple tag on the map bubble and a "Stars x2" badge on the results. */
+.st-head .new.x2 { background: #7b4fd6; box-shadow: 0 2px 0 #4e2f99; rotate: -6deg; }
+.node.chal:not(.current):not(.locked) { color: #5a35b0; }
+.node .nchal { position: absolute; bottom: -9px; left: 50%; translate: -50% 0; padding: 2px 7px; border-radius: 999px; background: #7b4fd6; color: #fff;
+  font: 700 .66rem/1.3 var(--font-display); letter-spacing: .02em; white-space: nowrap; box-shadow: 0 0 0 2px var(--surface); text-shadow: none; }
+.node.locked .nchal { background: color-mix(in srgb, #7b4fd6 60%, var(--slab)); }
 .st-head .new { position: static; background: var(--bad); color: #fff; font: 700 .7rem/1 var(--font-display); font-style: normal; padding: 4px 7px; border-radius: 5px; rotate: 6deg; text-transform: uppercase; box-shadow: 0 2px 0 #9e2a2e; }
 .st-track { position: relative; display: flex; gap: 3px; height: 40px; margin-top: 50px; padding: 4px; border-radius: 999px;
   background: var(--slab); box-shadow: inset 0 2px 4px rgb(0 0 0 / .28), 0 1.5px 0 rgb(255 255 255 / .08); }
@@ -2220,7 +2226,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       <button class="g-icon g-how" id="g-how" type="button" aria-label="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4"/><circle cx="12" cy="17.6" r=".7" fill="currentColor"/></svg></button>
     </div>
     <div class="chips">
-      <span class="chip"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sun"/></svg><span id="g-filled"><b>0</b>/36<span class="sr-only"> squares filled</span></span></span>
+      <span class="chip"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sun"/></svg><span id="g-filled"><b>0</b>/<i id="g-total">36</i><span class="sr-only"> squares filled</span></span></span>
       <div class="goals" id="goals" role="img" aria-label="3 stars if solved now"></div>
       <span class="chip"><svg class="sw" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8" fill="var(--sun-core)" stroke="var(--sun)" stroke-width="2"/><path d="M12 9.5v4l2.6 1.8" stroke="var(--brand)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M10 2.5h4M12 2.5v3" stroke="var(--sun)" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr-only">Time </span><span id="timer">0:00</span></span>
     </div>
@@ -2256,7 +2262,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     <div class="win-stars" id="win-stars"></div>
     <h3 id="win-title" aria-level="2">Purrfect!</h3>
     <div class="win-card st">
-      <div class="st-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg><b id="st-time">0:00</b><i class="new" id="win-new" hidden>Best!</i></div>
+      <div class="st-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg><b id="st-time">0:00</b><i class="new" id="win-new" hidden>Best!</i><i class="new x2" id="win-x2" hidden>Stars ×2</i></div>
       <div class="st-track" id="st-track" aria-hidden="true">
         <div class="st-seg" data-n="3"></div><div class="st-seg" data-n="2"></div><div class="st-seg" data-n="1"></div>
         <div class="st-pin" id="st-pin"><span class="bub"><svg viewBox="0 0 100 100"><use href="#sun"/></svg></span></div>
@@ -2296,7 +2302,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     <h3 id="how-title" aria-level="2">How to play</h3>
     <p class="note">Put a Sunny or a Luna in every square.</p>
     <div class="rule-strip how-rules">
-        <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1.0" y="8.0" width="13" height="13" rx="2.5" class="rt t0"/><use href="#sun" x="0.0" y="6.5" width="15" height="15"/><rect x="15.3" y="8.0" width="13" height="13" rx="2.5" class="rt t1"/><use href="#moon" x="14.3" y="6.5" width="15" height="15"/><rect x="29.6" y="8.0" width="13" height="13" rx="2.5" class="rt t0"/><use href="#sun" x="28.6" y="6.5" width="15" height="15"/><rect x="1.0" y="22.3" width="13" height="13" rx="2.5" class="rt t1"/><use href="#moon" x="0.0" y="20.8" width="15" height="15"/><rect x="15.3" y="22.3" width="13" height="13" rx="2.5" class="rt t0"/><use href="#sun" x="14.3" y="20.8" width="15" height="15"/><rect x="29.6" y="22.3" width="13" height="13" rx="2.5" class="rt t1"/><use href="#moon" x="28.6" y="20.8" width="15" height="15"/></svg><span><b>Half and half</b>Each row and column gets 3 Sunnys and 3 Lunas.</span></div>
+        <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1.0" y="8.0" width="13" height="13" rx="2.5" class="rt t0"/><use href="#sun" x="0.0" y="6.5" width="15" height="15"/><rect x="15.3" y="8.0" width="13" height="13" rx="2.5" class="rt t1"/><use href="#moon" x="14.3" y="6.5" width="15" height="15"/><rect x="29.6" y="8.0" width="13" height="13" rx="2.5" class="rt t0"/><use href="#sun" x="28.6" y="6.5" width="15" height="15"/><rect x="1.0" y="22.3" width="13" height="13" rx="2.5" class="rt t1"/><use href="#moon" x="0.0" y="20.8" width="15" height="15"/><rect x="15.3" y="22.3" width="13" height="13" rx="2.5" class="rt t0"/><use href="#sun" x="14.3" y="20.8" width="15" height="15"/><rect x="29.6" y="22.3" width="13" height="13" rx="2.5" class="rt t1"/><use href="#moon" x="28.6" y="20.8" width="15" height="15"/></svg><span><b>Half and half</b>Each row and column gets <span class="half">3</span> Sunnys and <span class="half">3</span> Lunas.</span></div>
         <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1.0" y="15.5" width="13" height="13" rx="2.5" class="rt t0"/><use href="#sun" x="0.0" y="14.0" width="15" height="15"/><rect x="15.3" y="15.5" width="13" height="13" rx="2.5" class="rt t0"/><use href="#sun" x="14.3" y="14.0" width="15" height="15"/><rect x="29.6" y="15.5" width="13" height="13" rx="2.5" class="rt t0"/><use href="#sun" x="28.6" y="14.0" width="15" height="15"/><path d="M6 10 38 34M38 10 6 34" stroke="var(--bad)" stroke-width="2.6" opacity=".9" stroke-linecap="round"/></svg><span><b>Max two in a row</b>Three of the same cat can't sit side by side.</span></div>
         <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="4" width="14" height="14" rx="2.5" class="rt t0"/><use href="#sun" x="0" y="2.5" width="16" height="16"/><rect x="29" y="4" width="14" height="14" rx="2.5" class="rt t0"/><use href="#sun" x="28" y="2.5" width="16" height="16"/><rect x="1" y="26" width="14" height="14" rx="2.5" class="rt t0"/><use href="#sun" x="0" y="24.5" width="16" height="16"/><rect x="29" y="26" width="14" height="14" rx="2.5" class="rt t1"/><use href="#moon" x="28" y="24.5" width="16" height="16"/><text x="22" y="15.5" class="rs">=</text><text x="22" y="37.5" class="rs">&#215;</text></svg><span><b>Follow the signs</b>Cats joined by <span class="sign eq"><svg viewBox="0 0 16 16"><path d="M3 5.2h10M3 10.8h10"/></svg></span> match. Cats joined by <span class="sign op"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span> are different.</span></div>
     </div>
@@ -2392,7 +2398,8 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
 </script>
 <script>
 (function () {
-  var T = TangoCore, N = T.N;
+  // N: the board being played is N by N (6, or 8 on a challenge level). Set from the puzzle in resumeLevel().
+  var T = TangoCore, N = 6;
   var PUZZLE_V = 3; // bump when level generation changes so saved boards restart
   // Every cat look. r is its rarity: Mystery Boxes hand them out at the odds in BOX below.
   // Rare and up wear fur patterns, Epic adds moving effects and a burst on every tap, Legendary adds shining fur and a glow.
@@ -2735,10 +2742,12 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
         html += '<div class="map-sign" style="top:' + (spotY(i - 1) + spotY(i)) / 2 + 'px">' + CLOUDS + '<span><svg viewBox="0 0 40 34" aria-hidden="true"><use href="#paw"/></svg>Levels ' + i + "–" + (i + MAP.SET - 1) + "</span></div>";
       }
       var open = i <= n, best = save.best[i];
-      html += '<div class="spot" style="left:' + spotX(i) + "px;top:" + spotY(i) + 'px"><button type="button" class="node' + (i === n ? " current" : "") + (open ? "" : " locked") + '" data-lv="' + i + '"' +
-        (open ? "" : " disabled") + ' aria-label="Level ' + i + (i === n ? ", next to play" : "") + (best ? ", " + best + (best === 1 ? " star" : " stars") : open ? "" : ", locked") + '">' +
+      var chal = T.isChallenge(i);
+      html += '<div class="spot" style="left:' + spotX(i) + "px;top:" + spotY(i) + 'px"><button type="button" class="node' + (i === n ? " current" : "") + (open ? "" : " locked") + (chal ? " chal" : "") + '" data-lv="' + i + '"' +
+        (open ? "" : " disabled") + ' aria-label="Level ' + i + (chal ? ", 8 by 8 challenge" : "") + (i === n ? ", next to play" : "") + (best ? ", " + best + (best === 1 ? " star" : " stars") : open ? "" : ", locked") + '">' +
         (open ? i + (best ? '<span class="ns">' + starSvgs(best) + "</span>" : "") +
-          (i === n ? '<svg class="peek" viewBox="0 0 100 100" aria-hidden="true"><use href="#sun"/></svg>' : "") : LOCK) + "</button></div>";
+          (i === n ? '<svg class="peek" viewBox="0 0 100 100" aria-hidden="true"><use href="#sun"/></svg>' : "") : LOCK) +
+        (chal ? '<span class="nchal" aria-hidden="true">8×8</span>' : "") + "</button></div>";
       if (i % GIFT_EVERY === 0 && i > save.gift) {
         // Beside the bubble, on the outside of the road's bend so it never sits on the road.
         var gx = Math.max(30, Math.min(map.w - 30, spotX(i) + (Math.sin((i - 1) * 0.9) >= 0 ? 1 : -1) * 72));
@@ -2889,9 +2898,24 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   }
   function resumeLevel() {
     show("game");
-    $("g-title").textContent = play.daily ? "Daily Puzzle" : "Level " + play.level;
+    setSize(T.sizeOf(play.givens));
+    // A saved 6x6 board for a level that is now a challenge still plays as a normal level.
+    var chal = isChal();
+    $("game").classList.toggle("challenge", chal);
+    $("g-title").textContent = play.daily ? "Daily Puzzle" : (chal ? "Challenge " : "Level ") + play.level;
+    if (chal && !play.elapsed && !play.history.length) toast("Challenge level! A bigger board, 4 of each cat per line, and stars count double");
     $("win-next").textContent = play.daily ? "Back home" : "Next: Level " + (play.level + 1);
     build(); render(); if (!play.done) startClock();
+  }
+  function isChal() { return !play.daily && play.difficulty === "challenge"; }
+  // Size everything that depends on the board: the grid, the squares-filled chip, the rules and the win dances.
+  function setSize(n) {
+    if (n !== N) spiral = null;
+    N = n;
+    $("board").style.setProperty("--n", N);
+    $("board").setAttribute("aria-label", "Puzzle board, " + N + " by " + N);
+    $("g-total").textContent = N * N;
+    document.querySelectorAll("#how-sheet .half").forEach(function (el) { el.textContent = N / 2; });
   }
   // Screen readers hear each square's signs as part of its name, e.g. "matches the square on the right".
   var signsAt = [], focusAt = 0;
@@ -2903,9 +2927,11 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       var r = Math.floor(i / N), c = i % N;
       b.type = "button"; b.className = "cell"; b.id = "c" + i;
       // Where the square sits, for the win dances (see .board.solved in the styles).
-      b.style.setProperty("--wave", r + c); b.style.setProperty("--r", r); b.style.setProperty("--c", c);
-      b.style.setProperty("--ring", Math.floor(Math.max(Math.abs(r - (N - 1) / 2), Math.abs(c - (N - 1) / 2))));
-      b.style.setProperty("--spiral", spiralAt()[i]);
+      // Scaled to the 6x6 ranges (wave 0-10, row and column 0-5, ring 0-2, spiral 0-35), so a dance takes as long on a bigger board.
+      var f = 5 / (N - 1), sc = function (x) { return +x.toFixed(2); };
+      b.style.setProperty("--wave", sc((r + c) * f)); b.style.setProperty("--r", sc(r * f)); b.style.setProperty("--c", sc(c * f));
+      b.style.setProperty("--ring", sc(Math.floor(Math.max(Math.abs(r - (N - 1) / 2), Math.abs(c - (N - 1) / 2))) * 2 / (N / 2 - 1)));
+      b.style.setProperty("--spiral", sc(spiralAt()[i] * 35 / (N * N - 1)));
       if (r % 2) b.setAttribute("data-odd", "");
       // One square in the board is in the Tab order; arrow keys move between squares.
       b.tabIndex = i === focusAt ? 0 : -1;
@@ -2919,14 +2945,15 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       signsAt[e.a].push((same ? "matches" : "is opposite") + " the square " + (horiz ? "on the right" : "below"));
       signsAt[e.b].push((same ? "matches" : "is opposite") + " the square " + (horiz ? "on the left" : "above"));
     });
-    // Gap-aware placement: each cell is (100% - 5 gaps) / 6 wide, gaps are 3px.
+    // Gap-aware placement: each cell is (100% - (N - 1) gaps) / N wide, gaps are 3px.
+    var gaps = "(100% - " + 3 * (N - 1) + "px)";
     play.edges.forEach(function (e) {
       var m = document.createElement("span"), r = Math.floor(e.a / N), c = e.a % N, horiz = e.b === e.a + 1;
       m.className = "mark " + (e.type === "=" ? "eq" : "op"); m.setAttribute("aria-hidden", "true");
       m.innerHTML = e.type === "=" ? '<svg viewBox="0 0 16 16"><path d="M3 5.2h10M3 10.8h10"/></svg>' : '<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
       var cx = horiz ? c + 1 : c + .5, cy = horiz ? r + .5 : r + 1;
-      m.style.left = "calc((100% - 15px) * " + (cx / N) + " + " + (horiz ? 3 * c + 1.5 : 3 * c) + "px)";
-      m.style.top = "calc((100% - 15px) * " + (cy / N) + " + " + (horiz ? 3 * r : 3 * r + 1.5) + "px)";
+      m.style.left = "calc(" + gaps + " * " + (cx / N) + " + " + (horiz ? 3 * c + 1.5 : 3 * c) + "px)";
+      m.style.top = "calc(" + gaps + " * " + (cy / N) + " + " + (horiz ? 3 * r : 3 * r + 1.5) + "px)";
       boardEl.appendChild(m); marks.push(m);
     });
     errSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); errSvg.setAttribute("class", "err-lines"); errSvg.setAttribute("aria-hidden", "true");
@@ -2980,8 +3007,9 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     for (var r = 0; r < N; r++) line(function (k) { return r * N + k; }, true, r);
     for (var c = 0; c < N; c++) line(function (k) { return k * N + c; }, false, c);
     var key = out.join("|"); if (key === bandKey) return out; bandKey = key;
-    // Same gap-aware placement as the signs: each square is (100% - 5 gaps) / 6, gaps are 3px.
-    var at = function (n) { return "calc((100% - 15px) * " + (n / N) + " + " + (3 * n - 3) + "px)"; }, size = "calc((100% - 15px) / " + N + " + 6px)";
+    // Same gap-aware placement as the signs: each square is (100% - (N - 1) gaps) / N, gaps are 3px.
+    var gaps = "(100% - " + 3 * (N - 1) + "px)";
+    var at = function (n) { return "calc(" + gaps + " * " + (n / N) + " + " + (3 * n - 3) + "px)"; }, size = "calc(" + gaps + " / " + N + " + 6px)";
     bandBox.innerHTML = out.map(function (b) {
       var st = b[0] === "row" ? "left:-3px;right:-3px;top:" + at(b[1]) + ";height:" + size : "top:-3px;bottom:-3px;left:" + at(b[1]) + ";width:" + size;
       return '<span class="err-band ' + b[0] + '" style="' + st + '"><i>' + b[2] + "</i></span>";
@@ -3134,6 +3162,8 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     var got = T.stars(play.difficulty, play.elapsed), prev = book[n] || 0;
     var gain = Math.max(0, got - prev);
     if (got > prev) book[n] = got;
+    // Challenge levels pay double: each new star on the level puts 2 in the wallet.
+    if (isChal()) gain *= 2;
     save.wins = (save.wins || 0) + 1;
     var oldBest = save.times[tkey];
     if (!save.times[tkey] || play.elapsed < save.times[tkey]) save.times[tkey] = play.elapsed;
@@ -3229,7 +3259,8 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     $("win-stars").innerHTML = s;
     $("win-title").textContent = got === 3 ? "Purrfect!" : got === 2 ? "Nice paws!" : "Solved!";
     $("win-new").hidden = !(oldBest && play.elapsed < oldBest);
-    $("win-label").textContent = play.daily ? "Daily clear" : "Level " + play.level + " clear";
+    $("win-label").textContent = play.daily ? "Daily clear" : (isChal() ? "Challenge " : "Level ") + play.level + " clear";
+    $("win-x2").hidden = !(isChal() && gain);
     say((play.daily ? "Daily puzzle" : "Level " + play.level) + " solved in " + spoken(play.elapsed) + ". " + got + (got === 1 ? " star." : " stars.") +
       (gain ? " You earned " + gain + (gain === 1 ? " star." : " stars.") : ""));
     starTrack(got);
