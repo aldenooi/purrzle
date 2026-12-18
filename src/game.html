@@ -3632,11 +3632,15 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   function boxPrice() { return Math.min(BOX.max, BOX.price + BOX.step * Object.keys(save.best).length); }
   // Rarities that still have looks to find, best first.
   function openTiers() { return TIERS.filter(function (r) { return SKINS.some(function (s) { return s.r === r && !ownsReal(s.id); }); }); }
+  // The real chance of each rarity in the next box (src/boxes.js): rarities shrink as you collect their looks,
+  // finished ones drop out, and a guarantee rules out the rarities below it.
   function oddsNow() {
-    var open = openTiers(), tot = 0, out = {};
-    open.forEach(function (r) { tot += RAR[r].odds; });
-    TIERS.forEach(function (r) { out[r] = open.indexOf(r) < 0 ? 0 : RAR[r].odds / tot * 100; });
-    return out;
+    var base = {}, pool = {};
+    TIERS.forEach(function (r) {
+      var all = SKINS.filter(function (s) { return s.r === r; });
+      base[r] = RAR[r].odds; pool[r] = [all.filter(function (s) { return !ownsReal(s.id); }).length, all.length];
+    });
+    return PurrzleBoxes.chances(boxState(), found(), openTiers(), base, pool);
   }
   function pct(x) { return x === 0 ? "0%" : x < 1 ? "<1%" : (x < 10 ? Math.round(x * 10) / 10 : Math.round(x)) + "%"; }
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>';
@@ -3679,7 +3683,8 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     open.innerHTML = done ? "All found!" : can ? "Open " + STAR + price : "Need " + STAR + (price - save.wallet) + " more";
     open.setAttribute("aria-label", done ? "Collection complete" : "Open a Mystery Box for " + price + " stars");
     $("odds").innerHTML = TIERS.slice().reverse().map(function (r) {
-      return '<li style="--rc: var(--r-' + r + ')"' + (odds[r] ? "" : ' class="done"') + "><b>" + (odds[r] ? pct(odds[r]) : "Done") + "</b>" + RAR[r].name + "</li>";
+      var fin = openTiers().indexOf(r) < 0;
+      return '<li style="--rc: var(--r-' + r + ')"' + (odds[r] ? "" : ' class="done"') + "><b>" + (fin ? "Done" : pct(odds[r])) + "</b>" + RAR[r].name + "</li>";
     }).join("");
     $("bc-note").textContent = done ? "" : PurrzleBoxes.note(b, found(), openTiers());
     $("coll-n").textContent = (SKINS.length - left.length) + "/" + SKINS.length;
@@ -3723,15 +3728,14 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   /* Picks what is in a box and saves it straight away, so closing the app mid-animation can't lose or reroll it. */
   function rollBox() {
     // Only rarities with looks still to find, so a box never repeats one you own; a guarantee narrows them further.
-    var b = boxState(), rule = PurrzleBoxes.rule(b, found(), openTiers()), draw = rule.tiers, tot = 0, x, r = draw[draw.length - 1];
-    draw.forEach(function (k) { tot += RAR[k].odds; });
-    x = Math.random() * tot;
-    for (var i = 0; i < draw.length; i++) { x -= RAR[draw[i]].odds; if (x < 0) { r = draw[i]; break; } }
+    // Draws at exactly the odds the shop shows (oddsNow), which already leave out finished rarities and apply guarantees.
+    var b = boxState(), rule = PurrzleBoxes.rule(b, found(), openTiers()), odds = oddsNow(), draw = rule.tiers, x = Math.random() * 100, r = draw[draw.length - 1];
+    for (var i = 0; i < draw.length; i++) { x -= odds[draw[i]]; if (x < 0) { r = draw[i]; break; } }
     var fresh = SKINS.filter(function (s) { return s.r === r && !ownsReal(s.id); }), pick = fresh[Math.floor(Math.random() * fresh.length)];
     save.box = PurrzleBoxes.after(b, rule.why);
     save.owned.push(pick.id);
     persist(true);
-    return { s: pick, r: r, dup: false, back: 0 };
+    return { s: pick, r: r, dup: false, back: 0, chance: odds[r], why: rule.why };
   }
 
   var boxRes = null, boxT = [];
@@ -3810,7 +3814,9 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       var on = i <= k, g = on ? s.r : r;
       return '<i class="gem g-' + g + (on ? " on" : "") + (i === k ? " best" : "") + '" style="--rc: var(--r-' + g + ");animation-delay:" + (.3 + i * .08).toFixed(2) + 's"></i>';
     }).join("");
-    $("bo-odds").textContent = k ? "Only " + RAR[s.r].odds + "% of boxes are " + RAR[s.r].name : "A new look for your collection";
+    // The chance this very box had of holding this rarity (the odds the shop showed when it was bought).
+    $("bo-odds").textContent = res.why && k >= 2 ? "Guaranteed " + (res.why === "legendary" ? "Legendary" : "Epic") + " or better box!" :
+      k && res.chance < 50 ? "Only a " + pct(res.chance) + " chance!" : "A new look for your collection";
     card.className = "bo-card skin-preview sk-" + s.id;
     card.style.cssText = palette(s) + "--rc: var(--r-" + s.r + ");";
     $("bo-cats").innerHTML = "<span>" + catSvg("sun", s.id, true) + "</span><span>" + catSvg("moon", s.id, true) + "</span>";

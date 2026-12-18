@@ -48,9 +48,21 @@ var PurrzleBoxes = (function () {
     return toGo <= 1 ? "Next box is guaranteed Epic or better." : "Epic or better guaranteed within " + toGo + " boxes.";
   }
 
+  // The chance of each rarity in the next box, in percent (they add up to 100).
+  // A rarity's base odds shrink with the share of its looks the player has already found: with 2 of 7 Commons
+  // left, Commons come up at 2/7 of their usual rate, and the rest of the odds go to the other rarities.
+  // A guarantee (rule above) drops the rarities it rules out. odds: base odds per rarity.
+  // pool: { rarity: [looks left to find, looks in that rarity] }. open: rarities with looks left, best first.
+  function chances(box, found, open, odds, pool) {
+    var draw = rule(box, found, open).tiers, w = {}, tot = 0, out = {};
+    draw.forEach(function (r) { w[r] = odds[r] * pool[r][0] / pool[r][1]; tot += w[r]; });
+    Object.keys(odds).forEach(function (r) { out[r] = w[r] ? w[r] / tot * 100 : 0; });
+    return out;
+  }
+
   // What opening a box does to the counters: the countdown starts over only on the guaranteed box.
   function after(box, why) { return { n: (box.n || 0) + 1, dry: why === "pity" ? 0 : (box.dry || 0) + 1 }; }
 
-  return { RULES: RULES, welcome: welcome, rule: rule, note: note, after: after, isTop: isTop };
+  return { RULES: RULES, welcome: welcome, rule: rule, note: note, after: after, chances: chances, isTop: isTop };
 })();
 if (typeof module !== "undefined") module.exports = PurrzleBoxes;

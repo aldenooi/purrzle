@@ -87,3 +87,25 @@ test("the shop says what the next boxes promise", () => {
   assert.equal(B.note({ n: 7, dry: 4 }, ["legendary", "epic", "rare"], ALL), "Epic or better guaranteed within 6 boxes.");
   assert.equal(B.note({ n: 7, dry: 4 }, [], ["rare", "common"]), "No repeats: every box is a new look.");
 });
+
+test("the odds shrink with the looks already found, and always add up to 100%", () => {
+  const FULL = { common: [7, 7], rare: [7, 7], epic: [8, 8], legendary: [7, 7], mythic: [2, 2] };
+  const box = { n: 5, dry: 0 }, found = ["legendary", "epic", "common", "common", "rare"];
+  const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
+  // Nothing collected yet: the base odds.
+  const fresh = B.chances(box, found, ALL, ODDS, FULL);
+  for (const r of ALL) assert.ok(Math.abs(fresh[r] - ODDS[r]) < 1e-9, r);
+  // 5 of 7 Commons found: Commons come up at 2/7 of their rate and the rest share what is freed.
+  const pool = Object.assign({}, FULL, { common: [2, 7] });
+  const o = B.chances(box, found, ALL, ODDS, pool), tot = 59 * 2 / 7 + 27 + 10 + 3 + 1;
+  assert.ok(Math.abs(o.common - 59 * 2 / 7 / tot * 100) < 1e-9);
+  assert.ok(Math.abs(o.mythic - 1 / tot * 100) < 1e-9);
+  assert.ok(o.rare > ODDS.rare && o.epic > ODDS.epic);
+  assert.ok(Math.abs(sum(o) - 100) < 1e-9);
+  // A finished rarity is 0%.
+  const noCommon = B.chances(box, found, ["mythic", "legendary", "epic", "rare"], ODDS, Object.assign({}, FULL, { common: [0, 7] }));
+  assert.equal(noCommon.common, 0); assert.ok(Math.abs(sum(noCommon) - 100) < 1e-9);
+  // The 10th box is guaranteed Epic or better, so Common and Rare show 0%.
+  const pity = B.chances({ n: 20, dry: 9 }, found, ALL, ODDS, FULL);
+  assert.equal(pity.common, 0); assert.equal(pity.rare, 0); assert.ok(Math.abs(sum(pity) - 100) < 1e-9);
+});

@@ -1106,8 +1106,14 @@ var toGo = RULES.pity - (box.dry || 0);
 if (w.top) toGo = Math.min(toGo, w.left - w.top + 1);
 return toGo <= 1 ? "Next box is guaranteed Epic or better." : "Epic or better guaranteed within " + toGo + " boxes.";
 }
+function chances(box, found, open, odds, pool) {
+var draw = rule(box, found, open).tiers, w = {}, tot = 0, out = {};
+draw.forEach(function (r) { w[r] = odds[r] * pool[r][0] / pool[r][1]; tot += w[r]; });
+Object.keys(odds).forEach(function (r) { out[r] = w[r] ? w[r] / tot * 100 : 0; });
+return out;
+}
 function after(box, why) { return { n: (box.n || 0) + 1, dry: why === "pity" ? 0 : (box.dry || 0) + 1 }; }
-return { RULES: RULES, welcome: welcome, rule: rule, note: note, after: after, isTop: isTop };
+return { RULES: RULES, welcome: welcome, rule: rule, note: note, after: after, chances: chances, isTop: isTop };
 })();
 if (typeof module !== "undefined") module.exports = PurrzleBoxes;
 /* Purrzle cat painter.
@@ -3063,10 +3069,12 @@ var TIERS = ["mythic", "legendary", "epic", "rare", "common"], BOX = { price: 20
 function boxPrice() { return Math.min(BOX.max, BOX.price + BOX.step * Object.keys(save.best).length); }
 function openTiers() { return TIERS.filter(function (r) { return SKINS.some(function (s) { return s.r === r && !ownsReal(s.id); }); }); }
 function oddsNow() {
-var open = openTiers(), tot = 0, out = {};
-open.forEach(function (r) { tot += RAR[r].odds; });
-TIERS.forEach(function (r) { out[r] = open.indexOf(r) < 0 ? 0 : RAR[r].odds / tot * 100; });
-return out;
+var base = {}, pool = {};
+TIERS.forEach(function (r) {
+var all = SKINS.filter(function (s) { return s.r === r; });
+base[r] = RAR[r].odds; pool[r] = [all.filter(function (s) { return !ownsReal(s.id); }).length, all.length];
+});
+return PurrzleBoxes.chances(boxState(), found(), openTiers(), base, pool);
 }
 function pct(x) { return x === 0 ? "0%" : x < 1 ? "<1%" : (x < 10 ? Math.round(x * 10) / 10 : Math.round(x)) + "%"; }
 var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>';
@@ -3108,7 +3116,8 @@ open.classList.toggle("short", !can && !done);
 open.innerHTML = done ? "All found!" : can ? "Open " + STAR + price : "Need " + STAR + (price - save.wallet) + " more";
 open.setAttribute("aria-label", done ? "Collection complete" : "Open a Mystery Box for " + price + " stars");
 $("odds").innerHTML = TIERS.slice().reverse().map(function (r) {
-return '<li style="--rc: var(--r-' + r + ')"' + (odds[r] ? "" : ' class="done"') + "><b>" + (odds[r] ? pct(odds[r]) : "Done") + "</b>" + RAR[r].name + "</li>";
+var fin = openTiers().indexOf(r) < 0;
+return '<li style="--rc: var(--r-' + r + ')"' + (odds[r] ? "" : ' class="done"') + "><b>" + (fin ? "Done" : pct(odds[r])) + "</b>" + RAR[r].name + "</li>";
 }).join("");
 $("bc-note").textContent = done ? "" : PurrzleBoxes.note(b, found(), openTiers());
 $("coll-n").textContent = (SKINS.length - left.length) + "/" + SKINS.length;
@@ -3150,15 +3159,13 @@ btn.innerHTML = owned ? (on ? "Wearing" : "Wear") : LOCK + "In boxes";
 function wear(id) { save.skin = id; applySkin(); persist(true); renderStore(); }
 /* Picks what is in a box and saves it straight away, so closing the app mid-animation can't lose or reroll it. */
 function rollBox() {
-var b = boxState(), rule = PurrzleBoxes.rule(b, found(), openTiers()), draw = rule.tiers, tot = 0, x, r = draw[draw.length - 1];
-draw.forEach(function (k) { tot += RAR[k].odds; });
-x = Math.random() * tot;
-for (var i = 0; i < draw.length; i++) { x -= RAR[draw[i]].odds; if (x < 0) { r = draw[i]; break; } }
+var b = boxState(), rule = PurrzleBoxes.rule(b, found(), openTiers()), odds = oddsNow(), draw = rule.tiers, x = Math.random() * 100, r = draw[draw.length - 1];
+for (var i = 0; i < draw.length; i++) { x -= odds[draw[i]]; if (x < 0) { r = draw[i]; break; } }
 var fresh = SKINS.filter(function (s) { return s.r === r && !ownsReal(s.id); }), pick = fresh[Math.floor(Math.random() * fresh.length)];
 save.box = PurrzleBoxes.after(b, rule.why);
 save.owned.push(pick.id);
 persist(true);
-return { s: pick, r: r, dup: false, back: 0 };
+return { s: pick, r: r, dup: false, back: 0, chance: odds[r], why: rule.why };
 }
 var boxRes = null, boxT = [];
 function buyBox() {
@@ -3230,7 +3237,8 @@ $("bo-gems").innerHTML = LADDER.map(function (r, i) {
 var on = i <= k, g = on ? s.r : r;
 return '<i class="gem g-' + g + (on ? " on" : "") + (i === k ? " best" : "") + '" style="--rc: var(--r-' + g + ");animation-delay:" + (.3 + i * .08).toFixed(2) + 's"></i>';
 }).join("");
-$("bo-odds").textContent = k ? "Only " + RAR[s.r].odds + "% of boxes are " + RAR[s.r].name : "A new look for your collection";
+$("bo-odds").textContent = res.why && k >= 2 ? "Guaranteed " + (res.why === "legendary" ? "Legendary" : "Epic") + " or better box!" :
+k && res.chance < 50 ? "Only a " + pct(res.chance) + " chance!" : "A new look for your collection";
 card.className = "bo-card skin-preview sk-" + s.id;
 card.style.cssText = palette(s) + "--rc: var(--r-" + s.r + ");";
 $("bo-cats").innerHTML = "<span>" + catSvg("sun", s.id, true) + "</span><span>" + catSvg("moon", s.id, true) + "</span>";
