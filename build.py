@@ -9,6 +9,9 @@ for kind in ("sun", "moon"):
     game = game.replace("/*CAT_" + kind.upper() + "*/", "data:image/webp;base64," + base64.b64encode((root / f"src/cat-{kind}.webp").read_bytes()).decode())
     game = game.replace("/*CAT_" + kind.upper() + "_MASK*/", "data:image/webp;base64," + base64.b64encode((root / f"src/cat-{kind}-mask.webp").read_bytes()).decode())
     game = game.replace("/*CAT_" + kind.upper() + "_PARTS*/", "data:image/webp;base64," + base64.b64encode((root / f"src/cat-{kind}-parts.webp").read_bytes()).decode())
+# The Mystery Box pictures (tools/render-box.py), inlined the same way.
+for part in ("body", "lid"):
+    game = game.replace("/*BOX_" + part.upper() + "*/", "data:image/webp;base64," + base64.b64encode((root / f"src/box-{part}.webp").read_bytes()).decode())
 # The recorded sounds (the bubble pop for placing a cat, the pop for Settings), inlined the same way.
 for kind in ("place", "pop"):
     game = game.replace("/*" + kind.upper() + "*/", "data:audio/mpeg;base64," + base64.b64encode((root / f"src/{kind}.mp3").read_bytes()).decode())
