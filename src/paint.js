@@ -444,10 +444,11 @@ var CatPaint = (function () {
         if (got.some(function (g) { var dx = g[0] - px, dy = g[1] - py; return dx * dx + dy * dy < (g[2] + r + 5) * (g[2] + r + 5); })) continue;
         got.push([px, py, r]);
         if (o.fill) { x.beginPath(); x.ellipse(px, py, r * .72, r * .58, ang, 0, 7); x.fill(); continue; }
-        x.lineWidth = r * .42;
+        // Each ring is a few soft, uneven blotches (not a drawn outline), so it reads as fur that grew dark.
         for (var j = 0; j < segs; j++) {
-          var a = a0 + j * 6.2832 / segs, gap = .32 + rnd() * .3;
-          x.beginPath(); x.ellipse(px, py, r, r * .8, ang, a + gap / 2, a + 6.2832 / segs - gap / 2); x.stroke();
+          var a = a0 + (j + .5) * 6.2832 / segs, ca = Math.cos(a), sa = Math.sin(a), ex = px + r * (ca * Math.cos(ang) - .8 * sa * Math.sin(ang)),
+            ey = py + r * (ca * Math.sin(ang) + .8 * sa * Math.cos(ang)), len = r * (2.6 / segs + rnd() * .5), wid = r * (.26 + rnd() * .14);
+          x.beginPath(); x.ellipse(ex, ey, len, wid, a + Math.PI / 2 + ang, 0, 7); x.fill();
         }
       }
       // A few small solid spots between them, as on a real coat.
@@ -624,19 +625,32 @@ var CatPaint = (function () {
         x.fillStyle = "rgba(255,255,255,.45)"; x.beginPath(); x.ellipse(-sz * .3, -sz * .12, sz * .6, sz * .12, 0, 0, 7); x.fill();
         x.restore();
       } else if (d.t === "mallow") {
-        // Mini marshmallows: soft rounded cubes with a shaded side and a shine.
+        // Mini marshmallows: soft rounded cubes, lit from the top left, with a contact shadow on the fur and a shine.
         x.save(); x.translate(px, py); x.rotate(ang);
-        x.fillStyle = "rgba(60,30,20,.25)"; x.beginPath(); x.ellipse(sz * .15, sz * .3, sz * 1.05, sz * .9, 0, 0, 7); x.fill();
-        x.fillStyle = c; x.beginPath(); x.ellipse(0, 0, sz, sz * .82, 0, 0, 7); x.fill();
-        x.fillStyle = "rgba(255,255,255,.7)"; x.beginPath(); x.ellipse(-sz * .3, -sz * .28, sz * .38, sz * .22, -.5, 0, 7); x.fill();
+        var ms = x.createRadialGradient(sz * .3, sz * .55, 0, sz * .3, sz * .55, sz * 1.5);
+        ms.addColorStop(0, "rgba(30,12,6,.55)"); ms.addColorStop(1, "rgba(30,12,6,0)");
+        x.fillStyle = ms; x.beginPath(); x.ellipse(sz * .3, sz * .55, sz * 1.5, sz * 1.2, 0, 0, 7); x.fill();
+        var mg = x.createRadialGradient(-sz * .35, -sz * .4, sz * .1, 0, 0, sz * 1.15);
+        mg.addColorStop(0, "#ffffff"); mg.addColorStop(.45, c); mg.addColorStop(1, "#c8aea4");
+        x.fillStyle = mg; x.beginPath(); x.moveTo(-sz, -sz * .45); x.quadraticCurveTo(-sz, -sz * .85, -sz * .55, -sz * .85); x.lineTo(sz * .55, -sz * .85);
+        x.quadraticCurveTo(sz, -sz * .85, sz, -sz * .45); x.lineTo(sz, sz * .45); x.quadraticCurveTo(sz, sz * .85, sz * .55, sz * .85); x.lineTo(-sz * .55, sz * .85);
+        x.quadraticCurveTo(-sz, sz * .85, -sz, sz * .45); x.closePath(); x.fill();
+        x.fillStyle = "rgba(255,255,255,.85)"; x.beginPath(); x.ellipse(-sz * .38, -sz * .42, sz * .3, sz * .14, -.3, 0, 7); x.fill();
         x.restore();
       } else if (d.t === "drop") {
-        // Raindrops: a teardrop, see-through with a bright edge and a highlight.
+        // Raindrops: a clear bead sitting on the fur. A soft shadow below, a darker rim at the top, light pooling
+        // at the bottom (as a real drop focuses it) and a bright highlight.
         x.save(); x.translate(px, py); x.rotate((rnd() - .5) * .5);
-        x.beginPath(); x.moveTo(0, -sz * 1.7); x.bezierCurveTo(sz * .5, -sz * .7, sz, -sz * .1, sz, sz * .35); x.arc(0, sz * .35, sz, 0, Math.PI); x.bezierCurveTo(-sz, -sz * .1, -sz * .5, -sz * .7, 0, -sz * 1.7);
-        x.globalAlpha = .55; x.fillStyle = c; x.fill();
-        x.globalAlpha = .9; x.lineWidth = sz * .22; x.strokeStyle = "#ffffff"; x.stroke();
-        x.globalAlpha = 1; x.fillStyle = "#ffffff"; x.beginPath(); x.ellipse(-sz * .38, sz * .1, sz * .2, sz * .36, .3, 0, 7); x.fill();
+        function bead() { x.beginPath(); x.moveTo(0, -sz * 1.7); x.bezierCurveTo(sz * .5, -sz * .7, sz, -sz * .1, sz, sz * .35); x.arc(0, sz * .35, sz, 0, Math.PI); x.bezierCurveTo(-sz, -sz * .1, -sz * .5, -sz * .7, 0, -sz * 1.7); }
+        var sh = x.createRadialGradient(sz * .35, sz * .9, 0, sz * .35, sz * .9, sz * 1.5);
+        sh.addColorStop(0, "rgba(8,16,30,.5)"); sh.addColorStop(1, "rgba(8,16,30,0)");
+        x.fillStyle = sh; x.beginPath(); x.ellipse(sz * .35, sz * .9, sz * 1.5, sz * 1.1, 0, 0, 7); x.fill();
+        var dg = x.createLinearGradient(0, -sz * 1.7, 0, sz * 1.35);
+        dg.addColorStop(0, "rgba(20,40,70,.55)"); dg.addColorStop(.45, "rgba(150,200,240,.25)"); dg.addColorStop(.8, c); dg.addColorStop(1, "#ffffff");
+        bead(); x.fillStyle = dg; x.fill();
+        x.globalAlpha = .7; x.lineWidth = sz * .14; x.strokeStyle = "#e8f6ff"; x.stroke();
+        x.globalAlpha = 1; x.fillStyle = "#ffffff"; x.beginPath(); x.ellipse(-sz * .36, -sz * .1, sz * .18, sz * .4, .3, 0, 7); x.fill();
+        x.beginPath(); x.arc(sz * .4, sz * .75, sz * .12, 0, 7); x.fill();
         x.restore();
       } else {
         x.globalAlpha = d.a || 1; x.fillStyle = c; x.beginPath(); x.arc(px, py, sz, 0, 7); x.fill(); x.globalAlpha = 1;
@@ -957,10 +971,11 @@ if (typeof module !== "undefined") module.exports = CatPaint;
   L.cocoa = {
     sun: { fur: ["#5a2a0c", "#a0602a", "#d29250", "#efc490", "#fff0dc"], ear: ["#a0504a", "#f09a8a", "#ffd0c4"],
       pat: [{ t: "muzzle", r: CREAM, op: .9, soft: 10, fuzz: 3 }] },
-    moon: { fur: ["#1a0c06", "#36180c", "#5c3018", "#8a5434", "#d0a07a"], ear: ["#6a2a2a", "#d07a7a", "#ffc0b8"], mark: ["#8a6a5a", "#f6e6da", "#ffffff"],
+    moon: { fur: ["#1a0c06", "#36180c", "#5c3018", "#8a5434", "#d0a07a"], ear: ["#6a2a2a", "#d07a7a", "#ffc0b8"], mark: ["#2a1006", "#5a2e16", "#8a5434"],
       line: ["#0a0402", "#160a04", "#26140a"], lid: ["#080302", "#140904", "#24120a"], blush: ["#ff8a9a", .3], rim: ["#ffd8b8", .25, "top"],
-      pat: [{ t: "muzzle", r: ["#7a5240", "#b8907a", "#e8d2c2", "#f6eae2", "#fffaf6"], op: .55, soft: 14, fuzz: 2 }],
-      dots: [{ t: "mallow", n: 9, c: ["#fffaf4", "#ffe4ec"], min: 5, max: 6.5, seed: 6, gap: 34 }] }
+      pat: [{ t: "drip", y: 50, r: [[0, "#8a6a58"], [.4, "#d8c2b0"], [.62, "#f4e8dc"], [.76, "#fbf4ec"], [.86, "#ffffff"], [.92, "#f0e2d4"], [1, "#ffffff"]], op: 1, soft: 2, fuzz: 0, smooth: 1 },
+            { t: "muzzle", r: ["#7a5240", "#b8907a", "#e8d2c2", "#f6eae2", "#fffaf6"], op: .55, soft: 14, fuzz: 2 }],
+      dots: [{ t: "mallow", n: 6, on: 0, c: ["#fffaf4", "#ffe4ec"], min: 9, max: 11, face: false, seed: 6, gap: 44 }] }
   };
   // Rainy Day: a marigold raincoat Sunny and a slate-blue Luna dotted with raindrops.
   L.rainy = {
@@ -969,7 +984,7 @@ if (typeof module !== "undefined") module.exports = CatPaint;
     moon: { fur: ["#1e2c40", "#3a5070", "#5e7c9e", "#90aac6", "#d8e6f4"], ear: ["#4a5a8a", "#a8b8ea", "#e0e8ff"], mark: ["#3a6a9a", "#9ad0ff", "#e8f6ff", "#ffffff"],
       line: ["#0a1220", "#142034", "#22324c"], lid: ["#08101c", "#121c30", "#1e2e48"], glow: ["#bfe6ff", 8, .5],
       pat: [{ t: "muzzle", r: ["#5a6e88", "#98acc4", "#d4e0ec", "#eaf0f6", "#fafcff"], op: .5, soft: 14, fuzz: 2 }],
-      dots: [{ t: "drop", n: 9, c: ["#bfe6ff", "#d8f0ff"], min: 3.6, max: 5, seed: 12, gap: 34 }] }
+      gloss: .2, dots: [{ t: "drop", n: 8, c: ["#bfe6ff", "#d8f0ff"], min: 5, max: 6.4, seed: 12, gap: 40 }] }
   };
   // Moo Moo: a toffee cow Sunny with white patches and a black-and-white Holstein Luna, both with pink noses.
   L.cow = {
@@ -983,7 +998,7 @@ if (typeof module !== "undefined") module.exports = CatPaint;
   };
   // Ladybug: a red ladybird Sunny with black spots and a black pine-ladybird Luna with red ones.
   L.ladybug = {
-    sun: { fur: ["#5a0606", "#a81812", "#e0362a", "#ff6e58", "#ffccc0"], ear: INK,
+    sun: { fur: ["#5a0606", "#a81812", "#e0362a", "#ff6e58", "#ffccc0"], ear: INK, gloss: .3,
       pat: [{ t: "blobs", at: { sun: [[112, 104, 22, 19, .2], [250, 104, 22, 19, -.2], [50, 176, 18, 22, .3], [312, 176, 18, 22, -.3], [40, 272, 17, 15, 0], [322, 272, 17, 15, 0], [180, 64, 14, 10, 0]], moon: [] }, r: INK, op: .97, soft: 2, fuzz: 2 },
             { t: "tips", to: 60, r: INK, op: .95, soft: 3, fuzz: 3 }] },
     moon: { fur: ["#060608", "#101016", "#1e1e28", "#34343e", "#62626e"], ear: ["#5a0a0a", "#c02018", "#ff6a5a"], rim: ["#ffffff", .28, "top"],
@@ -1029,7 +1044,7 @@ if (typeof module !== "undefined") module.exports = CatPaint;
     moon: { fur: ["#041a14", "#0a3a2a", "#145a42", "#2a8a66", "#9ad8b8"], rim: ["#d8ff7a", .55, "all"], mark: ["#6a8a00", "#d8ff5a", "#f8ffc8", "#ffffff"], glow: ["#d8ff5a", 14, .9],
       line: ["#010a06", "#03140e", "#062218"], lid: ["#010806", "#03120c", "#061e16"],
       pat: [{ t: "clouds", seed: 31, cells: 3, lo: .5, hi: .78, r: ["#02100a", "#062418", "#0c3a28", "#1a5a40", "#4a8a70"], op: .6, fuzz: 2 }],
-      dots: [{ t: "star", n: 14, c: ["#e8ff6a", "#f8ffb0", "#c8ff4a"], min: 1.8, max: 3.2, spark: .25, seed: 47 }] }
+      dots: [{ t: "star", n: 14, c: ["#e8ff6a", "#f8ffb0", "#c8ff4a"], min: 1.4, max: 2.6, spark: .6, seed: 47 }] }
   };
   // Viking: a ginger Sunny with blue woad, and a frost-silver Luna whose rune mark glows ice blue.
   L.viking = {
@@ -1045,11 +1060,11 @@ if (typeof module !== "undefined") module.exports = CatPaint;
   L.leopard = {
     sun: { fur: ["#6a3606", "#b87018", "#e8a43c", "#f8cc7c", "#fff2d4"], iris: ["#0a1a04", "#2a4a0a", "#6a8a1a", "#b8d04a", "#f0ffb0"], rim: ["#ffe7a3", .35, "all"],
       pat: [{ t: "rosettes", fill: true, seed: 9, n: 26, min: 11, max: 16, r: ["#3e1602", "#7a3006", "#a8500e", "#cc7420", "#eaa454"], op: .85, fuzz: 2 },
-            { t: "rosettes", seed: 9, n: 26, min: 11, max: 16, spots: 10, r: ["#140802", "#26140a", "#3a2212", "#52341e", "#6c4a2e"], op: .95, soft: 1, fuzz: 3 },
+            { t: "rosettes", seed: 9, n: 26, min: 11, max: 16, spots: 10, r: ["#140802", "#2a160a", "#442814", "#64401e", "#8e6638"], op: .92, soft: 3, fuzz: 5 },
             { t: "muzzle", r: CREAM, op: .92, soft: 10, fuzz: 3, size: .9 }] },
     moon: { fur: ["#4a525e", "#8a94a2", "#c8d0d8", "#e8ecf0", "#ffffff"], rim: ["#e0f0ff", .4, "all"], line: ["#10141a", "#1e242c", "#30383f"], lid: ["#10141a", "#1e242c", "#30383f"],
       mark: ["#3a6a7a", "#9ad8e0", "#e8fcff", "#ffffff"], glow: ["#bff4ff", 10, .6],
-      pat: [{ t: "rosettes", seed: 13, n: 26, min: 11, max: 17, spots: 12, r: ["#0e1014", "#1c2026", "#2c3138", "#40464e", "#5a6068"], op: .9, soft: 1, fuzz: 3 },
+      pat: [{ t: "rosettes", seed: 13, n: 26, min: 11, max: 17, spots: 12, r: ["#0e1014", "#22262e", "#383e48", "#545a64", "#7e848e"], op: .88, soft: 3, fuzz: 5 },
             { t: "muzzle", r: SNOW, op: .7, soft: 12, fuzz: 3 }] }
   };
   // Eclipse: Sunny blazes like the sun's corona; Luna is the moon passing in front, dark with a burning white-gold ring.

@@ -366,9 +366,10 @@
 <ellipse cy="8.4" rx="1.6" ry="1.1" fill="#1a1010"/>
 </g>
 </symbol>
+<filter id="acc-3d" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/><feDiffuseLighting in="b" surfaceScale="3.2" diffuseConstant="1.38" lighting-color="#ffffff" result="d"><feDistantLight azimuth="235" elevation="48"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" result="lit"/><feSpecularLighting in="b" surfaceScale="3.2" specularConstant=".75" specularExponent="22" lighting-color="#ffffff" result="s"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="lit" in2="s2" operator="arithmetic" k2="1" k3=".8" result="shine"/><feDropShadow in="shine" dx=".4" dy="1.6" stdDeviation="1.2" flood-color="#2a1a10" flood-opacity=".32"/></filter>
 <radialGradient id="gog-glass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#c8fff0" stop-opacity=".8"/><stop offset=".5" stop-color="#3ab8a0" stop-opacity=".2"/><stop offset="1" stop-color="#062a24" stop-opacity=".6"/></radialGradient>
 <symbol id="acc-peach" viewBox="0 0 100 100" overflow="visible">
-<g filter="url(#acc-drop)" transform="translate(72 15) rotate(14)">
+<g filter="url(#acc-3d)" transform="translate(72 15) rotate(14)">
 <path d="M.6 -9.6 q.6 -4.6 3.6 -7" stroke="#6a3a1a" stroke-width="1.7" fill="none" stroke-linecap="round"/>
 <path d="M2.6 -12.6 q9 -8 15.6 -3 q-7.4 7 -15.6 3z" fill="#7cc84a" stroke="#2f6b22" stroke-width="1" stroke-linejoin="round"/>
 <path d="M4 -13.2 q6 -3 12 -2.6" stroke="#c8ec9c" stroke-width=".9" fill="none" stroke-linecap="round"/>
@@ -379,7 +380,7 @@
 </g>
 </symbol>
 <symbol id="acc-cocoa" viewBox="0 0 100 100" overflow="visible">
-<g filter="url(#acc-drop)" transform="translate(25 30) rotate(-12)">
+<g filter="url(#acc-3d)" transform="translate(25 30) rotate(-12)">
 <path d="M-3.6 -12.4 q-3 -4 0 -8 q3 -4 0 -8 M3.4 -12.4 q-3 -4 0 -8 q3 -4 0 -7" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6" fill="none" stroke-linecap="round"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" repeatCount="indefinite"/></path>
 <path d="M9 -4 q7.6 0 7.6 5.4 q0 5.4 -8.4 5.4" fill="none" stroke="#8a1a22" stroke-width="4"/><path d="M9 -4 q7.6 0 7.6 5.4 q0 5.4 -8.4 5.4" fill="none" stroke="#e0404a" stroke-width="2.2"/>
 <path d="M-10.4 -8 h20.8 l-1.8 15 q-.4 3.4 -3.8 3.4 h-9.6 q-3.4 0 -3.8 -3.4z" fill="#e0404a" stroke="#8a1a22" stroke-width="1" stroke-linejoin="round"/>
@@ -392,7 +393,7 @@
 </g>
 </symbol>
 <symbol id="acc-umbrella" viewBox="0 0 100 100" overflow="visible">
-<g filter="url(#acc-drop)" transform="translate(72 13) rotate(16)">
+<g filter="url(#acc-3d)" transform="translate(72 13) rotate(16)">
 <path d="M0 -1 V13.6 q0 3.4 -3 3.4 q-3 0 -3 -3" fill="none" stroke="#4a2e22" stroke-width="1.9" stroke-linecap="round"/>
 <path d="M-15.5 0 Q-14.5 -14.6 0 -15.6 Q14.5 -14.6 15.5 0 Q12 -3.2 7.7 0 Q4 -3.2 0 0 Q-4 -3.2 -7.7 0 Q-12 -3.2 -15.5 0Z" fill="#ff6a6a" stroke="#a8282e" stroke-width="1" stroke-linejoin="round"/>
 <g fill="#ffffff"><circle cx="-8" cy="-6.6" r="1.8"/><circle cx="1" cy="-10.4" r="1.8"/><circle cx="8.4" cy="-5" r="1.8"/><circle cx="-1.6" cy="-3.6" r="1.4"/><circle cx="-12" cy="-2" r="1.1"/><circle cx="12.2" cy="-1.8" r="1.1"/></g>
@@ -404,7 +405,7 @@
 </g>
 </symbol>
 <symbol id="acc-cowbell" viewBox="0 0 100 100" overflow="visible">
-<g filter="url(#acc-drop)">
+<g filter="url(#acc-3d)">
 <path d="M22 84 Q50 99 78 84" fill="none" stroke="#5a2e14" stroke-width="6" stroke-linecap="round"/>
 <path d="M22 84 Q50 99 78 84" fill="none" stroke="#8a4a24" stroke-width="4.2" stroke-linecap="round"/>
 <path d="M24 84.4 Q50 98 76 84.4" fill="none" stroke="#e8c49a" stroke-width=".7" stroke-dasharray="2 2" opacity=".8"/>
@@ -414,13 +415,13 @@
 <path d="M45.6 95 h8.8" stroke="#7a5a10" stroke-width=".8" opacity=".6"/>
 <circle cx="50" cy="102.6" r="1.8" fill="#5a3a10"/>
 </g>
-<g filter="url(#acc-drop)" transform="translate(26 30) rotate(-14)">
+<g filter="url(#acc-3d)" transform="translate(26 30) rotate(-14)">
 <g fill="#ffffff" stroke="#c8c0b0" stroke-width=".7"><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(0)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(30)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(60)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(90)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(120)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(150)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(180)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(210)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(240)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(270)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(300)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(330)"/></g>
 <circle r="3.4" fill="#ffd34d" stroke="#d89a10" stroke-width=".7"/><circle r="3.4" fill="url(#acc-vol)"/>
 </g>
 </symbol>
 <symbol id="acc-ladybug" viewBox="0 0 100 100" overflow="visible">
-<g filter="url(#acc-drop)" transform="translate(72 17) rotate(8)">
+<g filter="url(#acc-3d)" transform="translate(72 17) rotate(8)">
 <path d="M-14 7 Q-12 -10 11 -12.4 Q13 5 -14 7Z" fill="#7cc84a" stroke="#2f6b22" stroke-width="1" stroke-linejoin="round"/>
 <path d="M-12 5.4 Q-2 -2 9.6 -11" stroke="#c8ec9c" stroke-width="1" fill="none" stroke-linecap="round"/>
 <path d="M-14 7 Q-12 -10 11 -12.4 Q13 5 -14 7Z" fill="url(#acc-vol)"/>
@@ -436,7 +437,7 @@
 </g>
 </symbol>
 <symbol id="acc-pearls" viewBox="0 0 100 100" overflow="visible">
-<g filter="url(#acc-drop)">
+<g filter="url(#acc-3d)">
 <path d="M23 84 Q50 100 77 84" fill="none" stroke="#c8bca8" stroke-width=".6"/>
 <g fill="#fbf6ee" stroke="#b8ac98" stroke-width=".6"><circle cx="23.0" cy="84.0" r="2.1"/><circle cx="26.9" cy="86.1" r="2.1"/><circle cx="30.7" cy="87.9" r="2.1"/><circle cx="34.6" cy="89.4" r="2.1"/><circle cx="38.4" cy="90.5" r="2.1"/><circle cx="42.3" cy="91.3" r="2.1"/><circle cx="46.1" cy="91.8" r="2.1"/><circle cx="53.9" cy="91.8" r="2.1"/><circle cx="57.7" cy="91.3" r="2.1"/><circle cx="61.6" cy="90.5" r="2.1"/><circle cx="65.4" cy="89.4" r="2.1"/><circle cx="69.3" cy="87.9" r="2.1"/><circle cx="73.1" cy="86.1" r="2.1"/><circle cx="77.0" cy="84.0" r="2.1"/></g>
 <g fill="url(#acc-vol)"><circle cx="23.0" cy="84.0" r="2.1"/><circle cx="26.9" cy="86.1" r="2.1"/><circle cx="30.7" cy="87.9" r="2.1"/><circle cx="34.6" cy="89.4" r="2.1"/><circle cx="38.4" cy="90.5" r="2.1"/><circle cx="42.3" cy="91.3" r="2.1"/><circle cx="46.1" cy="91.8" r="2.1"/><circle cx="53.9" cy="91.8" r="2.1"/><circle cx="57.7" cy="91.3" r="2.1"/><circle cx="61.6" cy="90.5" r="2.1"/><circle cx="65.4" cy="89.4" r="2.1"/><circle cx="69.3" cy="87.9" r="2.1"/><circle cx="73.1" cy="86.1" r="2.1"/><circle cx="77.0" cy="84.0" r="2.1"/></g>
@@ -445,7 +446,7 @@
 <circle cx="50" cy="88.6" r="1.8" fill="#e8c464" stroke="#9a7a20" stroke-width=".5"/>
 <path d="M48.2 95.4 l1 -1.6" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".9"/>
 </g>
-<g filter="url(#acc-drop)" transform="translate(26 30) rotate(-18)">
+<g filter="url(#acc-3d)" transform="translate(26 30) rotate(-18)">
 <path d="M0 0 Q-9 -9 -12 -2 Q-12 5 0 0Z M0 0 Q9 -9 12 -2 Q12 5 0 0Z" fill="#3a5ac0" stroke="#1a2a6a" stroke-width=".9" stroke-linejoin="round"/>
 <path d="M0 0 Q-9 -9 -12 -2 Q-12 5 0 0Z M0 0 Q9 -9 12 -2 Q12 5 0 0Z" fill="url(#acc-vol)"/>
 <path d="M-1 1 L-5 9 M1 1 L5 9" stroke="#3a5ac0" stroke-width="2.4" stroke-linecap="round"/>
@@ -453,7 +454,7 @@
 </g>
 </symbol>
 <symbol id="acc-lollipop" viewBox="0 0 100 100" overflow="visible">
-<g filter="url(#acc-drop)" transform="translate(73 14) rotate(18)">
+<g filter="url(#acc-3d)" transform="translate(73 14) rotate(18)">
 <rect x="-1.3" y="6" width="2.6" height="17" rx="1.3" fill="#fffaf4" stroke="#c8b8b0" stroke-width=".6"/>
 <path d="M0 10 l-6 -3 q-2 3 0 6z M0 10 l6 -3 q2 3 0 6z" fill="#7ab8f0" stroke="#2a5a9a" stroke-width=".7" stroke-linejoin="round"/>
 <circle r="10" fill="#fff4fa" stroke="#c04a7a" stroke-width="1.1"/>
@@ -464,7 +465,7 @@
 </g>
 </symbol>
 <symbol id="acc-goggles" viewBox="0 0 100 100" overflow="visible">
-<g filter="url(#acc-drop)">
+<g filter="url(#acc-3d)">
 <path d="M17 30 Q20 14 50 13 Q80 14 83 30" fill="none" stroke="#3a2214" stroke-width="5" stroke-linecap="round"/>
 <path d="M17 30 Q20 14 50 13 Q80 14 83 30" fill="none" stroke="#6a4024" stroke-width="3.4" stroke-linecap="round"/>
 <g transform="translate(38 17)">
@@ -484,12 +485,12 @@
 <rect x="46.6" y="14.6" width="6.8" height="3.6" rx="1.4" fill="#c9a24a" stroke="#4a3008" stroke-width=".8"/>
 <g transform="translate(83 31)">
 <path d="M4.6 0.0 L6.3 1.2 L5.9 2.4 L3.8 2.6 L3.3 3.3 L3.6 5.3 L2.4 5.9 L0.9 4.5 L0.0 4.6 L-1.2 6.3 L-2.4 5.9 L-2.6 3.8 L-3.3 3.3 L-5.3 3.6 L-5.9 2.4 L-4.5 0.9 L-4.6 0.0 L-6.3 -1.2 L-5.9 -2.4 L-3.8 -2.6 L-3.3 -3.3 L-3.6 -5.3 L-2.4 -5.9 L-0.9 -4.5 L-0.0 -4.6 L1.2 -6.3 L2.4 -5.9 L2.6 -3.8 L3.3 -3.3 L5.3 -3.6 L5.9 -2.4 L4.5 -0.9Z" fill="#e8b440" stroke="#7a5208" stroke-width=".8"/><circle r="1.6" fill="#7a5208"/>
-<animateTransform attributeName="transform" type="rotate" values="0 83 31; 360 83 31" dur="6s" repeatCount="indefinite" additive="sum"/>
+<animateTransform attributeName="transform" type="rotate" values="0; 360" dur="6s" repeatCount="indefinite" additive="sum"/>
 </g>
 </g>
 </symbol>
 <symbol id="acc-lantern" viewBox="0 0 100 100" overflow="visible">
-<g filter="url(#acc-drop)" transform="translate(25 28) rotate(-10)">
+<g filter="url(#acc-3d)" transform="translate(25 28) rotate(-10)">
 <path d="M-5.6 -12 Q0 -20 5.6 -12" fill="none" stroke="#5a4a2a" stroke-width="1.3"/>
 <rect x="-7.4" y="-12.4" width="14.8" height="4.2" rx="1.2" fill="#c9a24a" stroke="#6a4a10" stroke-width=".9"/>
 <path d="M-7 -8.2 h14 q1.6 0 1.6 1.6 v12.6 q0 4 -4 4 h-9.2 q-4 0 -4 -4 v-12.6 q0 -1.6 1.6 -1.6z" fill="#bfeee0" fill-opacity=".35" stroke="#d8fff0" stroke-width="1"/>
@@ -499,7 +500,7 @@
 </g>
 </symbol>
 <symbol id="acc-viking" viewBox="0 0 100 100" overflow="visible">
-<g filter="url(#acc-drop)">
+<g filter="url(#acc-3d)">
 <g id="vk-horn">
 <path d="M25 22 Q12 22 6 8 Q4 2 0 -1 Q11 -1 16 7 Q20 13 29 14Z" fill="#fff2d4" stroke="#a87a3a" stroke-width="1.1" stroke-linejoin="round"/>
 <path d="M25 22 Q12 22 6 8 Q4 2 0 -1 Q11 -1 16 7 Q20 13 29 14Z" fill="url(#acc-vol)"/>
@@ -516,7 +517,7 @@
 </g>
 </symbol>
 <symbol id="acc-leopard" viewBox="0 0 100 100" overflow="visible">
-<g filter="url(#acc-drop)">
+<g filter="url(#acc-3d)">
 <path d="M20 84 Q50 101 80 84" fill="none" stroke="#7a5208" stroke-width="5.6" stroke-linecap="round"/>
 <path d="M20 84 Q50 101 80 84" fill="none" stroke="#f2c24a" stroke-width="4" stroke-linecap="round"/>
 <path d="M22 83.4 Q50 99.4 78 83.4" fill="none" stroke="#fff6c8" stroke-width="1" stroke-linecap="round" opacity=".75"/>
@@ -525,7 +526,7 @@
 <path d="M50 90 l5.4 3.4 -1.6 6.4 h-7.6 l-1.6 -6.4z" fill="url(#acc-vol)"/>
 <path d="M47.6 93.4 l1.6 -1.2" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".9"/>
 </g>
-<g filter="url(#acc-drop)" transform="translate(73 16) rotate(20)">
+<g filter="url(#acc-3d)" transform="translate(73 16) rotate(20)">
 <path d="M-7 4 Q-8 -8 0 -13 Q8 -8 7 4 Q0 1 -7 4Z" fill="#2ab87a" stroke="#0a4a2a" stroke-width="1" stroke-linejoin="round"/>
 <path d="M0 -12 V3 M0 -6 l-4 -2 M0 -2 l4 -2" stroke="#9af0c8" stroke-width=".8" fill="none" stroke-linecap="round"/>
 <path d="M-7 4 Q-8 -8 0 -13 Q8 -8 7 4 Q0 1 -7 4Z" fill="url(#acc-vol)"/>
@@ -1700,10 +1701,10 @@ if (!clearOfFace(k, px, py, r * .6)) continue;
 if (got.some(function (g) { var dx = g[0] - px, dy = g[1] - py; return dx * dx + dy * dy < (g[2] + r + 5) * (g[2] + r + 5); })) continue;
 got.push([px, py, r]);
 if (o.fill) { x.beginPath(); x.ellipse(px, py, r * .72, r * .58, ang, 0, 7); x.fill(); continue; }
-x.lineWidth = r * .42;
 for (var j = 0; j < segs; j++) {
-var a = a0 + j * 6.2832 / segs, gap = .32 + rnd() * .3;
-x.beginPath(); x.ellipse(px, py, r, r * .8, ang, a + gap / 2, a + 6.2832 / segs - gap / 2); x.stroke();
+var a = a0 + (j + .5) * 6.2832 / segs, ca = Math.cos(a), sa = Math.sin(a), ex = px + r * (ca * Math.cos(ang) - .8 * sa * Math.sin(ang)),
+ey = py + r * (ca * Math.sin(ang) + .8 * sa * Math.cos(ang)), len = r * (2.6 / segs + rnd() * .5), wid = r * (.26 + rnd() * .14);
+x.beginPath(); x.ellipse(ex, ey, len, wid, a + Math.PI / 2 + ang, 0, 7); x.fill();
 }
 }
 for (var m = 0; !o.fill && m < (o.spots || 0) * 40 && got.length < n + (o.spots || 0); m++) {
@@ -1871,16 +1872,28 @@ x.fillStyle = "rgba(255,255,255,.45)"; x.beginPath(); x.ellipse(-sz * .3, -sz * 
 x.restore();
 } else if (d.t === "mallow") {
 x.save(); x.translate(px, py); x.rotate(ang);
-x.fillStyle = "rgba(60,30,20,.25)"; x.beginPath(); x.ellipse(sz * .15, sz * .3, sz * 1.05, sz * .9, 0, 0, 7); x.fill();
-x.fillStyle = c; x.beginPath(); x.ellipse(0, 0, sz, sz * .82, 0, 0, 7); x.fill();
-x.fillStyle = "rgba(255,255,255,.7)"; x.beginPath(); x.ellipse(-sz * .3, -sz * .28, sz * .38, sz * .22, -.5, 0, 7); x.fill();
+var ms = x.createRadialGradient(sz * .3, sz * .55, 0, sz * .3, sz * .55, sz * 1.5);
+ms.addColorStop(0, "rgba(30,12,6,.55)"); ms.addColorStop(1, "rgba(30,12,6,0)");
+x.fillStyle = ms; x.beginPath(); x.ellipse(sz * .3, sz * .55, sz * 1.5, sz * 1.2, 0, 0, 7); x.fill();
+var mg = x.createRadialGradient(-sz * .35, -sz * .4, sz * .1, 0, 0, sz * 1.15);
+mg.addColorStop(0, "#ffffff"); mg.addColorStop(.45, c); mg.addColorStop(1, "#c8aea4");
+x.fillStyle = mg; x.beginPath(); x.moveTo(-sz, -sz * .45); x.quadraticCurveTo(-sz, -sz * .85, -sz * .55, -sz * .85); x.lineTo(sz * .55, -sz * .85);
+x.quadraticCurveTo(sz, -sz * .85, sz, -sz * .45); x.lineTo(sz, sz * .45); x.quadraticCurveTo(sz, sz * .85, sz * .55, sz * .85); x.lineTo(-sz * .55, sz * .85);
+x.quadraticCurveTo(-sz, sz * .85, -sz, sz * .45); x.closePath(); x.fill();
+x.fillStyle = "rgba(255,255,255,.85)"; x.beginPath(); x.ellipse(-sz * .38, -sz * .42, sz * .3, sz * .14, -.3, 0, 7); x.fill();
 x.restore();
 } else if (d.t === "drop") {
 x.save(); x.translate(px, py); x.rotate((rnd() - .5) * .5);
-x.beginPath(); x.moveTo(0, -sz * 1.7); x.bezierCurveTo(sz * .5, -sz * .7, sz, -sz * .1, sz, sz * .35); x.arc(0, sz * .35, sz, 0, Math.PI); x.bezierCurveTo(-sz, -sz * .1, -sz * .5, -sz * .7, 0, -sz * 1.7);
-x.globalAlpha = .55; x.fillStyle = c; x.fill();
-x.globalAlpha = .9; x.lineWidth = sz * .22; x.strokeStyle = "#ffffff"; x.stroke();
-x.globalAlpha = 1; x.fillStyle = "#ffffff"; x.beginPath(); x.ellipse(-sz * .38, sz * .1, sz * .2, sz * .36, .3, 0, 7); x.fill();
+function bead() { x.beginPath(); x.moveTo(0, -sz * 1.7); x.bezierCurveTo(sz * .5, -sz * .7, sz, -sz * .1, sz, sz * .35); x.arc(0, sz * .35, sz, 0, Math.PI); x.bezierCurveTo(-sz, -sz * .1, -sz * .5, -sz * .7, 0, -sz * 1.7); }
+var sh = x.createRadialGradient(sz * .35, sz * .9, 0, sz * .35, sz * .9, sz * 1.5);
+sh.addColorStop(0, "rgba(8,16,30,.5)"); sh.addColorStop(1, "rgba(8,16,30,0)");
+x.fillStyle = sh; x.beginPath(); x.ellipse(sz * .35, sz * .9, sz * 1.5, sz * 1.1, 0, 0, 7); x.fill();
+var dg = x.createLinearGradient(0, -sz * 1.7, 0, sz * 1.35);
+dg.addColorStop(0, "rgba(20,40,70,.55)"); dg.addColorStop(.45, "rgba(150,200,240,.25)"); dg.addColorStop(.8, c); dg.addColorStop(1, "#ffffff");
+bead(); x.fillStyle = dg; x.fill();
+x.globalAlpha = .7; x.lineWidth = sz * .14; x.strokeStyle = "#e8f6ff"; x.stroke();
+x.globalAlpha = 1; x.fillStyle = "#ffffff"; x.beginPath(); x.ellipse(-sz * .36, -sz * .1, sz * .18, sz * .4, .3, 0, 7); x.fill();
+x.beginPath(); x.arc(sz * .4, sz * .75, sz * .12, 0, 7); x.fill();
 x.restore();
 } else {
 x.globalAlpha = d.a || 1; x.fillStyle = c; x.beginPath(); x.arc(px, py, sz, 0, 7); x.fill(); x.globalAlpha = 1;
@@ -2172,10 +2185,11 @@ pat: [{ t: "muzzle", r: ["#6a3a66", "#a87aa2", "#dcc0d6", "#efe0ec", "#fff8fc"],
 L.cocoa = {
 sun: { fur: ["#5a2a0c", "#a0602a", "#d29250", "#efc490", "#fff0dc"], ear: ["#a0504a", "#f09a8a", "#ffd0c4"],
 pat: [{ t: "muzzle", r: CREAM, op: .9, soft: 10, fuzz: 3 }] },
-moon: { fur: ["#1a0c06", "#36180c", "#5c3018", "#8a5434", "#d0a07a"], ear: ["#6a2a2a", "#d07a7a", "#ffc0b8"], mark: ["#8a6a5a", "#f6e6da", "#ffffff"],
+moon: { fur: ["#1a0c06", "#36180c", "#5c3018", "#8a5434", "#d0a07a"], ear: ["#6a2a2a", "#d07a7a", "#ffc0b8"], mark: ["#2a1006", "#5a2e16", "#8a5434"],
 line: ["#0a0402", "#160a04", "#26140a"], lid: ["#080302", "#140904", "#24120a"], blush: ["#ff8a9a", .3], rim: ["#ffd8b8", .25, "top"],
-pat: [{ t: "muzzle", r: ["#7a5240", "#b8907a", "#e8d2c2", "#f6eae2", "#fffaf6"], op: .55, soft: 14, fuzz: 2 }],
-dots: [{ t: "mallow", n: 9, c: ["#fffaf4", "#ffe4ec"], min: 5, max: 6.5, seed: 6, gap: 34 }] }
+pat: [{ t: "drip", y: 50, r: [[0, "#8a6a58"], [.4, "#d8c2b0"], [.62, "#f4e8dc"], [.76, "#fbf4ec"], [.86, "#ffffff"], [.92, "#f0e2d4"], [1, "#ffffff"]], op: 1, soft: 2, fuzz: 0, smooth: 1 },
+{ t: "muzzle", r: ["#7a5240", "#b8907a", "#e8d2c2", "#f6eae2", "#fffaf6"], op: .55, soft: 14, fuzz: 2 }],
+dots: [{ t: "mallow", n: 6, on: 0, c: ["#fffaf4", "#ffe4ec"], min: 9, max: 11, face: false, seed: 6, gap: 44 }] }
 };
 L.rainy = {
 sun: { fur: ["#7a3400", "#c86a08", "#f29c20", "#ffc860", "#fff0c4"], iris: ["#04142a", "#0a3060", "#1a6ab0", "#5aa8e8", "#d0ecff"],
@@ -2183,7 +2197,7 @@ pat: [{ t: "muzzle", r: CREAM, op: .6, soft: 14, fuzz: 2 }] },
 moon: { fur: ["#1e2c40", "#3a5070", "#5e7c9e", "#90aac6", "#d8e6f4"], ear: ["#4a5a8a", "#a8b8ea", "#e0e8ff"], mark: ["#3a6a9a", "#9ad0ff", "#e8f6ff", "#ffffff"],
 line: ["#0a1220", "#142034", "#22324c"], lid: ["#08101c", "#121c30", "#1e2e48"], glow: ["#bfe6ff", 8, .5],
 pat: [{ t: "muzzle", r: ["#5a6e88", "#98acc4", "#d4e0ec", "#eaf0f6", "#fafcff"], op: .5, soft: 14, fuzz: 2 }],
-dots: [{ t: "drop", n: 9, c: ["#bfe6ff", "#d8f0ff"], min: 3.6, max: 5, seed: 12, gap: 34 }] }
+gloss: .2, dots: [{ t: "drop", n: 8, c: ["#bfe6ff", "#d8f0ff"], min: 5, max: 6.4, seed: 12, gap: 40 }] }
 };
 L.cow = {
 sun: { fur: ["#4a2408", "#8a4e1e", "#ba7c42", "#deac74", "#fbe8cc"], nose: ["#a8405a", "#f08aa0", "#ffd0dc"],
@@ -2195,7 +2209,7 @@ pat: [{ t: "blobs", at: { moon: [[78, 100, 66, 56, -.5], [300, 236, 44, 60, .2],
 { t: "muzzle", r: ["#a87078", "#e8b4b8", "#fadadc", "#fdeef0", "#ffffff"], op: .75, soft: 10, fuzz: 3, size: .85 }] }
 };
 L.ladybug = {
-sun: { fur: ["#5a0606", "#a81812", "#e0362a", "#ff6e58", "#ffccc0"], ear: INK,
+sun: { fur: ["#5a0606", "#a81812", "#e0362a", "#ff6e58", "#ffccc0"], ear: INK, gloss: .3,
 pat: [{ t: "blobs", at: { sun: [[112, 104, 22, 19, .2], [250, 104, 22, 19, -.2], [50, 176, 18, 22, .3], [312, 176, 18, 22, -.3], [40, 272, 17, 15, 0], [322, 272, 17, 15, 0], [180, 64, 14, 10, 0]], moon: [] }, r: INK, op: .97, soft: 2, fuzz: 2 },
 { t: "tips", to: 60, r: INK, op: .95, soft: 3, fuzz: 3 }] },
 moon: { fur: ["#060608", "#101016", "#1e1e28", "#34343e", "#62626e"], ear: ["#5a0a0a", "#c02018", "#ff6a5a"], rim: ["#ffffff", .28, "top"],
@@ -2237,7 +2251,7 @@ dots: [{ t: "star", n: 7, c: ["#f4ff9a", "#ffffff"], min: 1.4, max: 2.6, spark: 
 moon: { fur: ["#041a14", "#0a3a2a", "#145a42", "#2a8a66", "#9ad8b8"], rim: ["#d8ff7a", .55, "all"], mark: ["#6a8a00", "#d8ff5a", "#f8ffc8", "#ffffff"], glow: ["#d8ff5a", 14, .9],
 line: ["#010a06", "#03140e", "#062218"], lid: ["#010806", "#03120c", "#061e16"],
 pat: [{ t: "clouds", seed: 31, cells: 3, lo: .5, hi: .78, r: ["#02100a", "#062418", "#0c3a28", "#1a5a40", "#4a8a70"], op: .6, fuzz: 2 }],
-dots: [{ t: "star", n: 14, c: ["#e8ff6a", "#f8ffb0", "#c8ff4a"], min: 1.8, max: 3.2, spark: .25, seed: 47 }] }
+dots: [{ t: "star", n: 14, c: ["#e8ff6a", "#f8ffb0", "#c8ff4a"], min: 1.4, max: 2.6, spark: .6, seed: 47 }] }
 };
 L.viking = {
 sun: { fur: ["#6a2406", "#b8521a", "#e8823a", "#ffb070", "#ffe4c4"], iris: ["#04142a", "#0a3060", "#1a6ab0", "#5aa8e8", "#d0ecff"], rim: ["#ffe0b8", .3, "all"],
@@ -2251,11 +2265,11 @@ dots: [{ t: "star", n: 10, c: ["#ffffff", "#d8f4ff"], min: 1.4, max: 2.6, spark:
 L.leopard = {
 sun: { fur: ["#6a3606", "#b87018", "#e8a43c", "#f8cc7c", "#fff2d4"], iris: ["#0a1a04", "#2a4a0a", "#6a8a1a", "#b8d04a", "#f0ffb0"], rim: ["#ffe7a3", .35, "all"],
 pat: [{ t: "rosettes", fill: true, seed: 9, n: 26, min: 11, max: 16, r: ["#3e1602", "#7a3006", "#a8500e", "#cc7420", "#eaa454"], op: .85, fuzz: 2 },
-{ t: "rosettes", seed: 9, n: 26, min: 11, max: 16, spots: 10, r: ["#140802", "#26140a", "#3a2212", "#52341e", "#6c4a2e"], op: .95, soft: 1, fuzz: 3 },
+{ t: "rosettes", seed: 9, n: 26, min: 11, max: 16, spots: 10, r: ["#140802", "#2a160a", "#442814", "#64401e", "#8e6638"], op: .92, soft: 3, fuzz: 5 },
 { t: "muzzle", r: CREAM, op: .92, soft: 10, fuzz: 3, size: .9 }] },
 moon: { fur: ["#4a525e", "#8a94a2", "#c8d0d8", "#e8ecf0", "#ffffff"], rim: ["#e0f0ff", .4, "all"], line: ["#10141a", "#1e242c", "#30383f"], lid: ["#10141a", "#1e242c", "#30383f"],
 mark: ["#3a6a7a", "#9ad8e0", "#e8fcff", "#ffffff"], glow: ["#bff4ff", 10, .6],
-pat: [{ t: "rosettes", seed: 13, n: 26, min: 11, max: 17, spots: 12, r: ["#0e1014", "#1c2026", "#2c3138", "#40464e", "#5a6068"], op: .9, soft: 1, fuzz: 3 },
+pat: [{ t: "rosettes", seed: 13, n: 26, min: 11, max: 17, spots: 12, r: ["#0e1014", "#22262e", "#383e48", "#545a64", "#7e848e"], op: .88, soft: 3, fuzz: 5 },
 { t: "muzzle", r: SNOW, op: .7, soft: 12, fuzz: 3 }] }
 };
 L.eclipse = {

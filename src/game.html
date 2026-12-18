@@ -1992,10 +1992,11 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
         <ellipse cy="8.4" rx="1.6" ry="1.1" fill="#1a1010"/>
       </g>
     </symbol>
-    <!-- Accessories for the third wave of looks -->
+    <!-- Accessories for the third wave of looks. acc-3d lights each one like a solid object: a soft bevel from its own outline, light from the top left, a specular shine and a contact shadow. -->
+    <filter id="acc-3d" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/><feDiffuseLighting in="b" surfaceScale="3.2" diffuseConstant="1.38" lighting-color="#ffffff" result="d"><feDistantLight azimuth="235" elevation="48"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" result="lit"/><feSpecularLighting in="b" surfaceScale="3.2" specularConstant=".75" specularExponent="22" lighting-color="#ffffff" result="s"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="lit" in2="s2" operator="arithmetic" k2="1" k3=".8" result="shine"/><feDropShadow in="shine" dx=".4" dy="1.6" stdDeviation="1.2" flood-color="#2a1a10" flood-opacity=".32"/></filter>
     <radialGradient id="gog-glass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#c8fff0" stop-opacity=".8"/><stop offset=".5" stop-color="#3ab8a0" stop-opacity=".2"/><stop offset="1" stop-color="#062a24" stop-opacity=".6"/></radialGradient>
     <symbol id="acc-peach" viewBox="0 0 100 100" overflow="visible">
-      <g filter="url(#acc-drop)" transform="translate(72 15) rotate(14)">
+      <g filter="url(#acc-3d)" transform="translate(72 15) rotate(14)">
         <path d="M.6 -9.6 q.6 -4.6 3.6 -7" stroke="#6a3a1a" stroke-width="1.7" fill="none" stroke-linecap="round"/>
         <path d="M2.6 -12.6 q9 -8 15.6 -3 q-7.4 7 -15.6 3z" fill="#7cc84a" stroke="#2f6b22" stroke-width="1" stroke-linejoin="round"/>
         <path d="M4 -13.2 q6 -3 12 -2.6" stroke="#c8ec9c" stroke-width=".9" fill="none" stroke-linecap="round"/>
@@ -2006,7 +2007,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       </g>
     </symbol>
     <symbol id="acc-cocoa" viewBox="0 0 100 100" overflow="visible">
-      <g filter="url(#acc-drop)" transform="translate(25 30) rotate(-12)">
+      <g filter="url(#acc-3d)" transform="translate(25 30) rotate(-12)">
         <path d="M-3.6 -12.4 q-3 -4 0 -8 q3 -4 0 -8 M3.4 -12.4 q-3 -4 0 -8 q3 -4 0 -7" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6" fill="none" stroke-linecap="round"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" repeatCount="indefinite"/></path>
         <path d="M9 -4 q7.6 0 7.6 5.4 q0 5.4 -8.4 5.4" fill="none" stroke="#8a1a22" stroke-width="4"/><path d="M9 -4 q7.6 0 7.6 5.4 q0 5.4 -8.4 5.4" fill="none" stroke="#e0404a" stroke-width="2.2"/>
         <path d="M-10.4 -8 h20.8 l-1.8 15 q-.4 3.4 -3.8 3.4 h-9.6 q-3.4 0 -3.8 -3.4z" fill="#e0404a" stroke="#8a1a22" stroke-width="1" stroke-linejoin="round"/>
@@ -2019,7 +2020,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       </g>
     </symbol>
     <symbol id="acc-umbrella" viewBox="0 0 100 100" overflow="visible">
-      <g filter="url(#acc-drop)" transform="translate(72 13) rotate(16)">
+      <g filter="url(#acc-3d)" transform="translate(72 13) rotate(16)">
         <path d="M0 -1 V13.6 q0 3.4 -3 3.4 q-3 0 -3 -3" fill="none" stroke="#4a2e22" stroke-width="1.9" stroke-linecap="round"/>
         <path d="M-15.5 0 Q-14.5 -14.6 0 -15.6 Q14.5 -14.6 15.5 0 Q12 -3.2 7.7 0 Q4 -3.2 0 0 Q-4 -3.2 -7.7 0 Q-12 -3.2 -15.5 0Z" fill="#ff6a6a" stroke="#a8282e" stroke-width="1" stroke-linejoin="round"/>
         <g fill="#ffffff"><circle cx="-8" cy="-6.6" r="1.8"/><circle cx="1" cy="-10.4" r="1.8"/><circle cx="8.4" cy="-5" r="1.8"/><circle cx="-1.6" cy="-3.6" r="1.4"/><circle cx="-12" cy="-2" r="1.1"/><circle cx="12.2" cy="-1.8" r="1.1"/></g>
@@ -2031,7 +2032,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       </g>
     </symbol>
     <symbol id="acc-cowbell" viewBox="0 0 100 100" overflow="visible">
-      <g filter="url(#acc-drop)">
+      <g filter="url(#acc-3d)">
         <path d="M22 84 Q50 99 78 84" fill="none" stroke="#5a2e14" stroke-width="6" stroke-linecap="round"/>
         <path d="M22 84 Q50 99 78 84" fill="none" stroke="#8a4a24" stroke-width="4.2" stroke-linecap="round"/>
         <path d="M24 84.4 Q50 98 76 84.4" fill="none" stroke="#e8c49a" stroke-width=".7" stroke-dasharray="2 2" opacity=".8"/>
@@ -2041,13 +2042,13 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
         <path d="M45.6 95 h8.8" stroke="#7a5a10" stroke-width=".8" opacity=".6"/>
         <circle cx="50" cy="102.6" r="1.8" fill="#5a3a10"/>
       </g>
-      <g filter="url(#acc-drop)" transform="translate(26 30) rotate(-14)">
+      <g filter="url(#acc-3d)" transform="translate(26 30) rotate(-14)">
         <g fill="#ffffff" stroke="#c8c0b0" stroke-width=".7"><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(0)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(30)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(60)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(90)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(120)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(150)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(180)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(210)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(240)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(270)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(300)"/><ellipse cy="-6.4" rx="2.6" ry="5" transform="rotate(330)"/></g>
         <circle r="3.4" fill="#ffd34d" stroke="#d89a10" stroke-width=".7"/><circle r="3.4" fill="url(#acc-vol)"/>
       </g>
     </symbol>
     <symbol id="acc-ladybug" viewBox="0 0 100 100" overflow="visible">
-      <g filter="url(#acc-drop)" transform="translate(72 17) rotate(8)">
+      <g filter="url(#acc-3d)" transform="translate(72 17) rotate(8)">
         <path d="M-14 7 Q-12 -10 11 -12.4 Q13 5 -14 7Z" fill="#7cc84a" stroke="#2f6b22" stroke-width="1" stroke-linejoin="round"/>
         <path d="M-12 5.4 Q-2 -2 9.6 -11" stroke="#c8ec9c" stroke-width="1" fill="none" stroke-linecap="round"/>
         <path d="M-14 7 Q-12 -10 11 -12.4 Q13 5 -14 7Z" fill="url(#acc-vol)"/>
@@ -2063,7 +2064,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       </g>
     </symbol>
     <symbol id="acc-pearls" viewBox="0 0 100 100" overflow="visible">
-      <g filter="url(#acc-drop)">
+      <g filter="url(#acc-3d)">
         <path d="M23 84 Q50 100 77 84" fill="none" stroke="#c8bca8" stroke-width=".6"/>
         <g fill="#fbf6ee" stroke="#b8ac98" stroke-width=".6"><circle cx="23.0" cy="84.0" r="2.1"/><circle cx="26.9" cy="86.1" r="2.1"/><circle cx="30.7" cy="87.9" r="2.1"/><circle cx="34.6" cy="89.4" r="2.1"/><circle cx="38.4" cy="90.5" r="2.1"/><circle cx="42.3" cy="91.3" r="2.1"/><circle cx="46.1" cy="91.8" r="2.1"/><circle cx="53.9" cy="91.8" r="2.1"/><circle cx="57.7" cy="91.3" r="2.1"/><circle cx="61.6" cy="90.5" r="2.1"/><circle cx="65.4" cy="89.4" r="2.1"/><circle cx="69.3" cy="87.9" r="2.1"/><circle cx="73.1" cy="86.1" r="2.1"/><circle cx="77.0" cy="84.0" r="2.1"/></g>
         <g fill="url(#acc-vol)"><circle cx="23.0" cy="84.0" r="2.1"/><circle cx="26.9" cy="86.1" r="2.1"/><circle cx="30.7" cy="87.9" r="2.1"/><circle cx="34.6" cy="89.4" r="2.1"/><circle cx="38.4" cy="90.5" r="2.1"/><circle cx="42.3" cy="91.3" r="2.1"/><circle cx="46.1" cy="91.8" r="2.1"/><circle cx="53.9" cy="91.8" r="2.1"/><circle cx="57.7" cy="91.3" r="2.1"/><circle cx="61.6" cy="90.5" r="2.1"/><circle cx="65.4" cy="89.4" r="2.1"/><circle cx="69.3" cy="87.9" r="2.1"/><circle cx="73.1" cy="86.1" r="2.1"/><circle cx="77.0" cy="84.0" r="2.1"/></g>
@@ -2072,7 +2073,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
         <circle cx="50" cy="88.6" r="1.8" fill="#e8c464" stroke="#9a7a20" stroke-width=".5"/>
         <path d="M48.2 95.4 l1 -1.6" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".9"/>
       </g>
-      <g filter="url(#acc-drop)" transform="translate(26 30) rotate(-18)">
+      <g filter="url(#acc-3d)" transform="translate(26 30) rotate(-18)">
         <path d="M0 0 Q-9 -9 -12 -2 Q-12 5 0 0Z M0 0 Q9 -9 12 -2 Q12 5 0 0Z" fill="#3a5ac0" stroke="#1a2a6a" stroke-width=".9" stroke-linejoin="round"/>
         <path d="M0 0 Q-9 -9 -12 -2 Q-12 5 0 0Z M0 0 Q9 -9 12 -2 Q12 5 0 0Z" fill="url(#acc-vol)"/>
         <path d="M-1 1 L-5 9 M1 1 L5 9" stroke="#3a5ac0" stroke-width="2.4" stroke-linecap="round"/>
@@ -2080,7 +2081,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       </g>
     </symbol>
     <symbol id="acc-lollipop" viewBox="0 0 100 100" overflow="visible">
-      <g filter="url(#acc-drop)" transform="translate(73 14) rotate(18)">
+      <g filter="url(#acc-3d)" transform="translate(73 14) rotate(18)">
         <rect x="-1.3" y="6" width="2.6" height="17" rx="1.3" fill="#fffaf4" stroke="#c8b8b0" stroke-width=".6"/>
         <path d="M0 10 l-6 -3 q-2 3 0 6z M0 10 l6 -3 q2 3 0 6z" fill="#7ab8f0" stroke="#2a5a9a" stroke-width=".7" stroke-linejoin="round"/>
         <circle r="10" fill="#fff4fa" stroke="#c04a7a" stroke-width="1.1"/>
@@ -2091,7 +2092,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       </g>
     </symbol>
     <symbol id="acc-goggles" viewBox="0 0 100 100" overflow="visible">
-      <g filter="url(#acc-drop)">
+      <g filter="url(#acc-3d)">
         <path d="M17 30 Q20 14 50 13 Q80 14 83 30" fill="none" stroke="#3a2214" stroke-width="5" stroke-linecap="round"/>
         <path d="M17 30 Q20 14 50 13 Q80 14 83 30" fill="none" stroke="#6a4024" stroke-width="3.4" stroke-linecap="round"/>
         <g transform="translate(38 17)">
@@ -2111,12 +2112,12 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
         <rect x="46.6" y="14.6" width="6.8" height="3.6" rx="1.4" fill="#c9a24a" stroke="#4a3008" stroke-width=".8"/>
         <g transform="translate(83 31)">
           <path d="M4.6 0.0 L6.3 1.2 L5.9 2.4 L3.8 2.6 L3.3 3.3 L3.6 5.3 L2.4 5.9 L0.9 4.5 L0.0 4.6 L-1.2 6.3 L-2.4 5.9 L-2.6 3.8 L-3.3 3.3 L-5.3 3.6 L-5.9 2.4 L-4.5 0.9 L-4.6 0.0 L-6.3 -1.2 L-5.9 -2.4 L-3.8 -2.6 L-3.3 -3.3 L-3.6 -5.3 L-2.4 -5.9 L-0.9 -4.5 L-0.0 -4.6 L1.2 -6.3 L2.4 -5.9 L2.6 -3.8 L3.3 -3.3 L5.3 -3.6 L5.9 -2.4 L4.5 -0.9Z" fill="#e8b440" stroke="#7a5208" stroke-width=".8"/><circle r="1.6" fill="#7a5208"/>
-          <animateTransform attributeName="transform" type="rotate" values="0 83 31; 360 83 31" dur="6s" repeatCount="indefinite" additive="sum"/>
+          <animateTransform attributeName="transform" type="rotate" values="0; 360" dur="6s" repeatCount="indefinite" additive="sum"/>
         </g>
       </g>
     </symbol>
     <symbol id="acc-lantern" viewBox="0 0 100 100" overflow="visible">
-      <g filter="url(#acc-drop)" transform="translate(25 28) rotate(-10)">
+      <g filter="url(#acc-3d)" transform="translate(25 28) rotate(-10)">
         <path d="M-5.6 -12 Q0 -20 5.6 -12" fill="none" stroke="#5a4a2a" stroke-width="1.3"/>
         <rect x="-7.4" y="-12.4" width="14.8" height="4.2" rx="1.2" fill="#c9a24a" stroke="#6a4a10" stroke-width=".9"/>
         <path d="M-7 -8.2 h14 q1.6 0 1.6 1.6 v12.6 q0 4 -4 4 h-9.2 q-4 0 -4 -4 v-12.6 q0 -1.6 1.6 -1.6z" fill="#bfeee0" fill-opacity=".35" stroke="#d8fff0" stroke-width="1"/>
@@ -2126,7 +2127,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       </g>
     </symbol>
     <symbol id="acc-viking" viewBox="0 0 100 100" overflow="visible">
-      <g filter="url(#acc-drop)">
+      <g filter="url(#acc-3d)">
         <g id="vk-horn">
           <path d="M25 22 Q12 22 6 8 Q4 2 0 -1 Q11 -1 16 7 Q20 13 29 14Z" fill="#fff2d4" stroke="#a87a3a" stroke-width="1.1" stroke-linejoin="round"/>
           <path d="M25 22 Q12 22 6 8 Q4 2 0 -1 Q11 -1 16 7 Q20 13 29 14Z" fill="url(#acc-vol)"/>
@@ -2143,7 +2144,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       </g>
     </symbol>
     <symbol id="acc-leopard" viewBox="0 0 100 100" overflow="visible">
-      <g filter="url(#acc-drop)">
+      <g filter="url(#acc-3d)">
         <path d="M20 84 Q50 101 80 84" fill="none" stroke="#7a5208" stroke-width="5.6" stroke-linecap="round"/>
         <path d="M20 84 Q50 101 80 84" fill="none" stroke="#f2c24a" stroke-width="4" stroke-linecap="round"/>
         <path d="M22 83.4 Q50 99.4 78 83.4" fill="none" stroke="#fff6c8" stroke-width="1" stroke-linecap="round" opacity=".75"/>
@@ -2152,7 +2153,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
         <path d="M50 90 l5.4 3.4 -1.6 6.4 h-7.6 l-1.6 -6.4z" fill="url(#acc-vol)"/>
         <path d="M47.6 93.4 l1.6 -1.2" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity=".9"/>
       </g>
-      <g filter="url(#acc-drop)" transform="translate(73 16) rotate(20)">
+      <g filter="url(#acc-3d)" transform="translate(73 16) rotate(20)">
         <path d="M-7 4 Q-8 -8 0 -13 Q8 -8 7 4 Q0 1 -7 4Z" fill="#2ab87a" stroke="#0a4a2a" stroke-width="1" stroke-linejoin="round"/>
         <path d="M0 -12 V3 M0 -6 l-4 -2 M0 -2 l4 -2" stroke="#9af0c8" stroke-width=".8" fill="none" stroke-linecap="round"/>
         <path d="M-7 4 Q-8 -8 0 -13 Q8 -8 7 4 Q0 1 -7 4Z" fill="url(#acc-vol)"/>
