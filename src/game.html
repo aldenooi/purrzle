@@ -858,7 +858,8 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 .rule-strip div { transition: background-color .2s, color .2s; }
 .rule-strip div.broken { background: color-mix(in srgb, var(--bad) 16%, var(--cell)); color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); animation: shake .3s; }
 @media (prefers-reduced-motion: reduce) { .board .cell.bad, .rule-strip div.broken { animation: none; } }
-.actions { display: flex; justify-content: center; gap: 34px; padding-top: 4px; }
+.actions { display: flex; justify-content: center; gap: clamp(14px, 6vw, 30px); padding-top: 4px; }
+@media (max-width: 360px) { .actions { gap: 10px; } }
 .rbtn { border: 0; background: none; padding: 0; cursor: pointer; display: grid; justify-items: center; gap: 4px; font: 600 .82rem var(--font-display); color: var(--muted); }
 .rbtn .rb {
   position: relative; width: 62px; height: 62px; border-radius: 50%; background: var(--surface); color: var(--ink); display: grid; place-items: center;
@@ -1327,7 +1328,8 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 .rule-strip.how-rules div { padding: 10px 12px; gap: 14px; font: 500 .98rem/1.35 var(--font-body); border-radius: 12px; text-align: left; }
 .rule-strip.how-rules b { font-family: var(--font-display); }
 .rule-strip.how-rules svg { width: 56px; height: 56px; }
-#how-sheet { z-index: 27; }
+#how-sheet, #restart-sheet { z-index: 27; }
+#restart-sheet .note { margin: -6px 0 2px; }
 .g-how.alert { color: var(--bad); animation: shake .3s; }
 /* Hint explanation: a speech bubble over the buttons, with the hinted cat and its clues outlined on the board. */
 .why {
@@ -1461,7 +1463,7 @@ body.web #freestars { display: none; }
 .win-row:has(#win-share) { grid-template-columns: 1fr 1fr 1fr; }
 
 /* Menus and instructions: Settings, How to play and the tutorial sentences. Titles inside them use Luckiest Guy (end of this sheet). */
-#sheet .sheet, #sheet .sheet *, #how-sheet .sheet, #how-sheet .sheet *, .tut-text, .tut-msg, .tut-rules li { font-family: var(--font-ui) !important; }
+#sheet .sheet, #sheet .sheet *, #how-sheet .sheet, #how-sheet .sheet *, #restart-sheet .sheet, #restart-sheet .sheet *, .tut-text, .tut-msg, .tut-rules li { font-family: var(--font-ui) !important; }
 .set-head { font: 800 1.45rem/1 var(--font-ui) !important; letter-spacing: -.01em; text-shadow: 0 1px 0 var(--acc-dk); }
 #sheet .na-txt b { font-weight: 800 !important; font-size: 1.12rem !important; letter-spacing: -.01em; text-shadow: 0 1px 0 var(--acc-dk); }
 #sheet .na-txt small { font-weight: 500 !important; }
@@ -1471,8 +1473,8 @@ body.web #freestars { display: none; }
 .tut-rules li { font-weight: 500; font-size: .93rem; }
 
 /* How to play: a bold title line and a plain sentence under it, for each rule. */
-#how-sheet h3 { font: 800 1.45rem/1.1 var(--font-ui) !important; letter-spacing: -.015em; color: var(--ink); }
-#how-sheet .note { margin: -8px 0 0; font-weight: 500; font-size: .95rem; }
+#how-sheet h3, #restart-sheet h3 { font: 800 1.45rem/1.1 var(--font-ui) !important; letter-spacing: -.015em; color: var(--ink); }
+#how-sheet .note, #restart-sheet .note { margin: -8px 0 0; font-weight: 500; font-size: .95rem; }
 .rule-strip.how-rules div { font: 500 .93rem/1.4 var(--font-ui); color: color-mix(in srgb, var(--ink) 82%, var(--muted)); }
 .rule-strip.how-rules span b { display: block; font: 800 1rem/1.3 var(--font-ui); color: var(--ink); letter-spacing: -.01em; margin-bottom: 1px; }
 #how-sheet .how-foot { margin: -2px 0 2px; text-align: center; font-size: .85rem; }
@@ -1541,7 +1543,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .win.fit { overflow: hidden; align-content: center; }
 .win.fit .win-page { min-height: 0; }
 /* Long messages wrap instead of running off a narrow screen. In a puzzle (no tab bar) the toast sits lower,
-   clear of the Undo, Hint and Clear buttons. */
+   clear of the Undo, Hint, Clear and Restart buttons. */
 .toast { white-space: normal; width: max-content; max-width: calc(100% - 32px); text-align: center; }
 body.playing .toast { bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
 /* Over the results screen, messages show at the top so they never cover the Next button. */
@@ -2672,6 +2674,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       <button class="rbtn" id="undo" type="button"><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></span>Undo</button>
       <button class="rbtn" id="hint" type="button"><span class="rb"><svg viewBox="0 0 24 24"><path d="M12 2.5a7 7 0 0 0-4 12.7V18h8v-2.8A7 7 0 0 0 12 2.5z" fill="#ffd34d" stroke="#e3a21c" stroke-width="1.6"/><path d="M9 20.5h6" stroke="#9b8a7e" stroke-width="2.4" stroke-linecap="round"/><path d="M9.5 7.5a3 3 0 0 1 2.5-1.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span>Hint</button>
       <button class="rbtn" id="clear" type="button"><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>Clear</button>
+      <button class="rbtn" id="restart" type="button"><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></span>Restart</button>
     </div>
   </section>
 </main>
@@ -2746,6 +2749,15 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   </div>
 </div>
 
+
+<div class="sheet-bg" id="restart-sheet" hidden>
+  <div class="sheet pop-card restart-card" role="dialog" aria-modal="true" aria-labelledby="restart-title">
+    <h3 id="restart-title" aria-level="2">Restart this level?</h3>
+    <p class="note">The board empties and the clock goes back to 0:00, so you can try again for 3 stars.</p>
+    <button class="chunky" id="restart-yes" type="button">Restart</button>
+    <button class="soft" id="restart-no" type="button">Keep playing</button>
+  </div>
+</div>
 
 <div class="why" id="why" role="status" hidden>
   <svg class="why-cat" id="why-cat" viewBox="0 0 100 100" aria-hidden="true"><use href="#sun"/></svg>
@@ -3533,7 +3545,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     markBrokenRules(res);
     $("g-filled").firstChild.textContent = play.board.filter(function (v) { return v !== -1; }).length;
     $("undo").disabled = play.done || !play.history.length;
-    $("hint").disabled = $("clear").disabled = play.done;
+    $("hint").disabled = $("clear").disabled = $("restart").disabled = play.done;
     $("win").hidden = !play.done || !!celebrating;
     // Reopened on a finished puzzle (reload): fill the results page from what was saved.
     if (play.done && !celebrating && !$("win").dataset.filled) {
@@ -3752,7 +3764,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   function startClock() {
     stopClock();
     tick = setInterval(function () {
-      if (!play || play.done || document.hidden || Ads.busy() || !$("tut").hidden || !$("how-sheet").hidden || $("game").hidden) return;
+      if (!play || play.done || document.hidden || Ads.busy() || !$("tut").hidden || !$("how-sheet").hidden || !$("restart-sheet").hidden || $("game").hidden) return;
       play.elapsed++; renderClock();
       if (play.elapsed % 5 === 0) persist();
     }, 1000);
@@ -3835,6 +3847,18 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     play.history.push(["all", play.board.slice()]);
     play.board = play.givens.slice(); hideWhy(); Audio.sfx("clear"); render(); persist();
     toast("Board cleared. Undo brings it back");
+  };
+  // Restart: a fresh try at the same level. Unlike Clear, the clock and the hints used go back to zero too,
+  // so it asks first and Undo can't bring the old board back.
+  $("restart").onclick = function () { if (!play.done) $("restart-sheet").hidden = false; };
+  $("restart-no").onclick = function () { $("restart-sheet").hidden = true; };
+  $("restart-sheet").onclick = function (e) { if (e.target === this) this.hidden = true; };
+  $("restart-yes").onclick = function () {
+    $("restart-sheet").hidden = true;
+    if (play.done) return;
+    play.board = play.givens.slice(); play.history = []; play.elapsed = 0; play.hints = 0; play.oops = false;
+    hideWhy(); Audio.sfx("clear"); render(); persist(); startClock();
+    toast("Level restarted. Good luck!");
   };
   $("g-back").onclick = function () { persist(true); show(play.done && !play.daily ? "levels" : "home"); };
   // The level to go to is fixed at the tap, and a second tap while an ad loads is ignored:
@@ -4076,7 +4100,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   if (AppPlugin && Cap.getPlatform() === "android") AppPlugin.addListener("backButton", function () {
     if (Ads.busy()) return;
     var shown = function (id) { return !$(id).hidden; };
-    var close = [["tut", "tut-skip"], ["how-sheet", "how-close"], ["sheet", "sheet-close"], ["why", "why-ok"], ["win", "win-x"], ["game", "g-back"]];
+    var close = [["tut", "tut-skip"], ["how-sheet", "how-close"], ["restart-sheet", "restart-no"], ["sheet", "sheet-close"], ["why", "why-ok"], ["win", "win-x"], ["game", "g-back"]];
     for (var i = 0; i < close.length; i++) if (shown(close[i][0])) return $(close[i][1]).click();
     if (!shown("home")) return show("home");
     AppPlugin.minimizeApp();
@@ -4642,7 +4666,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     if (!$("tut").hidden) return closeTut();
-    var top = ["how-sheet", "sheet"].filter(function (id) { return !$(id).hidden; })[0];
+    var top = ["how-sheet", "restart-sheet", "sheet"].filter(function (id) { return !$(id).hidden; })[0];
     if (top) { $(top).hidden = true; return; }
     if (!$("why").hidden) return hideWhy();
   });
@@ -4660,8 +4684,8 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
      Settings, How to play, the tutorial, Plus, ads and the results page open over the game.
      While one is open: focus moves into it, everything behind it is inert (no taps, Tab or screen
      reader reaching it), Escape closes it, and focus returns to where it was when it closes. */
-  var MODALS = ["win", "sheet", "how-sheet", "tut"],
-    ESCAPE = { sheet: "sheet-close", "how-sheet": "how-close", tut: "tut-skip" },
+  var MODALS = ["win", "sheet", "how-sheet", "restart-sheet", "tut"],
+    ESCAPE = { sheet: "sheet-close", "how-sheet": "how-close", "restart-sheet": "restart-no", tut: "tut-skip" },
     modals = [];
   function modalChanged(el) {
     var at = -1;

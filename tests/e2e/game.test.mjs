@@ -225,3 +225,23 @@ test("every 10th level is an 8x8 challenge that pays double stars", async t => {
   await page.waitForFunction(() => document.querySelectorAll("#board .cell").length === 36);
   assert.equal(await page.textContent("#g-title"), "Level 11");
 });
+
+test("Restart asks first, then empties the board and resets the clock", async t => {
+  const page = await open(t, PLAYER);
+  await page.click("#h-play");
+  const empty = await page.evaluate(() => [...document.querySelectorAll("#board .cell")].findIndex(c => /empty/.test(c.getAttribute("aria-label"))));
+  await page.click("#c" + empty);
+  await page.waitForFunction(() => document.getElementById("timer").textContent !== "0:00", null, { timeout: 4000 });
+  await page.click("#restart");
+  assert.equal(await page.isVisible("#restart-sheet"), true, "asks first");
+  await page.keyboard.press("Escape");
+  assert.equal(await page.isHidden("#restart-sheet"), true, "Escape keeps playing");
+  assert.doesNotMatch(await page.getAttribute("#c" + empty, "aria-label"), /empty/, "Keep playing changes nothing");
+  await page.click("#restart");
+  await page.click("#restart-yes");
+  assert.match(await page.getAttribute("#c" + empty, "aria-label"), /empty/);
+  assert.equal(await page.textContent("#timer"), "0:00");
+  assert.equal(await page.isDisabled("#undo"), true, "nothing to undo after a restart");
+  // Saved too (saves wait 400ms), so a reload doesn't bring the old board back.
+  await page.waitForFunction(() => { const p = JSON.parse(localStorage.getItem("tango:v2")).play; return p.elapsed === 0 && !p.history.length; }, null, { timeout: 3000 });
+});
