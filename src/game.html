@@ -1124,16 +1124,23 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 .skin.equipped { border-color: var(--rc, var(--accent)); box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--accent), 0 6px 16px -8px var(--shadow); }
 .rar-tag { position: absolute; top: 0; left: 0; z-index: 1; padding: 3px 9px 4px 8px; border-radius: 0 0 10px 0; background: var(--rc); color: #fff; font: 700 .68rem/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
 .skin.r-legendary .rar-tag, .rar-chip.r-legendary { background: linear-gradient(90deg, #f7b733, #ffe27a, #f2a81d); color: #6b3d06; }
+/* The shine and the rainbow rim only move by transform and filter, which the phone's graphics chip animates on its own:
+   nothing on the card is repainted while they play, so the cats in it aren't redrawn every frame. */
 .skin.r-legendary::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .45) 50%, transparent 65%) -200% 0/250% 100% no-repeat; animation: cardShine 3.4s ease-in-out infinite; }
-@keyframes cardShine { 0%, 55% { background-position: 200% 0; } 100% { background-position: -100% 0; } }
-.skin.r-mythic { border-color: transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, conic-gradient(from var(--spin, 0deg), #ff3fa4, #ffd24a, #6bd6ff, #b46bff, #ff3fa4) border-box;
-  box-shadow: 0 0 22px -4px #ff3fa4, 0 6px 16px -8px var(--shadow); animation: mythSpin 4s linear infinite; }
-@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-@keyframes mythSpin { to { --spin: 360deg; } }
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .45) 50%, transparent 65%); transform: translateX(-100%); animation: cardShine 3.4s ease-in-out infinite; }
+@keyframes cardShine { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+/* Mythic: a rainbow rim whose colors flow round the card. The rim is its own ring (a masked layer), so it can shift hue
+   without repainting the card. */
+.skin.r-mythic { border: 0; padding: 31px 15px 15px; background: var(--bg); box-shadow: 0 0 22px -4px #ff3fa4, 0 6px 16px -8px var(--shadow); }
+.skin.r-mythic .rar-tag { top: 3px; left: 3px; }
+.skin.r-mythic::before, .r-mythic .bo-card::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; padding: 3px;
+  background: conic-gradient(#ff3fa4, #ffd24a, #6bd6ff, #b46bff, #ff3fa4);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: mythHue 4s linear infinite; }
+@keyframes mythHue { to { filter: hue-rotate(360deg); } }
 .skin.r-mythic .rar-tag, .rar-chip.r-mythic { background: linear-gradient(90deg, #ff3fa4, #ffb13a, #6bd6ff, #b46bff); color: #fff; text-shadow: 0 1px 0 rgb(0 0 0 / .25); }
 .skin.r-mythic::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .5) 50%, transparent 65%) -200% 0/250% 100% no-repeat; animation: cardShine 2.6s ease-in-out infinite; }
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .5) 50%, transparent 65%); transform: translateX(-100%); animation: cardShine 2.6s ease-in-out infinite; }
 .skin.r-epic { box-shadow: 0 0 0 1px color-mix(in srgb, var(--rc) 40%, transparent), 0 8px 22px -10px var(--rc); }
 .skin.locked .mini { filter: saturate(.85); }
 .skin .lockline { display: inline-flex; justify-content: center; align-items: center; gap: 5px; padding: 10px 6px; border-radius: 12px; border: 2px dashed color-mix(in srgb, var(--muted) 55%, transparent);
@@ -1238,10 +1245,10 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 .r-common .bo-card { --bw: 3px; --gl: 30px; } .r-rare .bo-card { --bw: 4px; --gl: 50px; } .r-epic .bo-card { --bw: 5px; --gl: 70px; }
 .r-legendary .bo-card { --bw: 6px; --gl: 90px; overflow: hidden; }
 .r-legendary .bo-card::after, .r-mythic .bo-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .5) 50%, transparent 65%) -200% 0/250% 100% no-repeat; animation: cardShine 2.6s .6s ease-in-out infinite; }
-.r-mythic .bo-card { --bw: 6px; border-color: transparent; overflow: hidden;
-  background: var(--motif, none) padding-box, linear-gradient(var(--bg), var(--bg)) padding-box, conic-gradient(from var(--spin, 0deg), #ff3fa4, #ffd24a, #6bd6ff, #b46bff, #ff3fa4) border-box;
-  box-shadow: 0 0 0 4px rgb(255 255 255 / .12), 0 0 110px -6px #ff3fa4, 0 30px 60px -20px #000; animation: cardIn .55s cubic-bezier(.3, 1.6, .5, 1), mythSpin 3s linear infinite; }
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .5) 50%, transparent 65%); transform: translateX(-100%); animation: cardShine 2.6s .6s ease-in-out infinite; }
+.r-mythic .bo-card { border: 0; padding: 24px 24px 22px; overflow: hidden;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / .12), 0 0 110px -6px #ff3fa4, 0 30px 60px -20px #000; }
+.r-mythic .bo-card::before { padding: 6px; animation-duration: 3s; }
 .rar-chip { display: inline-block; padding: 5px 14px 6px; border-radius: 999px; background: var(--rc); color: #fff; font: 700 .9rem/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase;
   box-shadow: 0 4px 12px -4px var(--rc); }
 .bo-cats { display: flex; justify-content: center; gap: 4px; margin: 0 0 6px; }
@@ -1280,7 +1287,7 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
   .bc-art, .bo-rays, .bo-hint, .skin.r-legendary::after, .goal-badge.ready .ring { animation: none; }
   .box-ov[data-stage="shake"] .bo-box { animation-duration: 1s; }
   .box-ov[data-stage="box"] .bo-box, .box-ov.thump, .box-ov[data-stage="open"] .bo-flash, .box-ov[data-stage="open"] .bo-ring { animation: none; }
-  .bo-tier, .r-legendary .bo-tier, .r-mythic .bo-tier, .r-mythic .bo-card, .bo-card::after, .gem, .gems .gem { animation: none !important; }
+  .bo-tier, .r-legendary .bo-tier, .r-mythic .bo-tier, .r-mythic .bo-card, .bo-card::before, .bo-card::after, .skin.r-mythic::before, .skin.r-mythic::after, .gem, .gems .gem { animation: none !important; }
 }
 @media (min-width: 700px) { .tier { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); } }
 
@@ -1546,6 +1553,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
 body.playing .toast { bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
 /* Over the results screen, messages show at the top so they never cover the Next button. */
 body:has(#win:not([hidden])) .toast { top: calc(16px + env(safe-area-inset-top, 0px)); bottom: auto; }
+/* Once the results page has faded in it covers the puzzle. The board under it is hidden then, so its cats (some with
+   moving wings, sparkles or a sheen) aren't redrawn every frame where nobody can see them. */
+body:has(#win:not([hidden])) #game .board-wrap { animation: underWin 0s .4s forwards; }
+@keyframes underWin { to { visibility: hidden; content-visibility: hidden; } }
 /* Solved: the cats celebrate on the board before the results come in. Each win picks one of six dances at random
    (never the same one twice in a row), named by the board's data-fx. Every cell knows where it sits:
    --wave is its diagonal (0-10), --r and --c its row and column, --ring how far it is from the middle (0-2),
@@ -2965,9 +2976,10 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   var shownScreen = "home";
   function show(screen) {
     shownScreen = screen;
-    if (screen !== "game") { $("win").hidden = true; if (celebrating) { celebrating = null; clearTimeout(celebrateT); $("board").classList.remove("solved"); } }
+    if (screen !== "game") { $("win").hidden = true; if (celebrating) { celebrating = null; clearTimeout(celebrateT); $("board").classList.remove("solved"); accessoryClock(); } }
     $("why").hidden = true;
     ["home", "levels", "store", "game"].forEach(function (s) { $(s).hidden = s !== screen; });
+    accessoryClock();
     var inGame = screen === "game";
     CatPaint.hold(inGame);
     $("tabs").hidden = inGame; document.body.classList.toggle("playing", inGame);
@@ -2996,18 +3008,34 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   var CAT_TPL = {}, PARTS = {};
   function catTpl(kind) { return CAT_TPL[kind] || (CAT_TPL[kind] = $(kind).cloneNode(true)); }
   function lookParts(look) {
-    if (PARTS[look]) return PARTS[look];
-    var probe = document.createElement("div"), on = {};
-    probe.className = "skin-preview sk-" + look; probe.hidden = true; document.body.appendChild(probe);
-    var cs = getComputedStyle(probe);
-    ["sun", "moon"].forEach(function (kind) {
-      catTpl(kind).querySelectorAll("[style]").forEach(function (el) {
-        var m = /display:\s*var\((--[\w-]+),\s*none\)/.exec(el.getAttribute("style"));
-        if (m) on[m[1]] = cs.getPropertyValue(m[1]).trim() === "inline";
+    if (!PARTS[look]) warmParts([look]);
+    return PARTS[look];
+  }
+  // Reads which parts each look shows from its CSS. The shop asks for all its looks at once, so the page's styles are
+  // worked out once for the lot instead of once per look.
+  var PART_VARS = null;
+  function warmParts(looks) {
+    if (!PART_VARS) {
+      PART_VARS = [];
+      ["sun", "moon"].forEach(function (kind) {
+        catTpl(kind).querySelectorAll("[style]").forEach(function (el) {
+          var m = /display:\s*var\((--[\w-]+),\s*none\)/.exec(el.getAttribute("style"));
+          if (m && PART_VARS.indexOf(m[1]) < 0) PART_VARS.push(m[1]);
+        });
       });
+    }
+    var todo = looks.filter(function (l) { return !PARTS[l]; });
+    if (!todo.length) return;
+    var box = document.createElement("div"); box.hidden = true;
+    var probes = todo.map(function (l) { var d = document.createElement("div"); d.className = "skin-preview sk-" + l; return box.appendChild(d); });
+    document.body.appendChild(box);
+    probes.forEach(function (probe, i) {
+      var cs = getComputedStyle(probe), on = {};
+      PART_VARS.forEach(function (v) { on[v] = cs.getPropertyValue(v).trim() === "inline"; });
+      on.sheen = !!cs.getPropertyValue("--sheen").trim();
+      PARTS[todo[i]] = on;
     });
-    probe.remove();
-    return (PARTS[look] = on);
+    box.remove();
   }
   function paintCats() {
     if (paintCats.on) return;
@@ -3030,10 +3058,55 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     }, urgent);
     return sym;
   }
-  function catSymbol(kind, look, big) {
-    var id = kind + "-" + look + (big ? "-hd" : "");
-    if (!$(id)) { var sym = trimmedCat(kind, look, big ? 360 : 180, big); sym.id = id; $(kind).parentNode.appendChild(sym); }
+  function catSymbol(kind, look, big, still) {
+    var id = kind + "-" + look + (big ? "-hd" : still ? "-still" : "");
+    if (!$(id)) {
+      var sym = trimmedCat(kind, look, big ? 360 : 180, big); sym.id = id;
+      if (still) { stillParts(sym, look); stillDefs().appendChild(sym); } else $(kind).parentNode.appendChild(sym);
+    }
     return id;
+  }
+  /* Still cats for the shop's previews. The accessories' little SVG animations (wings, sparkles, the Legendary sheen)
+     run on the timeline of the <svg> that holds them, and every picture that shows them is redrawn each frame: with
+     200 cats in the shop that kept a phone busy the whole time. So the shop's cats use copies of those parts kept in a
+     second <svg> whose clock is stopped, at a moment where the sparkles are in view. The board, the results page and
+     a Mystery Box's find still move. */
+  var STILL_AT = 1, stillBox = null, STILL = {};
+  function stillDefs() {
+    if (stillBox) return stillBox;
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.setAttribute("aria-hidden", "true"); svg.style.position = "absolute";
+    stillBox = svg.appendChild(document.createElementNS(NS, "defs"));
+    document.body.appendChild(svg);
+    if (svg.pauseAnimations) { svg.pauseAnimations(); svg.setCurrentTime(STILL_AT); }
+    return stillBox;
+  }
+  // The id of a still copy of the part with this id, or its own id when nothing in it moves.
+  function stillOf(id) {
+    if (STILL[id]) return STILL[id];
+    var src = document.getElementById(id);
+    if (!src) return id;
+    var copy = src.cloneNode(true), moves = !!copy.querySelector("animate, animateTransform, animateMotion, set");
+    copy.querySelectorAll("use").forEach(function (u) {
+      var to = (u.getAttribute("href") || "").slice(1), s = to && stillOf(to);
+      if (s && s !== to) { u.setAttribute("href", "#" + s); moves = true; }
+    });
+    copy.querySelectorAll("[fill^='url(#']").forEach(function (el) {
+      var to = el.getAttribute("fill").slice(5, -1), s = stillOf(to);
+      if (s !== to) { el.setAttribute("fill", "url(#" + s + ")"); moves = true; }
+    });
+    if (!moves) return (STILL[id] = id);
+    copy.id = id + "-still";
+    stillDefs().appendChild(copy);
+    return (STILL[id] = copy.id);
+  }
+  function stillParts(sym, look) {
+    sym.querySelectorAll("use").forEach(function (u) { var to = (u.getAttribute("href") || "").slice(1); if (to) u.setAttribute("href", "#" + stillOf(to)); });
+    // The Legendary sheen comes from the look's CSS (--sheen): a still cat gets a still sheen, or none.
+    sym.querySelectorAll("[style*='--sheen,']").forEach(function (el) {
+      if (lookParts(look).sheen) el.setAttribute("style", el.getAttribute("style").replace("var(--sheen, none)", "url(#" + stillOf("p-sheen") + ")"));
+      else el.remove();
+    });
   }
   function trimCats() {
     ["sun", "moon"].forEach(function (kind) {
@@ -3636,11 +3709,20 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     var mine = play;
     celebrating = mine; celebrateFrom = Date.now();
     $("board").dataset.fx = pickDance();
-    $("board").classList.add("solved");
+    $("board").classList.add("solved"); accessoryClock();
     clearTimeout(celebrateT);
     celebrateT = setTimeout(function () { revealWin(mine); }, WIN_DELAY);
   }
   var WIN_DELAY = 1900, celebrating = null, celebrateT = null, celebrateFrom = 0;
+  // The accessories' own little SVG animations (wings, sparkles, the Legendary sheen) share one clock, and while it runs
+  // the browser updates every page on every frame. It stops while the cats dance (each dancing cat is its own layer,
+  // and a wing flapping inside it would make the phone redraw all of them each frame) and in the shop, whose cats are
+  // stills, unless a Mystery Box is showing its find.
+  function accessoryClock() {
+    var svg = $("sun") && $("sun").ownerSVGElement, run = !celebrating && (shownScreen !== "store" || !$("box-ov").hidden);
+    if (!svg || !svg.pauseAnimations || run === !svg.animationsPaused()) return;
+    if (run) svg.unpauseAnimations(); else svg.pauseAnimations();
+  }
   // The win dances (CSS .board.solved[data-fx]): one at random each time, never the same twice in a row.
   var DANCES = ["wave", "ripple", "twirl", "chorus", "sway", "spiral"], lastDance = null;
   function pickDance() {
@@ -3664,7 +3746,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   function revealWin(mine) {
     if (celebrating !== mine) return;
     celebrating = null; clearTimeout(celebrateT);
-    $("board").classList.remove("solved");
+    $("board").classList.remove("solved"); accessoryClock();
     if (play !== mine || $("game").hidden) return; // left the puzzle: the win is saved, no results page
     fillWin(play.result, true); $("win").hidden = false;
     for (var q = 0; q < play.result.got; q++) setTimeout(Audio.sfx.bind(null, "star", q), 450 + q * 200);
@@ -4134,7 +4216,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   // The rarity of every look found in boxes so far (everything owned but the free Cozy).
   function found() { return save.owned.filter(function (id) { return id !== "cozy"; }).map(function (id) { return skinOf(id).r; }); }
   function palette(s) { var css = ""; for (var k in s.v) css += "--" + k + ":" + s.v[k] + ";"; return css; }
-  function catSvg(kind, look, big) { return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + (look ? catSymbol(kind, look, big) : kind) + '"/></svg>'; }
+  function catSvg(kind, look, big, still) { return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + (look ? catSymbol(kind, look, big, still) : kind) + '"/></svg>'; }
   // The Mystery Box: a pink box with cat ears on the lid, a gold ribbon and bow, and a ? seal. The lid is .mb-lid so the opening can throw it off.
   function boxArt() {
     return '<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="b-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb8cf"/><stop offset="1" stop-color="#f2659b"/></linearGradient><linearGradient id="b-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9e6"/><stop offset="1" stop-color="#ff8db5"/></linearGradient><linearGradient id="b-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4b223"/><stop offset=".45" stop-color="#fff0a0"/><stop offset="1" stop-color="#f0a81c"/></linearGradient><linearGradient id="b-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a6"/><stop offset="1" stop-color="#f2a81d"/></linearGradient></defs><ellipse cx="60" cy="112" rx="44" ry="6" fill="#000" opacity=".25"/><rect x="17" y="54" width="86" height="55" rx="11" fill="url(#b-b)" stroke="#a8325f" stroke-width="3"/><path d="M84 56 h8 a9 9 0 0 1 9 9 v33 a9 9 0 0 1 -9 9 h-8z" fill="#d94a82" opacity=".55"/><rect x="51" y="54" width="18" height="55" fill="url(#b-g)"/><path d="M51 54v55M69 54v55" stroke="#c98a12" stroke-width="1.4"/><g fill="#fff" opacity=".55"><circle cx="31" cy="93" r="3.2"/><circle cx="26" cy="87" r="1.7"/><circle cx="30.5" cy="85.2" r="1.7"/><circle cx="35.5" cy="86.4" r="1.7"/><circle cx="87" cy="76" r="3.2"/><circle cx="82" cy="70" r="1.7"/><circle cx="86.5" cy="68.2" r="1.7"/><circle cx="91.5" cy="69.4" r="1.7"/></g><path d="M24 62 q0 -3 4 -3 h14" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="60" cy="86" r="13" fill="#fff" stroke="#a8325f" stroke-width="2.4"/><text x="60" y="94.5" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="800" font-size="24" fill="#e2558f">?</text><g class="mb-lid" style="transform-box: fill-box; transform-origin: 50% 100%"><path d="M22 40 L28 12 Q30 9 33 12 L48 36Z M98 40 L92 12 Q90 9 87 12 L72 36Z" fill="url(#b-l)" stroke="#a8325f" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 35 L31 20 L40 34Z M92 35 L89 20 L80 34Z" fill="#ffe3ec"/><rect x="11" y="36" width="98" height="23" rx="9" fill="url(#b-l)" stroke="#a8325f" stroke-width="3"/><rect x="51" y="36" width="18" height="23" fill="url(#b-g)"/><path d="M51 36v23M69 36v23" stroke="#c98a12" stroke-width="1.4"/><path d="M18 42 h40" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/><path d="M56 38 L44 52 L49 52 L47 57 L58 41Z M64 38 L76 52 L71 52 L73 57 L62 41Z" fill="url(#b-gv)" stroke="#b8790d" stroke-width="1.8" stroke-linejoin="round"/><path d="M60 37 C46 18 30 26 42 39 C48 42 55 40 60 37Z M60 37 C74 18 90 26 78 39 C72 42 65 40 60 37Z" fill="url(#b-gv)" stroke="#b8790d" stroke-width="2" stroke-linejoin="round"/><path d="M58 35 C50 26 42 28 44 34 M62 35 C70 26 78 28 76 34" fill="none" stroke="#fff6c8" stroke-width="2" stroke-linecap="round"/><ellipse cx="60" cy="37.5" rx="6" ry="5.5" fill="#ffd84d" stroke="#b8790d" stroke-width="2"/></g><g fill="#fff"><path d="M104 22 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/><path d="M14 70 l1.1 2.8 2.8 1.1 -2.8 1.1 -1.1 2.8 -1.1 -2.8 -2.8 -1.1 2.8 -1.1z" opacity=".8"/></g></svg>';
@@ -4156,6 +4238,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     $("bc-note").textContent = done ? "" : PurrzleBoxes.note(b, found(), openTiers());
     $("coll-n").textContent = (SKINS.length - left.length) + "/" + SKINS.length;
     var box = $("skins"), built = !!box.firstChild;
+    if (!built) warmParts(SKINS.map(function (s) { return s.id; }));
     TIERS.forEach(function (r) {
       var list = SKINS.filter(function (s) { return s.r === r || (r === "common" && s.r === "starter"); });
       var have = list.filter(function (s) { return ownsReal(s.id); }).length;
@@ -4175,8 +4258,8 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     var card = document.createElement("div");
     card.id = "card-" + s.id;
     card.style.cssText = palette(s) + "--rc: var(--r-" + s.r + ");";
-    card.innerHTML = '<span class="rar-tag">' + RAR[s.r].name + '</span><div class="mini"><span>' + catSvg("sun", s.id) + "</span><span>" + catSvg("moon", s.id) +
-      "</span><span>" + catSvg("moon", s.id) + "</span><span>" + catSvg("sun", s.id) + "</span></div><b>" + s.name + "</b><small>" + s.tag + '</small><button type="button"></button>';
+    card.innerHTML = '<span class="rar-tag">' + RAR[s.r].name + '</span><div class="mini"><span>' + catSvg("sun", s.id, false, true) + "</span><span>" + catSvg("moon", s.id, false, true) +
+      "</span><span>" + catSvg("moon", s.id, false, true) + "</span><span>" + catSvg("sun", s.id, false, true) + "</span></div><b>" + s.name + "</b><small>" + s.tag + '</small><button type="button"></button>';
     card.querySelector("button").onclick = function () {
       if (!ownsReal(s.id)) { toast(RAR[s.r].name + ": " + pct(oddsNow()[s.r]) + " per Mystery Box"); return; }
       wear(s.id);
@@ -4220,7 +4303,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     ov.dataset.stage = "box"; ov.dataset.r = "";
     $("bo-box").innerHTML = boxArt(); $("bo-card").hidden = true; $("bo-res").hidden = true;
     $("bo-ladder").innerHTML = LADDER.map(function (r) { return '<li style="--rc: var(--r-' + r + ')"><i class="gem g-' + r + '"></i>' + RAR[r].name + "</li>"; }).join("");
-    ov.hidden = false; $("bo-box").focus();
+    ov.hidden = false; accessoryClock(); $("bo-box").focus();
     Audio.sfx("tap");
   }
   // The rarity ladder under the box, lowest first, and the wait before each gem lights (longer for the rarer ones).
@@ -4307,7 +4390,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   }
   function closeBox() {
     clearBoxT(); document.querySelectorAll(".cf").forEach(function (i) { i.remove(); });
-    $("box-ov").hidden = true; boxRes = null; renderStore(); renderHome();
+    $("box-ov").hidden = true; boxRes = null; accessoryClock(); renderStore(); renderHome();
   }
   $("bc-open").onclick = $("bc-art").onclick = buyBox;
   $("bo-box").onclick = crack;
