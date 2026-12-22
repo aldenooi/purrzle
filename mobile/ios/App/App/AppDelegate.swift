@@ -13,7 +13,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // "Playback" means the game is heard even with the ringer switch on silent (players asked for that);
         // mix-with-others lets the user's own music keep playing alongside it.
         // the session is switched back on every time the app comes to the front or an interruption ends.
+        // The web view sets its own audio type over this one, and its "playback" type stops Spotify and other
+        // music apps, so the game is also told whether other audio is playing (see tellGameAboutOtherAudio).
         configureAudioSession()
+        // The page may not have loaded yet at launch, so say it again a little later.
+        for delay in [1.0, 3.0] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in self?.tellGameAboutOtherAudio() }
+        }
         NotificationCenter.default.addObserver(self, selector: #selector(reactivateAudioSession),
                                                name: UIApplication.didBecomeActiveNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(reactivateAudioSession),
@@ -36,6 +42,21 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
            AVAudioSession.InterruptionType(rawValue: raw) == .began { return }
         guard UIApplication.shared.applicationState != .background else { return }
         configureAudioSession()
+        tellGameAboutOtherAudio()
+    }
+
+    // Tells the game whether another app (Spotify, Apple Music, a podcast) is playing. While one is, the game
+    // switches its web audio to "ambient" so it plays over that music instead of stopping it.
+    private func tellGameAboutOtherAudio() {
+        let session = AVAudioSession.sharedInstance()
+        let other = session.isOtherAudioPlaying || session.secondaryAudioShouldBeSilencedHint
+        let js = "window.purrzleOtherAudio=\(other);window.dispatchEvent(new Event('purrzleotheraudio'));"
+        for scene in UIApplication.shared.connectedScenes {
+            guard let windowScene = scene as? UIWindowScene else { continue }
+            for window in windowScene.windows {
+                (window.rootViewController as? CAPBridgeViewController)?.webView?.evaluateJavaScript(js, completionHandler: nil)
+            }
+        }
     }
 
     func applicationWillResignActive(_ application: UIApplication) {

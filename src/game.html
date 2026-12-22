@@ -4441,11 +4441,24 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
      iOS only allows audio after a tap, so the context starts on the first touch. */
   var Audio = (function () {
     var ctx = null, muted = false, master, musicBus, sfxBus, dryBus, noiseBuf, nextBeat = 0, step = 0, timer = null;
-    // Safari 16.4+: tell iOS this is real playback, so the game is heard with the ringer switch on silent
-    // (left alone, iOS treats Web Audio as "ambient" and the silent switch mutes it). It still mixes with
-    // the player's own music. Set again on every return, as the app sets it natively too.
-    function sessionType() { try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch (e) {} }
+    // Safari 16.4+: "playback" means the game is heard with the ringer switch on silent (left alone, iOS
+    // treats Web Audio as "ambient" and the silent switch mutes it). But "playback" also stops the player's
+    // own music (Spotify, Apple Music, podcasts): the app's WebView ignores the native mix-with-others setting
+    // and uses this type. So the iPhone app tells the page whether other audio is playing
+    // (window.purrzleOtherAudio, sent on launch and every return); while it is, the game uses "ambient", which
+    // plays over the music instead of stopping it. Until the app has said, the app leaves the type alone,
+    // which also mixes. Set again on every return.
+    var IOS_APP = !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "ios");
+    function sessionType() {
+      try {
+        var s = navigator.audioSession, other = window.purrzleOtherAudio; if (!s) return;
+        if (IOS_APP && other === undefined) return;
+        var want = other === true ? "ambient" : "playback";
+        if (s.type !== want) s.type = want;
+      } catch (e) {}
+    }
     sessionType();
+    window.addEventListener("purrzleotheraudio", sessionType);
     function ensure() {
       if (!ctx) {
         var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
