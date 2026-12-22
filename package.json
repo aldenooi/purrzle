@@ -5,7 +5,8 @@
   "scripts": {
     "test": "node --test \"tests/unit/*.test.js\"",
     "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/*.test.mjs\"",
-    "perf": "node tests/perf.mjs index.html"
+    "perf": "node tests/perf.mjs index.html",
+    "perf:anim": "node tests/perf-anim.mjs index.html"
   },
   "devDependencies": {
     "axe-core": "4.10.3",
