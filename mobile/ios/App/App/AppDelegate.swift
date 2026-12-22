@@ -6,6 +6,7 @@ import AVFoundation
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
+    private var lastOtherAudio: Bool?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Game sound: the iPhone ends the app's audio session when it goes to the background (or another app
@@ -19,6 +20,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // The page may not have loaded yet at launch, so say it again a little later.
         for delay in [1.0, 3.0] {
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in self?.tellGameAboutOtherAudio() }
+        }
+        // The player can start or stop their own music without leaving the game (headphone button, lock
+        // screen), so check again every few seconds while the game is in front: the game's music pauses while
+        // theirs plays and comes back when it stops.
+        Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
+            guard UIApplication.shared.applicationState == .active else { return }
+            self?.tellGameAboutOtherAudio(onlyIfChanged: true)
         }
         NotificationCenter.default.addObserver(self, selector: #selector(reactivateAudioSession),
                                                name: UIApplication.didBecomeActiveNotification, object: nil)
@@ -46,10 +54,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     // Tells the game whether another app (Spotify, Apple Music, a podcast) is playing. While one is, the game
-    // switches its web audio to "ambient" so it plays over that music instead of stopping it.
-    private func tellGameAboutOtherAudio() {
+    // switches its web audio to "ambient" so it plays over that music instead of stopping it, and pauses its
+    // own music so only its sound effects play on top.
+    private func tellGameAboutOtherAudio(onlyIfChanged: Bool = false) {
         let session = AVAudioSession.sharedInstance()
         let other = session.isOtherAudioPlaying || session.secondaryAudioShouldBeSilencedHint
+        if onlyIfChanged && other == lastOtherAudio { return }
+        lastOtherAudio = other
         let js = "window.purrzleOtherAudio=\(other);window.dispatchEvent(new Event('purrzleotheraudio'));"
         for scene in UIApplication.shared.connectedScenes {
             guard let windowScene = scene as? UIWindowScene else { continue }

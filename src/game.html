@@ -4426,8 +4426,11 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     // (window.purrzleOtherAudio, sent on launch and every return); while it is, the game uses "ambient", which
     // plays over the music instead of stopping it. Until the app has said, the app leaves the type alone,
     // which also mixes. Set again on every return.
-    var IOS_APP = !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "ios");
+    var IOS_APP = !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "ios"),
+      ANDROID_APP = !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "android");
     function sessionType() {
+      // Android: Web Audio already plays alongside other apps' music, so the type is left alone there.
+      if (ANDROID_APP) return;
       try {
         var s = navigator.audioSession, other = window.purrzleOtherAudio; if (!s) return;
         if (IOS_APP && other === undefined) return;
@@ -4436,7 +4439,20 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       } catch (e) {}
     }
     sessionType();
-    window.addEventListener("purrzleotheraudio", sessionType);
+    /* While the player's own music (Spotify and the like) is playing, the game's music pauses so the two don't
+       clash; the sound effects keep playing over it. The app reports other audio on launch and every return
+       (iPhone also checks every few seconds), and the music watchdog brings the game's music back once it stops. */
+    function otherAudio() { return window.purrzleOtherAudio === true; }
+    window.addEventListener("purrzleotheraudio", function () { sessionType(); if (otherAudio()) stopMusic(); else onState(); });
+    // Android: ask once at launch, before the game makes any sound of its own (later checks come from the app).
+    if (ANDROID_APP) {
+      try {
+        var OA = window.Capacitor.registerPlugin("OtherAudio");
+        OA.check().then(function (r) {
+          if (window.purrzleOtherAudio === undefined && r) { window.purrzleOtherAudio = !!r.playing; window.dispatchEvent(new Event("purrzleotheraudio")); }
+        }).catch(function () {});
+      } catch (e) {}
+    }
     function ensure() {
       if (!ctx) {
         var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
@@ -4487,7 +4503,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       try { old.onstatechange = null; var c = old.close(); if (c && c.catch) c.catch(function () {}); } catch (e) {}
     }
     function sleep() { stopMusic(); clockAt = -1; if (ctx) stale = true; if (ctx && ctx.state === "running") { try { ctx.suspend(); } catch (e) {} } }
-    function onState() { if (ctx && ctx.state === "running" && save.music > 0 && !document.hidden && !held) startMusic(); }
+    function onState() { if (ctx && ctx.state === "running" && save.music > 0 && !document.hidden && !held && !otherAudio()) startMusic(); }
     /* Music watchdog. The music only restarted on a few events (a state change, the Settings slider, a delay
        after a tap), and on iPhones some of them never come after a return, so the sound effects worked but the
        music stayed off. Every couple of seconds, start the music if it should be playing.
