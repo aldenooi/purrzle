@@ -45,6 +45,4 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- The daily reminder does not need to fire to the minute, and Google Play only allows exact alarms for alarm and calendar apps. -->
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 </manifest>

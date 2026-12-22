@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const S = require("../../src/state.js");
 const T = require("../../src/core.js");
 
-const BASE = { best: {}, times: {}, wallet: 0, owned: ["cozy"], skin: "cozy", play: null, daily: {}, noAds: false, wins: 0, music: 40, sound: 70, theme: "light" };
+const BASE = { best: {}, times: {}, wallet: 0, owned: ["cozy"], skin: "cozy", play: null, wins: 0, music: 40, sound: 70, theme: "light" };
 const SKINS = ["cozy", "midnight", "sakura"];
 const clean = raw => S.clean(raw, BASE, SKINS);
 function playing(n) {
@@ -14,7 +14,7 @@ function playing(n) {
 
 test("a good save comes back unchanged", () => {
   const raw = { best: { 1: 3, 2: 1 }, times: { 1: 30, 2: 95, d20250101: 40 }, wallet: 12, owned: ["cozy", "midnight"], skin: "midnight", play: playing(3),
-    daily: {}, noAds: true, wins: 2, music: 0, sound: 55, theme: "light", tutDone: true, free: { day: 20261121, n: 2 }, adsSeen: 4 };
+    wins: 2, music: 0, sound: 55, theme: "light", tutDone: true, free: { day: 20261121, n: 2 }, adsSeen: 4 };
   const out = clean(JSON.parse(JSON.stringify(raw)));
   assert.deepEqual(out.best, raw.best);
   assert.deepEqual(out.times, raw.times);
@@ -22,7 +22,6 @@ test("a good save comes back unchanged", () => {
   assert.deepEqual(out.owned, ["cozy", "midnight"]);
   assert.equal(out.skin, "midnight");
   assert.deepEqual(out.play, raw.play);
-  assert.equal(out.noAds, true);
   assert.equal(out.tutDone, true);
   assert.deepEqual(out.free, raw.free);
   assert.equal(out.adsSeen, 4);
@@ -46,7 +45,10 @@ test("skins: old names, unknown ids and unowned skins", () => {
   assert.deepEqual(clean({ owned: ["daybreak", "midnight", "midnight", 7, "gone"], skin: "daybreak" }).owned, ["cozy", "midnight"]);
   assert.equal(clean({ owned: ["daybreak"], skin: "daybreak" }).skin, "cozy");
   assert.equal(clean({ owned: ["cozy"], skin: "sakura" }).skin, "cozy");
-  assert.equal(clean({ owned: ["cozy"], skin: "sakura", plus: true }).skin, "sakura");
+  // The old Purrzle Plus flag no longer unlocks looks, and old purchase and daily-puzzle fields are dropped.
+  const old = clean({ owned: ["cozy"], skin: "sakura", plus: true, noAds: true, daily: { 1: 3 } });
+  assert.equal(old.skin, "cozy");
+  assert.equal("plus" in old || "noAds" in old || "daily" in old, false);
   assert.equal(clean({ owned: "cozy" }).owned[0], "cozy");
 });
 
