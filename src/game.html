@@ -631,25 +631,11 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 .seg3 button { border: 0; border-radius: 6px; padding: 9px 4px; background: transparent; font: 600 .95rem var(--font-display); color: var(--muted); cursor: pointer; }
 .seg3 button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 2px 6px -3px var(--shadow); }
 .sheet .note { margin: -6px 0 0; color: var(--muted); font-size: .85rem; font-weight: 600; }
-.noads-btn {
   position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 4px; padding: 14px 14px 14px 12px;
   border: 0; border-radius: 14px; cursor: pointer; text-align: left; color: #fff;
   background: linear-gradient(var(--acc-lt), var(--accent) 65%);
   box-shadow: inset 0 2px 0 rgb(255 255 255 / .45), 0 5px 0 var(--acc-dk), 0 14px 24px -12px var(--acc-dk); transition: transform .08s, box-shadow .08s;
 }
-.noads-btn::after { content: ""; position: absolute; top: 0; bottom: 0; width: 35%; left: 0; transform: translateX(-150%); will-change: transform; background: linear-gradient(100deg, transparent, rgb(255 255 255 / .4), transparent); animation: shine 2.6s 1s ease-in-out infinite; }
-.noads-btn:active { transform: translateY(4px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .45), 0 1px 0 var(--acc-dk); }
-.na-ic { position: relative; flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: #fff; box-shadow: 0 3px 0 rgb(0 0 0 / .18); }
-.na-ic b { font: 700 1rem/1 var(--font-display); color: var(--acc-dk); letter-spacing: .02em; }
-.na-ic::after { content: ""; position: absolute; width: 38px; height: 4px; border-radius: 2px; background: #e5484d; rotate: -40deg; box-shadow: 0 0 0 2px #fff; }
-.na-txt { flex: 1; display: grid; min-width: 0; }
-.na-txt b { font: 700 1.25rem/1.15 var(--font-display); text-shadow: 0 2px 0 var(--acc-dk); }
-.na-txt small { font: 500 .85rem/1.3 var(--font-display); opacity: .95; }
-.na-price { flex: none; padding: 8px 12px; border-radius: 999px; background: linear-gradient(#fff3b0, #ffc94a); color: #7a4300; font: 700 1.05rem/1 var(--font-display); box-shadow: 0 3px 0 #c9861a; }
-.noads-btn.owned { background: linear-gradient(135deg, #5cc98a, #2fa36b); box-shadow: inset 0 2px 0 rgb(255 255 255 / .3), 0 5px 0 #217a4f; }
-.noads-btn.owned::after { content: none; }
-.noads-btn.owned .na-ic::after { display: none; } .noads-btn.owned .na-ic b { color: #2fa36b; }
-.noads-btn.owned .na-price { color: #2fa36b; }
 .sheet-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .sheet-stats div { background: var(--cell); border-radius: 8px; padding: 8px; text-align: center; }
 .sheet-stats b { display: block; font: 700 1.3rem var(--font-display); font-variant-numeric: tabular-nums; }
@@ -1313,12 +1299,12 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 .sp-bar { width: 140px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 10px; }
 .sp-bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; animation: spFill .55s .05s ease-out forwards; }
 @keyframes spFill { to { width: 100%; } }
-.noads { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 10px; background: var(--surface); box-shadow: 0 6px 16px -8px var(--shadow); }
-.noads div { flex: 1; display: grid; }
-.noads b { font: 700 1.1rem var(--font-display); }
-.noads span { color: var(--muted); font-size: .85rem; font-weight: 600; }
-.noads .chunky { width: auto; font-size: 1rem; padding: 10px 16px; }
-.noads .chunky:disabled { opacity: .6; }
+.freestars { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 10px; background: var(--surface); box-shadow: 0 6px 16px -8px var(--shadow); }
+.freestars div { flex: 1; display: grid; }
+.freestars b { font: 700 1.1rem var(--font-display); }
+.freestars span { color: var(--muted); font-size: .85rem; font-weight: 600; }
+.freestars .chunky { width: auto; font-size: 1rem; padding: 10px 16px; }
+.freestars .chunky:disabled { opacity: .6; }
 .splash.out { opacity: 0; pointer-events: none; }
 /* How to play: the rules as a list in a sheet, opened from the ? in the puzzle header. */
 .how-card { text-align: left; }
@@ -1463,9 +1449,6 @@ body.web #freestars { display: none; }
 /* Menus and instructions: Settings, How to play and the tutorial sentences. Titles inside them use Luckiest Guy (end of this sheet). */
 #sheet .sheet, #sheet .sheet *, #how-sheet .sheet, #how-sheet .sheet *, .tut-text, .tut-msg, .tut-rules li { font-family: var(--font-ui) !important; }
 .set-head { font: 800 1.45rem/1 var(--font-ui) !important; letter-spacing: -.01em; text-shadow: 0 1px 0 var(--acc-dk); }
-#sheet .na-txt b { font-weight: 800 !important; font-size: 1.12rem !important; letter-spacing: -.01em; text-shadow: 0 1px 0 var(--acc-dk); }
-#sheet .na-txt small { font-weight: 500 !important; }
-#sheet .na-price, #sheet .na-ic b { font-weight: 800 !important; }
 .tut-text { font-weight: 500; font-size: 1rem; letter-spacing: -.005em; }
 .tut-msg { font-weight: 600; font-size: .95rem; }
 .tut-rules li { font-weight: 500; font-size: .93rem; }
@@ -1675,7 +1658,7 @@ body:has(#win:not([hidden])) .toast { top: calc(16px + env(safe-area-inset-top, 
 html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star), 0 0 28px 4px color-mix(in srgb, var(--star) 60%, transparent), 0 10px 28px -16px var(--shadow); transition: box-shadow .3s; }
 .board.solved .mark { opacity: 0; transition: opacity .3s; }
 /* Gold and mint accents (Midnight, Royal, Aurora, Pharaoh, Steampunk, Firefly Night, Eclipse) are too light for white lettering: buttons and banners use the skin's dark ink there. */
-:root:is([data-skin="midnight"], [data-skin="royal"], [data-skin="aurora"], [data-skin="pharaoh"], [data-skin="steam"], [data-skin="firefly"], [data-skin="eclipse"], [data-skin="storm"], [data-skin="masque"], [data-skin="magma"], [data-skin="prism"]) :is(.pillbtn:not(.alt), .set-head, .node.current, .map-jump, .win-ribbon, .win-btns .chunky, .why-ok, .tut-rules b, .tut-go, .noads-btn:not(.plus-btn):not(.owned), .noads-btn:not(.plus-btn):not(.owned) .na-txt b) {
+:root:is([data-skin="midnight"], [data-skin="royal"], [data-skin="aurora"], [data-skin="pharaoh"], [data-skin="steam"], [data-skin="firefly"], [data-skin="eclipse"], [data-skin="storm"], [data-skin="masque"], [data-skin="magma"], [data-skin="prism"]) :is(.pillbtn:not(.alt), .set-head, .node.current, .map-jump, .win-ribbon, .win-btns .chunky, .why-ok, .tut-rules b, .tut-go) {
   color: var(--on-accent); text-shadow: 0 1px 0 rgb(255 255 255 / .35); }
 :root:is([data-skin="midnight"], [data-skin="royal"], [data-skin="aurora"], [data-skin="pharaoh"], [data-skin="steam"], [data-skin="firefly"], [data-skin="eclipse"], [data-skin="storm"], [data-skin="masque"], [data-skin="magma"], [data-skin="prism"]) :is(.set-x svg) { stroke: var(--on-accent); }
 /* Enough stars for the next theme: the badge says so and gives a little bounce. */
@@ -2646,7 +2629,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     </div>
     <div class="coll-head"><b>Your collection</b><span id="coll-n"></span></div>
     <div id="skins"></div>
-    <div class="noads freestars" id="freestars" hidden>
+    <div class="freestars" id="freestars" hidden>
       <div><b>Free stars</b><span id="fs-sub">Watch a short video for 3 stars</span></div>
       <button class="chunky" id="fs-go" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>+3</button>
     </div>
@@ -2897,7 +2880,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   // The plain web app (GitHub Pages): no ads and no purchases.
   var WEB = !NATIVE && !PORTAL;
   function plugin(name) { return NATIVE && Cap.registerPlugin ? Cap.registerPlugin(name) : null; }
-  var save = { best: {}, times: {}, wallet: 0, owned: ["cozy"], skin: "cozy", play: null, daily: {}, noAds: false, wins: 0, music: 40, sound: 70, theme: "light",
+  var save = { best: {}, times: {}, wallet: 0, owned: ["cozy"], skin: "cozy", play: null, wins: 0, music: 40, sound: 70, theme: "light",
     gift: null, buzz: true, meows: true };
   var play = null, cells = [], marks = [], tick = null, toastT = null;
 
@@ -2939,7 +2922,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   function nextLevel() { var n = 1; while (save.best[n]) n++; return n; }
   function unlocked(n) { return n <= nextLevel(); }
   function totalStars() {
-    var t = 0, k; for (k in save.best) t += save.best[k]; for (k in save.daily || {}) t += save.daily[k]; return t;
+    var t = 0, k; for (k in save.best) t += save.best[k]; return t;
   }
   function starSvgs(n) {
     var s = ""; for (var i = 0; i < 3; i++) s += '<svg class="' + (i < n ? "on" : "") + '" viewBox="0 0 24 24"><use href="#star"/></svg>'; return s;
@@ -3112,7 +3095,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   });
   $("s-meows").onclick = function () { save.meows = save.meows === false; persist(); paintSettings(); Audio.sfx("hint"); };
   // Home's button carries on with the puzzle in hand, unless it's an old level that was only opened and left untouched.
-  function playOn() { return !!(play && !play.done && !play.daily && (play.level === nextLevel() || started(play))); }
+  function playOn() { return !!(play && !play.done && (play.level === nextLevel() || started(play))); }
   $("h-play").onclick = function () { if (playOn()) resumeLevel(); else startLevel(nextLevel()); };
 
   /* ---------- level map ---------- */
@@ -3354,12 +3337,12 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     // A saved 6x6 board for a level that is now a challenge still plays as a normal level.
     var chal = isChal();
     $("game").classList.toggle("challenge", chal);
-    $("g-title").textContent = play.daily ? "Daily Puzzle" : (chal ? "Challenge " : "Level ") + play.level;
+    $("g-title").textContent = (chal ? "Challenge " : "Level ") + play.level;
     if (chal && !play.elapsed && !play.history.length) toast("Challenge level! A bigger board, 4 of each cat per line, and stars count double");
-    $("win-next").textContent = play.daily ? "Back home" : "Next: Level " + (play.level + 1);
+    $("win-next").textContent = "Next: Level " + (play.level + 1);
     build(); render(); if (!play.done) startClock();
   }
-  function isChal() { return !play.daily && play.difficulty === "challenge"; }
+  function isChal() { return play.difficulty === "challenge"; }
   // Size everything that depends on the board: the grid, the squares-filled chip, the rules and the win dances.
   function setSize(n) {
     if (n !== N) spiral = null;
@@ -3610,7 +3593,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   }
   function win() {
     play.done = true; stopClock(); gameplay(false); Audio.sfx("win");
-    var book = play.daily ? save.daily : save.best, n = play.daily ? play.daily : play.level, tkey = play.daily ? "d" + n : n;
+    var book = save.best, n = play.level, tkey = n;
     var got = T.stars(play.difficulty, play.elapsed), prev = book[n] || 0;
     var gain = Math.max(0, got - prev);
     if (got > prev) book[n] = got;
@@ -3622,13 +3605,13 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     save.wallet += gain;
     // A gift every 10 levels, opened the first time that level is solved.
     var gift = null;
-    if (!play.daily) {
+    {
       while (save.gift + GIFT_EVERY <= nextLevel() - 1) {
         save.gift += GIFT_EVERY; var amt = giftValue(save.gift);
         gift = { lv: save.gift, amt: (gift ? gift.amt : 0) + amt }; save.wallet += amt;
       }
     }
-    play.result = { got: got, gain: gain, prev: prev, best: oldBest || 0, gift: gift, adv: !play.daily && !prev };
+    play.result = { got: got, gain: gain, prev: prev, best: oldBest || 0, gift: gift, adv: !prev };
     Haptic.go("win");
     persist(true);
     // Let the finished board sit for a moment: the cats do a little wave, then the results come in.
@@ -3705,15 +3688,15 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   window.addEventListener("resize", queueFit);
   new MutationObserver(queueFit).observe($("win"), { attributes: true, attributeFilter: ["hidden"], subtree: true });
   function fillWin(r, live) {
-    var got = r.got, gain = r.gain, prev = r.prev, oldBest = r.best, tkey = play.daily ? "d" + play.daily : play.level;
+    var got = r.got, gain = r.gain, prev = r.prev, oldBest = r.best, tkey = play.level;
     $("win").dataset.filled = "1";
     var s = ""; for (var k = 0; k < 3; k++) s += '<svg class="' + (k < got ? "on" : "") + '" style="--i:' + k + '" viewBox="0 0 24 24"><use href="#star"/><use class="rim" href="#star"/><path class="shine" d="M8.6 9.4c1.2-.4 1.9-1.3 2.6-2.8"/></svg>';
     $("win-stars").innerHTML = s;
     $("win-title").textContent = got === 3 ? "Purrfect!" : got === 2 ? "Nice paws!" : "Solved!";
     $("win-new").hidden = !(oldBest && play.elapsed < oldBest);
-    $("win-label").textContent = play.daily ? "Daily clear" : (isChal() ? "Challenge " : "Level ") + play.level + " clear";
+    $("win-label").textContent = (isChal() ? "Challenge " : "Level ") + play.level + " clear";
     $("win-x2").hidden = !(isChal() && gain);
-    say((play.daily ? "Daily puzzle" : "Level " + play.level) + " solved in " + spoken(play.elapsed) + ". " + got + (got === 1 ? " star." : " stars.") +
+    say(("Level " + play.level) + " solved in " + spoken(play.elapsed) + ". " + got + (got === 1 ? " star." : " stars.") +
       (gain ? " You earned " + gain + (gain === 1 ? " star." : " stars.") : ""));
     starTrack(got);
     confetti(got);
@@ -3836,15 +3819,15 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     play.board = play.givens.slice(); hideWhy(); Audio.sfx("clear"); render(); persist();
     toast("Board cleared. Undo brings it back");
   };
-  $("g-back").onclick = function () { persist(true); show(play.done && !play.daily ? "levels" : "home"); };
+  $("g-back").onclick = function () { persist(true); show(play.done ? "levels" : "home"); };
   // The level to go to is fixed at the tap, and a second tap while an ad loads is ignored:
   // otherwise the ad closing later would start the level after that one, which is still locked.
   var nextBusy = 0;
   $("win-next").onclick = function () {
     if (nextBusy > Date.now()) return;
     nextBusy = Date.now() + 20000;
-    var daily = play.daily, lv = play.level + 1;
-    var go = function () { nextBusy = 0; if (daily) show("home"); else startLevel(lv); };
+    var lv = play.level + 1;
+    var go = function () { nextBusy = 0; startLevel(lv); };
     // An ad between levels after every win from the third on, unless the player just watched a bonus video.
     if (save.wins >= 3 && !(play.result && play.result.bonus)) {
       save.adsSeen = (save.adsSeen || 0) + 1; persist();
@@ -3905,17 +3888,12 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
     android: { interstitial: "ca-app-pub-5841268409443760/4304601652", rewarded: "ca-app-pub-5841268409443760/2991519986" },
     ios: { interstitial: "ca-app-pub-5841268409443760/1208413456", rewarded: "ca-app-pub-5841268409443760/1575244960" }
   };
-  var TEST_UNITS = {
-    android: { interstitial: "ca-app-pub-3940256099942544/1033173712", rewarded: "ca-app-pub-3940256099942544/5224354917" },
-    ios: { interstitial: "ca-app-pub-3940256099942544/4411468910", rewarded: "ca-app-pub-3940256099942544/1712485313" }
-  };
   var BONUS = 3, FREE_PER_DAY = 5;
   var Ads = (function () {
     var AdMob = plugin("AdMob"), os = NATIVE ? Cap.getPlatform() : "web";
     var ready = { interstitial: false, rewarded: false }, on = false, open = false, privacy = false, after = null, earned = false;
     function opts(kind) {
-      var id = !Cap.DEBUG && (AD_UNITS[os] || {})[kind];
-      return id ? { adId: id } : { adId: TEST_UNITS[os][kind], isTesting: true };
+      return { adId: AD_UNITS[os][kind] };
     }
     function load(kind) {
       if (!on) return;
@@ -4087,7 +4065,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   var SharePlugin = plugin("Share");
   $("win-share").onclick = function () {
     var r = play.result || { got: 0 };
-    var text = "I solved " + (play.daily ? "today's Purrzle daily puzzle" : "Purrzle level " + play.level) + " in " + fmt(play.elapsed) + " " +
+    var text = "I solved " + ("Purrzle level " + play.level) + " in " + fmt(play.elapsed) + " " +
       new Array(r.got + 1).join("\u2b50") + " \ud83d\udc31 Can you beat my time?" + (SHARE_URL ? "\n" + SHARE_URL : "");
     if (SharePlugin) SharePlugin.share({ title: "Purrzle", text: text, dialogTitle: "Share your time" }).catch(function () {});
     else if (navigator.share) navigator.share({ title: "Purrzle", text: text }).catch(function () {});

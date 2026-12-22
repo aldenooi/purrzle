@@ -59,10 +59,9 @@ var PurrzleState = (function () {
     if (!raw) return out;
     // Unknown fields are kept as they are, so a newer version's data survives a trip through an older one.
     for (k in raw) if (!(k in base)) out[k] = raw[k];
-    // Features that were taken out (Trophies, the reminder, marks and reduce motion): drop what they saved.
-    ["badges", "stats", "calm", "marks", "remind"].forEach(function (f) { delete out[f]; });
+    // Features that were taken out (Trophies, the reminder, marks, reduce motion, daily puzzles and the old purchase flags): drop what they saved.
+    ["badges", "stats", "calm", "marks", "remind", "daily", "noAds", "plus"].forEach(function (f) { delete out[f]; });
     out.best = counts(raw.best, levelKey, 1, 3);
-    out.daily = counts(raw.daily, levelKey, 1, 3);
     out.times = counts(raw.times, timeKey, 1, 86400 * 365);
     out.wallet = int(raw.wallet, 0, 1e7, base.wallet);
     out.wins = int(raw.wins, 0, 1e9, base.wins);
@@ -76,11 +75,11 @@ var PurrzleState = (function () {
     if (owned.indexOf("cozy") < 0) owned.unshift("cozy");
     out.owned = owned;
     var skin = raw.skin === "daybreak" ? "cozy" : raw.skin;
-    out.skin = typeof skin === "string" && (!skins || skins.indexOf(skin) >= 0) && (owned.indexOf(skin) >= 0 || raw.plus) ? skin : "cozy";
+    out.skin = typeof skin === "string" && (!skins || skins.indexOf(skin) >= 0) && owned.indexOf(skin) >= 0 ? skin : "cozy";
     // Gifts every 10 levels: gift stays null when missing so the game can work it out.
     out.gift = raw.gift == null ? null : int(raw.gift, 0, 1e9, null);
     if (typeof raw.theme === "string") out.theme = raw.theme;
-    ["noAds", "plus", "tutDone", "buzz", "meows"].forEach(function (f) { if (f in raw) out[f] = !!raw[f]; });
+    ["tutDone", "buzz", "meows"].forEach(function (f) { if (f in raw) out[f] = !!raw[f]; });
     out.play = cleanPlay(raw.play);
     var free = obj(raw.free);
     if (free) out.free = { day: int(free.day, 0, 99991231, 0), n: int(free.n, 0, 1000, 0) };
