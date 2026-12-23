@@ -3187,7 +3187,9 @@ markBrokenRules(res);
 $("g-filled").firstChild.textContent = play.board.filter(function (v) { return v !== -1; }).length;
 $("undo").disabled = play.done || !play.history.length;
 $("hint").disabled = $("clear").disabled = $("restart").disabled = play.done;
+var winWas = $("win").hidden;
 $("win").hidden = !play.done || !!celebrating;
+if ($("win").hidden !== winWas) accessoryClock();
 if (play.done && !celebrating && !$("win").dataset.filled) {
 var got = T.stars(play.difficulty, play.elapsed);
 fillWin(play.result || { got: got, gain: 0, prev: got, best: 0 });
@@ -3288,10 +3290,36 @@ clearTimeout(celebrateT);
 celebrateT = setTimeout(function () { revealWin(mine); }, WIN_DELAY);
 }
 var WIN_DELAY = 1900, celebrating = null, celebrateT = null, celebrateFrom = 0;
+/* The accessories' little SVG animations (wings, sparkles, the Legendary sheen). Each <svg> that shows a cat runs
+its own copy of them on its own clock, and while any clock runs the phone restyles and redraws that cat every
+frame: a board of 36 to 64 cats, or the shop's 200, kept the phone drawing 60 frames a second the whole time,
+which is what made it run hot. So every cat holds still (at a moment where the sparkles show), and they only move
+on the results page and a Mystery Box's find, which are on screen for a few seconds. New pictures are stilled as
+they are added. The sprite sheet's own clock (it moves the Legendary sheen) runs only while one of those shows. */
+var MOVE_AT = 1;
+function svgClock(svg, run) {
+if (!svg.pauseAnimations) return;
+if (run) { if (svg.animationsPaused()) svg.unpauseAnimations(); return; }
+if (!svg.animationsPaused()) svg.pauseAnimations();
+if (svg.getCurrentTime() !== MOVE_AT) { try { svg.setCurrentTime(MOVE_AT); } catch (e) {} }
+}
+function liveArea(el) {
+if (calm()) return false;
+var area = el.closest && el.closest("#win, #box-ov");
+return !!area && !area.hidden && !(area.id === "win" && celebrating) && !(area.id === "box-ov" && area.dataset.stage !== "card");
+}
+function stillAll(root) {
+if (root.nodeType !== 1) return;
+if (root.localName === "svg") svgClock(root, liveArea(root));
+else root.querySelectorAll("svg").forEach(function (svg) { svgClock(svg, liveArea(svg)); });
+}
+if (window.MutationObserver) new MutationObserver(function (list) {
+for (var i = 0; i < list.length; i++) for (var j = 0; j < list[i].addedNodes.length; j++) stillAll(list[i].addedNodes[j]);
+}).observe(document.body, { childList: true, subtree: true });
 function accessoryClock() {
-var svg = $("sun") && $("sun").ownerSVGElement, run = !celebrating && (shownScreen !== "store" || !$("box-ov").hidden);
-if (!svg || !svg.pauseAnimations || run === !svg.animationsPaused()) return;
-if (run) svg.unpauseAnimations(); else svg.pauseAnimations();
+stillAll(document.body);
+var sheet = $("sun") && $("sun").ownerSVGElement;
+if (sheet) svgClock(sheet, liveArea($("win")) || liveArea($("box-ov")));
 }
 var DANCES = ["wave", "ripple", "twirl", "chorus", "sway", "spiral"], lastDance = null;
 function pickDance() {
@@ -3316,7 +3344,7 @@ if (celebrating !== mine) return;
 celebrating = null; clearTimeout(celebrateT);
 $("board").classList.remove("solved"); accessoryClock();
 if (play !== mine || $("game").hidden) return; // left the puzzle: the win is saved, no results page
-fillWin(play.result, true); $("win").hidden = false;
+fillWin(play.result, true); $("win").hidden = false; accessoryClock();
 for (var q = 0; q < play.result.got; q++) setTimeout(Audio.sfx.bind(null, "star", q), 450 + q * 200);
 }
 $("board").addEventListener("click", function () { if (celebrating && Date.now() - celebrateFrom > 350) revealWin(celebrating); });
@@ -3867,7 +3895,7 @@ setTimeout(i.remove.bind(i), 4000);
 }
 function reveal() {
 var ov = $("box-ov"), res = boxRes, s = res.s, card = $("bo-card"), k = LADDER.indexOf(s.r), good = k >= 2, top = k >= 3;
-ov.dataset.stage = "card"; ov.dataset.r = s.r;
+ov.dataset.stage = "card"; ov.dataset.r = s.r; accessoryClock();
 $("bo-res").className = "bo-res r-" + s.r;
 $("bo-tier").textContent = RAR[s.r].name + (good ? "!" : "");
 $("bo-gems").innerHTML = LADDER.map(function (r, i) {
@@ -3924,7 +3952,7 @@ setTimeout(i.remove.bind(i), 760);
 Everything is synthesized with Web Audio except the placing pop and the Settings pop, short clips inlined at build time.
 iOS only allows audio after a tap, so the context starts on the first touch. */
 var Audio = (function () {
-var ctx = null, muted = false, master, musicBus, sfxBus, dryBus, noiseBuf, nextBeat = 0, step = 0, timer = null;
+var ctx = null, muted = false, master, musicBus, loopBus, sfxBus, dryBus, noiseBuf, roomIR = null, nextBeat = 0, step = 0, timer = null;
 var IOS_APP = !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "ios"),
 ANDROID_APP = !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "android");
 function sessionType() {
@@ -3955,10 +3983,12 @@ if (!ctx) {
 var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
 ctx = new AC(); ctx.onstatechange = onState; master = ctx.createGain(); master.connect(ctx.destination); master.gain.value = muted ? 0 : 1;
 musicBus = ctx.createGain(); sfxBus = ctx.createGain(); musicBus.connect(master); sfxBus.connect(master);
+loopBus = ctx.createGain(); loopBus.connect(master);
 dryBus = ctx.createGain(); dryBus.connect(master);
 setTimeout(function () {
 var len = Math.floor(ctx.sampleRate * 1.6), ir = ctx.createBuffer(2, len, ctx.sampleRate);
 for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch); for (var n = 0; n < len; n++) d[n] = (Math.random() * 2 - 1) * Math.pow(1 - n / len, 3); }
+roomIR = ir;
 var verb = ctx.createConvolver(), wet = ctx.createGain(); verb.buffer = ir; wet.gain.value = .22;
 musicBus.connect(verb); sfxBus.connect(verb); verb.connect(wet); wet.connect(master);
 }, 300);
@@ -3988,7 +4018,7 @@ function renew() {
 if (!stale || !ctx || document.hidden) return;
 stale = false; clearTimeout(stuckT);
 var old = ctx; stopMusic(); ctx = null; rain = null;
-pianoCache = {}; bufs = {};
+pianoCache = {}; padCache = {}; bufs = {}; loopBuf = null;
 try { old.onstatechange = null; var c = old.close(); if (c && c.catch) c.catch(function () {}); } catch (e) {}
 }
 function sleep() { stopMusic(); clockAt = -1; if (ctx) stale = true; if (ctx && ctx.state === "running") { try { ctx.suspend(); } catch (e) {} } }
@@ -4010,6 +4040,7 @@ function volumes() {
 if (!ctx) return;
 var m = (save.music || 0) / 100, f = (save.sound || 0) / 100;
 musicBus.gain.setTargetAtTime(m * m * .5, ctx.currentTime, .05);
+loopBus.gain.setTargetAtTime(m * m * .5, ctx.currentTime, .05);
 sfxBus.gain.setTargetAtTime(f * f * .9, ctx.currentTime, .02);
 dryBus.gain.setTargetAtTime(f * f * .9, ctx.currentTime, .02);
 if (m > 0) setTimeout(onState, 600); else stopMusic();
@@ -4139,9 +4170,10 @@ for (i = 0; i < n; i++) d[i] /= peak;
 return (pianoCache[m] = buf);
 }
 function warmPiano() {
+CHORDS.concat([CHORD_A]).forEach(function (c) { padBuf(c.slice(1), BEAT * 8); });
 var all = [].concat.apply(CHORD_A, CHORDS).concat(MELODY.map(function (n) { return n[2]; }));
 var todo = all.filter(function (m, i) { return all.indexOf(m) === i && !pianoCache[m]; });
-(function next() { if (todo.length && timer) { pianoBuf(todo.shift()); setTimeout(next, 60); } })();
+(function next() { if (todo.length && timer) { pianoBuf(todo.shift()); setTimeout(next, 60); } else if (!todo.length && timer) setTimeout(record, 400); })();
 }
 function piano(m, t, hold, vol, pan) {
 var src = ctx.createBufferSource(), g = ctx.createGain(), out = g;
@@ -4151,15 +4183,39 @@ src.connect(g);
 if (ctx.createStereoPanner) { var p = ctx.createStereoPanner(); p.pan.value = pan || 0; g.connect(p); out = p; }
 out.connect(musicBus); src.start(t); src.stop(t + Math.min(2.8, hold + .4));
 }
-function padChord(notes, t, len) {
+/* The string pad, rendered once per chord into a buffer and replayed. Played live it took 16 sawtooth oscillators
+and filters sounding at once, about half of everything the music cost the phone each second. The first time
+a chord comes round (while its buffer renders) it still plays live. */
+var padCache = {};
+function padVoices(c, notes, t, len) {
 notes.forEach(function (m) {
-[-9, 9].forEach(function (c) {
-var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-o.type = "sawtooth"; o.frequency.value = mtof(m) * (1 + c / 1731); f.type = "lowpass"; f.frequency.value = 800;
+[-9, 9].forEach(function (d) {
+var o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+o.type = "sawtooth"; o.frequency.value = mtof(m) * (1 + d / 1731); f.type = "lowpass"; f.frequency.value = 800;
 g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.009, t + .9); g.gain.setValueAtTime(.009, t + len); g.gain.linearRampToValueAtTime(0, t + len + 1.4);
-o.connect(f); f.connect(g); g.connect(musicBus); o.start(t); o.stop(t + len + 1.5);
+o.connect(f); f.connect(g); g.connect(c === ctx ? musicBus : c.destination); o.start(t); o.stop(t + len + 1.5);
 });
 });
+}
+function padBuf(notes, len) {
+var key = notes.join() + "/" + len;
+if (key in padCache) return padCache[key];
+padCache[key] = null;
+var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, mine = padCache;
+if (!OAC) return null;
+try {
+var oc = new OAC(1, Math.ceil(ctx.sampleRate * (len + 1.5)), ctx.sampleRate);
+padVoices(oc, notes, 0, len);
+var got = function (b) { if (mine === padCache && b) padCache[key] = b; };
+oc.oncomplete = function (e) { got(e.renderedBuffer); };
+var r = oc.startRendering(); if (r && r.then) r.then(got, function () {});
+} catch (e) {}
+return null;
+}
+function padChord(notes, t, len) {
+var b = padBuf(notes, len);
+if (!b) return padVoices(ctx, notes, t, len);
+var src = ctx.createBufferSource(); src.buffer = b; src.connect(musicBus); src.start(t);
 }
 function startRain() {
 if (rain) return;
@@ -4171,10 +4227,10 @@ g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(.018, 
 src.connect(h); h.connect(l); l.connect(g); g.connect(musicBus); src.start();
 rain = { src: src, g: g };
 }
-function stopRain() {
+function stopRain(at) {
 if (!rain) return;
-var r = rain; rain = null;
-r.g.gain.setTargetAtTime(0, ctx.currentTime, .1); r.src.stop(ctx.currentTime + .5);
+var r = rain, t = Math.max(at || 0, ctx.currentTime); rain = null;
+r.g.gain.setTargetAtTime(0, t, at ? .03 : .1); r.src.stop(t + .5);
 }
 function drop(t) {
 var o = ctx.createOscillator(), g = ctx.createGain(), f = 2000 + Math.random() * 2000;
@@ -4182,22 +4238,78 @@ o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * .9, t 
 g.gain.setValueAtTime(.006 + Math.random() * .012, t); g.gain.exponentialRampToValueAtTime(.0001, t + .03);
 o.connect(g); g.connect(musicBus); o.start(t); o.stop(t + .05);
 }
-function schedule() {
-while (nextBeat < ctx.currentTime + .4) {
-var bar = Math.floor(step / 8) % LOOP_BARS, k = step % 8, t = nextBeat;
+function beat(step, t) {
+var bar = Math.floor(step / 8) % LOOP_BARS, k = step % 8;
 var chord = bar === LOOP_BARS - 1 ? CHORD_A : CHORDS[bar % 4], idx = ARP[k];
 piano(chord[idx], t, k === 0 ? 1.6 : .9, k === 0 ? .14 : .1, -.3 + .12 * idx);
 if (k === 0) padChord(chord.slice(1), t, BEAT * 8);
 MELODY.forEach(function (n) { if (n[0] === bar && n[1] === k) piano(n[2], t, n[3] * BEAT + .2, .2, .1); });
 if (Math.random() < .25) drop(t + Math.random() * BEAT);
+}
+function schedule() {
+while (nextBeat < ctx.currentTime + .4) {
+if (step && step % (LOOP_BARS * 8) === 0 && loopTake) { clearInterval(timer); timer = null; stopRain(nextBeat); playLoop(nextBeat, false); return; }
+beat(step, nextBeat);
 nextBeat += BEAT; step++;
 }
 }
+/* The music, recorded. Played live, every note, the pad, the rain and the room reverb were worked out while they
+sounded, which kept the phone's processor busy for as long as the music played. So the first time round plays
+live while the whole 45-second loop is recorded once in the background (reverb included, the ringing end folded
+back onto the start so it loops without a seam), and from then on the game just replays that recording. */
+var LOOP_STEPS = LOOP_BARS * 8, loopTake = null, loopBuf = null, loopSrc = null, recording = false;
+function record() {
+var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+if (recording || loopTake || !OAC || !roomIR || !ctx) return;
+var live = ctx, liveBus = musicBus, sr = live.sampleRate, len = Math.round(LOOP_STEPS * BEAT * sr), tail = Math.round(3 * sr), oc, bus;
+try {
+oc = new OAC(2, len + tail, sr); bus = oc.createGain(); bus.connect(oc.destination);
+var verb = oc.createConvolver(), wet = oc.createGain(); verb.buffer = roomIR; wet.gain.value = .22;
+bus.connect(verb); verb.connect(wet); wet.connect(oc.destination);
+ctx = oc; musicBus = bus;
+try {
+for (var i = 0; i < LOOP_STEPS; i++) beat(i, i * BEAT);
+var nb = oc.createBuffer(2, sr * 3, sr);
+for (var ch = 0; ch < 2; ch++) { var nd = nb.getChannelData(ch); for (var n = 0; n < nd.length; n++) nd[n] = Math.random() * 2 - 1; }
+var rs = oc.createBufferSource(), h = oc.createBiquadFilter(), l = oc.createBiquadFilter(), g = oc.createGain();
+rs.buffer = nb; rs.loop = true; h.type = "highpass"; h.frequency.value = 400; l.type = "lowpass"; l.frequency.value = 4000; g.gain.value = .018;
+rs.connect(h); h.connect(l); l.connect(g); g.connect(bus); rs.start(0); rs.stop(len / sr);
+} finally { ctx = live; musicBus = liveBus; }
+} catch (e) { return; }
+recording = true;
+var got = function (b) {
+recording = false;
+if (!b || live !== ctx) return;
+var out = ctx.createBuffer(2, len, sr);
+for (var ch = 0; ch < 2; ch++) {
+var d = b.getChannelData(ch), o = new Float32Array(len);
+o.set(d.subarray(0, len)); for (var i = 0; i < tail; i++) o[i] += d[len + i];
+out.copyToChannel ? out.copyToChannel(o, ch) : out.getChannelData(ch).set(o);
+}
+loopTake = out; loopBuf = out;
+};
+oc.oncomplete = function (e) { got(e.renderedBuffer); };
+try { var r = oc.startRendering(); if (r && r.then) r.then(got, function () { recording = false; }); } catch (e) { recording = false; }
+}
+function playLoop(t, fade) {
+if (!loopBuf) {
+loopBuf = ctx.createBuffer(2, loopTake.length, loopTake.sampleRate);
+for (var ch = 0; ch < 2; ch++) loopBuf.getChannelData(ch).set(loopTake.getChannelData(ch));
+}
+var src = ctx.createBufferSource(), g = ctx.createGain();
+src.buffer = loopBuf; src.loop = true; src.connect(g); g.connect(loopBus);
+g.gain.setValueAtTime(fade ? 0 : 1, t); if (fade) g.gain.linearRampToValueAtTime(1, t + 2);
+src.start(t); loopSrc = { src: src, g: g };
+}
 function startMusic() {
-if (timer || !ctx || document.hidden || ctx.state !== "running") return;
+if (timer || loopSrc || !ctx || document.hidden || ctx.state !== "running") return;
+if (loopTake) return playLoop(ctx.currentTime + .05, true);
 step = 0; nextBeat = ctx.currentTime + .1; startRain(); schedule(); timer = setInterval(schedule, 120); warmPiano();
 }
-function stopMusic() { clearInterval(timer); timer = null; if (ctx) stopRain(); }
+function stopMusic() {
+clearInterval(timer); timer = null; if (ctx) stopRain();
+if (loopSrc) { var l = loopSrc; loopSrc = null; try { l.g.gain.setTargetAtTime(0, ctx.currentTime, .1); l.src.stop(ctx.currentTime + .5); } catch (e) {} }
+}
 document.addEventListener("visibilitychange", function () { if (document.hidden) sleep(); else { wake(); onState(); } });
 window.addEventListener("pageshow", function () { wake(); onState(); });
 try {
@@ -4217,6 +4329,27 @@ if (b && !b.classList.contains("cell") && !b.disabled) sfx("tap");
 function hold(on) { held = !!on; if (on) stopMusic(); else onState(); }
 function mute(on) { muted = !!on; if (master) master.gain.value = muted ? 0 : 1; }
 return { sfx: sfx, volumes: volumes, hold: hold, mute: mute };
+})();
+/* Resting. The looping touches (bobbing cats, the map's pulsing level, the shop's card shines, the results page's
+rays) each keep the phone drawing 60 frames a second for as long as they're on screen. After a little while with
+no touch they pause where they are, and the next touch, key or scroll picks them up again. */
+(function () {
+var REST_MS = 12000, t = null, resting = [];
+function rest() {
+t = null;
+if (!document.getAnimations) return;
+resting = document.getAnimations().filter(function (a) {
+var tm = a.effect && a.effect.getComputedTiming && a.effect.getComputedTiming();
+return a.playState === "running" && tm && tm.iterations === Infinity;
+});
+resting.forEach(function (a) { try { a.pause(); } catch (e) {} });
+}
+function stir() {
+if (resting.length) { resting.forEach(function (a) { try { if (a.playState === "paused") a.play(); } catch (e) {} }); resting = []; }
+clearTimeout(t); t = setTimeout(rest, REST_MS);
+}
+["pointerdown", "keydown", "wheel", "scroll"].forEach(function (ev) { document.addEventListener(ev, stir, { passive: true, capture: true }); });
+stir();
 })();
 document.addEventListener("keydown", function (e) {
 if (e.key !== "Escape") return;
