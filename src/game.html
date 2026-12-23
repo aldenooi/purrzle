@@ -510,8 +510,8 @@ body.playing { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
   html.on-game .board-wrap {
     width: min(100%, calc(100svh - 250px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); }
   /* An 8x8 challenge board is limited by the phone's width, so it reaches closer to the screen edges
-     (6px instead of 16px) to give its cats more room. align-self keeps the wider board centered. */
-  html.on-game #game.challenge .board-wrap { align-self: center;
+     (6px instead of 16px) to give its cats more room. The negative margins keep the wider board centered. */
+  html.on-game #game.challenge .board-wrap { margin-inline: max(-10px, calc((100% - 100svh + 250px + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px)) / 2));
     width: min(calc(100% + 20px), calc(100svh - 250px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); }
   /* Smaller signs on its narrow squares, so they cover less of the cats. */
   #game.challenge .mark { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
