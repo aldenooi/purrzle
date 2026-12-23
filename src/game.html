@@ -509,6 +509,13 @@ body.playing { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
   /* There is no banner ad, so the board gets that room too. */
   html.on-game .board-wrap {
     width: min(100%, calc(100svh - 250px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); }
+  /* An 8x8 challenge board is limited by the phone's width, so it reaches closer to the screen edges
+     (6px instead of 16px) to give its cats more room. The negative margins keep the wider board centered. */
+  html.on-game #game.challenge .board-wrap { margin-inline: max(-10px, calc((100% - 100svh + 250px + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px)) / 2));
+    width: min(calc(100% + 20px), calc(100svh - 250px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); }
+  /* Smaller signs on its narrow squares, so they cover less of the cats. */
+  #game.challenge .mark { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+  #game.challenge .mark svg { width: 11px; height: 11px; }
 }
 .gear { width: 48px; height: 48px; border-radius: 50%; color: var(--ink); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .5), 0 4px 0 color-mix(in srgb, var(--surface) 80%, #000), 0 10px 18px -8px var(--shadow); }
 .gear svg { width: 28px; height: 28px; fill: currentColor; stroke: none; transition: rotate .4s; }
@@ -826,6 +833,10 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
 .mark.eq, .mark.op { box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
 .mark svg { width: 14px; height: 14px; stroke-width: 4; }
 .mark.bad, .mark.eq.bad, .mark.op.bad { color: #fff; background: var(--bad); border: 0; box-shadow: 0 0 0 3px rgb(232 103 107 / .3); }
+/* 8x8 challenge boards: thinner frame and gaps, and bigger cats, so the cats aren't tiny on a phone. */
+#game.challenge .board-wrap { padding: 5px; }
+#game.challenge .board { gap: 2px; }
+#game.challenge .cell svg { left: -10%; top: -20%; width: 120%; height: 120%; }
 /* Broken rules have to be impossible to miss: the tiles turn red, glow and wear a "!" badge,
    the sign they break gets bigger, and the rule it breaks lights up above the board. */
 .board .cell.bad {
