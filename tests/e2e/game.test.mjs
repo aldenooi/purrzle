@@ -252,8 +252,8 @@ test("placing a Legendary or Mythic cat plays its own effect, then tidies up", a
     await page.click("#h-play");
     const empty = await page.evaluate(() => [...document.querySelectorAll("#board .cell")].findIndex(c => /empty/.test(c.getAttribute("aria-label"))));
     await page.click("#c" + empty);
-    assert.ok(await page.locator(".fx i").count() >= 6, skin + ": effect pieces on screen");
+    assert.ok(await page.locator(".fx i").count() >= 4, skin + ": effect pieces on screen");
     assert.equal(await page.locator(".bp").count(), 0, skin + ": no plain burst");
-    await page.waitForFunction(() => !document.querySelector(".fx"), null, { timeout: 2500 });
+    await page.waitForFunction(() => !document.querySelector(".fx"), null, { timeout: 1500 });
   }
 });

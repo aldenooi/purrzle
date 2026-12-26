@@ -1264,64 +1264,18 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
   animation: bp .7s cubic-bezier(.2, .7, .3, 1) forwards; }
 .bp-star, .bp-spark { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 0; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
 .bp-coin { width: 12px; height: 12px; margin: -6px 0 0 -6px; background: radial-gradient(circle at 35% 30%, #fff6c2, #ffd451 45%, #c98a12); box-shadow: inset 0 0 0 1px #a8700f; }
-/* Placing a Legendary or Mythic cat plays that look's own effect (FX in the script). .fx is a point at the square's
-   centre; its pieces are sized from the square and move only with transform and opacity, so the phone's graphics chip
-   runs them without repainting the board. Every piece plays once and is removed within a second. */
+/* Placing a Legendary or Mythic cat plays that look's own effect (FX in the script): a few painted pieces (fx-*)
+   that pop up over the square, rise and fade within half a second. They move only with transform and opacity, so the
+   phone's graphics chip runs them without repainting the board, and they are removed as soon as they finish. */
 .fx { position: fixed; z-index: 42; width: 0; height: 0; pointer-events: none; }
-.fx i { position: absolute; left: 0; top: 0; display: block; pointer-events: none; opacity: 0; background: var(--c);
-  animation: var(--k) var(--t) var(--d, 0ms) var(--e, cubic-bezier(.2, .7, .3, 1)) forwards; }
-.fx .dot { border-radius: 50%; }
-.fx .glow { background: radial-gradient(circle, var(--c) 0 22%, color-mix(in srgb, var(--c) 45%, transparent) 42%, transparent 70%); }
-.fx .star { clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
-.fx .ring { background: none; border: var(--bw, 3px) solid var(--c); border-radius: 50%; box-sizing: border-box; }
-.fx .coin { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6c2, #ffd451 45%, #c98a12); box-shadow: inset 0 0 0 1.5px #a8700f; }
-.fx .crown { background: linear-gradient(#fff3b0, #ffd84d 40%, #e0a020); clip-path: polygon(0 100%, 0 25%, 22% 60%, 35% 8%, 50% 50%, 65% 8%, 78% 60%, 100% 25%, 100% 100%); }
-.fx .bolt { background: linear-gradient(90deg, #fff7c0, var(--c)); clip-path: polygon(58% 0, 18% 56%, 46% 56%, 32% 100%, 84% 38%, 54% 38%, 72% 0); }
-.fx .flame { border-radius: 50% 50% 46% 46% / 72% 72% 28% 28%; background: radial-gradient(ellipse 50% 60% at 50% 68%, #fffbe0 0 18%, var(--c) 48%, transparent 100%); }
-.fx .petal { border-radius: 80% 0 80% 0; }
-.fx .shard { background: linear-gradient(135deg, #fff 0 18%, var(--c) 45%, color-mix(in srgb, var(--c) 60%, #000) 100%); clip-path: polygon(50% 0, 100% 45%, 50% 100%, 0 45%); }
-.fx .feather { border-radius: 50% 50% 50% 50% / 85% 85% 15% 15%; background: linear-gradient(90deg, var(--c) 0 46%, #fff8 46% 54%, var(--c) 54%); }
-.fx .bar { border-radius: 99px; background: linear-gradient(90deg, transparent, var(--c) 30%, #fff 50%, var(--c) 70%, transparent); }
-.fx .beam { transform-origin: 0 50%; background: linear-gradient(90deg, transparent 15%, var(--c) 45%, transparent); }
-.fx .disc { border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c2, #fff) 60%, transparent); }
-.fx .arc { background: none; border: var(--bw) solid var(--c); border-bottom-color: transparent; border-left-color: transparent; border-radius: 50%; box-sizing: border-box; rotate: -45deg; }
-/* Out from the centre (or from --x0, --y0) to --dx, --dy, spinning by --rot. */
-@keyframes fxFly { 0% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(.3); opacity: 1; } 70% { opacity: 1; }
-  100% { transform: translate(calc(var(--x0, 0px) + var(--dx)), calc(var(--y0, 0px) + var(--dy))) scale(1) rotate(var(--rot, 120deg)); opacity: 0; } }
-/* Thrown up and falling back: up to --up, landing at --dx, --dn. --flip turns coins over. */
-@keyframes fxArc { 0% { transform: translate(0, 0) scale(.5); opacity: 1; } 40% { transform: translate(calc(var(--dx) * .55), var(--up)) scale(1) rotateY(calc(var(--flip, 0deg) * .5)); }
-  80% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dn)) scale(.9) rotateY(var(--flip, 0deg)); opacity: 0; } }
-/* A ring or glow growing from small to --s2 and fading. */
-@keyframes fxGrow { 0% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(.2); opacity: var(--o, 1); } 100% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(var(--s2, 1.6)); opacity: 0; } }
-/* Rising and drifting sideways, like embers, sand or smoke. */
-@keyframes fxRise { 0% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(.4); opacity: 0; } 20% { opacity: 1; }
-  100% { transform: translate(calc(var(--x0, 0px) + var(--dx)), calc(var(--y0, 0px) + var(--dy))) scale(var(--s2, .6)) rotate(var(--rot, 0deg)); opacity: 0; } }
-/* Drifting down with a sway, like petals and feathers. */
-@keyframes fxFall { 0% { transform: translate(0, var(--y0, 0)) rotate(0) scale(.4); opacity: 0; } 15% { opacity: 1; transform: translate(calc(var(--dx) * .3), var(--y0, 0)) rotate(calc(var(--rot) * .2)) scale(1); }
-  50% { transform: translate(calc(var(--dx) * .8), calc(var(--y0, 0px) + var(--dy) * .45)) rotate(calc(var(--rot) * -.3)); } 80% { opacity: 1; }
-  100% { transform: translate(var(--dx), calc(var(--y0, 0px) + var(--dy))) rotate(var(--rot)); opacity: 0; } }
-/* Dropping in from above to --y0, a little squash, then fading: the crown, the lightning. */
-@keyframes fxDrop { 0% { transform: translate(var(--x0, 0), calc(var(--y0, 0px) - 40px)) scale(1.3); opacity: 0; } 25% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(1); opacity: 1; }
-  35% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(1.12, .88); } 48% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(1); } 75% { opacity: 1; }
-  100% { transform: translate(var(--x0, 0), calc(var(--y0, 0px) - 6px)) scale(1); opacity: 0; } }
-@keyframes fxStrike { 0% { transform: translate(var(--x0, 0), calc(var(--y0, 0px) - 30px)) scaleY(.3); opacity: 0; } 12% { transform: translate(var(--x0, 0), var(--y0, 0)) scaleY(1); opacity: 1; }
-  22% { opacity: .25; } 32% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--x0, 0), var(--y0, 0)); opacity: 0; } }
-/* A quick bright pop at a point. */
-@keyframes fxFlash { 0% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(.3) rotate(0); opacity: 0; } 25% { opacity: 1; }
-  100% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(var(--s2, 1.4)) rotate(var(--rot, 45deg)); opacity: 0; } }
-/* A slash or scratch drawn across at angle --a. */
-@keyframes fxSlash { 0% { transform: translate(var(--x0, 0), var(--y0, 0)) rotate(var(--a)) scaleX(0); opacity: 1; } 35% { transform: translate(var(--x0, 0), var(--y0, 0)) rotate(var(--a)) scaleX(1); opacity: 1; }
-  100% { transform: translate(var(--x0, 0), var(--y0, 0)) rotate(var(--a)) scaleX(1) scaleY(.3); opacity: 0; } }
-/* A ray from the centre at angle --a, turning by --spin. */
-@keyframes fxBeam { 0% { transform: rotate(var(--a)) scaleX(.2); opacity: 0; } 30% { opacity: 1; } 100% { transform: rotate(calc(var(--a) + var(--spin, 0deg))) scaleX(1); opacity: 0; } }
-/* Circling the cat at radius --r from angle --a, drifting up and out. */
-@keyframes fxOrbit { 0% { transform: rotate(var(--a)) translateX(var(--r)) scale(.3); opacity: 0; } 25% { opacity: 1; transform: rotate(calc(var(--a) + 60deg)) translateX(var(--r)) scale(1); }
-  100% { transform: translateY(var(--dy)) rotate(calc(var(--a) + 260deg)) translateX(calc(var(--r) * 1.35)) scale(.4); opacity: 0; } }
-/* Sliding in from --x0 to the centre and fading: the moon crossing the sun. */
-@keyframes fxSlide { 0% { transform: translate(var(--x0), var(--y0, 0)); opacity: 0; } 20% { opacity: 1; } 55% { transform: translate(0, var(--y0, 0)); } 80% { opacity: 1; } 100% { transform: translate(0, var(--y0, 0)) scale(1.05); opacity: 0; } }
-/* Fading in where it stands, holding, rising off. */
-@keyframes fxShow { 0% { transform: translate(0, var(--y0, 0)) scale(.6); opacity: 0; } 25% { transform: translate(0, var(--y0, 0)) scale(1); opacity: 1; } 70% { opacity: 1; }
-  100% { transform: translate(0, calc(var(--y0, 0px) - 8px)) scale(1.04); opacity: 0; } }
+.fx i { position: absolute; left: 0; top: 0; display: block; pointer-events: none; opacity: 0; color: var(--c);
+  animation: var(--k, fxUp) var(--t) var(--d) cubic-bezier(.2, .7, .35, 1) forwards; }
+.fx svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fx .glow { background: radial-gradient(circle, var(--c) 0 20%, color-mix(in srgb, var(--c) 40%, transparent) 42%, transparent 70%); }
+@keyframes fxUp { 0% { transform: translate(var(--x0), var(--y0)) scale(.4) rotate(calc(var(--rot) * -.4)); opacity: 0; }
+  18% { transform: translate(calc(var(--x0) + var(--dx) * .15), calc(var(--y0) + var(--dy) * .15)) scale(1) rotate(0deg); opacity: 1; } 60% { opacity: 1; }
+  100% { transform: translate(calc(var(--x0) + var(--dx)), calc(var(--y0) + var(--dy))) scale(var(--s2, .8)) rotate(var(--rot)); opacity: 0; } }
+@keyframes fxGlow { 0% { transform: translate(var(--x0), var(--y0)) scale(.4); opacity: .9; } 100% { transform: translate(var(--x0), calc(var(--y0) + var(--dy))) scale(1.5); opacity: 0; } }
 /* Sparks drawn into the Mystery Box while it shakes. */
 .bp-in { animation: bpIn .6s ease-in forwards; }
 @keyframes bpIn { 0% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(0, 0) scale(.2); opacity: 0; } }
@@ -1817,6 +1771,209 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
 
 </style>
 
+<!-- Artwork for the placing effects of Legendary and Mythic looks (FX in the script). Painted like the cats: soft
+     gradients, a darker outline and a white shine. Pieces drawn in currentColor take the colour the effect gives them. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="fxg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7c2"/><stop offset=".42" stop-color="#ffd23f"/><stop offset="1" stop-color="#c47c0c"/></linearGradient>
+    <radialGradient id="fxg-coin" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#ffd84a"/><stop offset=".8" stop-color="#e0a018"/><stop offset="1" stop-color="#a86a08"/></radialGradient>
+    <radialGradient id="fxg-shade" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+    <linearGradient id="fxg-fire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d0f"/><stop offset=".55" stop-color="#ff8a1a"/><stop offset="1" stop-color="#ffd24a" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="fxg-fire2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb01a"/><stop offset="1" stop-color="#fff3a0"/></linearGradient>
+    <linearGradient id="fxg-ice" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1f6ee8"/><stop offset=".55" stop-color="#4fb0ff"/><stop offset="1" stop-color="#bfe8ff" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="fxg-ice2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8fd4ff"/><stop offset="1" stop-color="#f2fbff"/></linearGradient>
+    <linearGradient id="fxg-jade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ff0c8"/><stop offset=".5" stop-color="#2aa874"/><stop offset="1" stop-color="#11633f"/></linearGradient>
+    <linearGradient id="fxg-cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8d2e6"/><stop offset="1" stop-color="#5a6684"/></linearGradient>
+    <linearGradient id="fxg-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8642c"/><stop offset=".5" stop-color="#d0904a"/><stop offset="1" stop-color="#8a4c1e"/></linearGradient>
+    <linearGradient id="fxg-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".5" stop-color="#cfe8ff" stop-opacity=".55"/><stop offset="1" stop-color="#8aa0d8" stop-opacity=".8"/></linearGradient>
+    <linearGradient id="fxg-lava" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".4" stop-color="#ffa21a"/><stop offset="1" stop-color="#d8320a"/></linearGradient>
+    <radialGradient id="fxg-corona" r=".5"><stop offset=".55" stop-color="#fff6c8"/><stop offset=".7" stop-color="#ffc83a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a10" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fxg-smoke" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#dfe5ea"/><stop offset="1" stop-color="#a8b2bc"/></radialGradient>
+  </defs>
+  <!-- Royal Court: a jewelled crown. -->
+  <symbol id="fx-crown" viewBox="0 0 100 100" overflow="visible">
+    <path d="M14 74 L8 30 L31 52 L50 16 L69 52 L92 30 L86 74 Z" fill="url(#fxg-gold)" stroke="#8a5408" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M18 64 L15 40 L30 56" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44 40 L50 26" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+    <rect x="11" y="68" width="78" height="18" rx="6" fill="url(#fxg-gold)" stroke="#8a5408" stroke-width="3.5"/>
+    <circle cx="8" cy="28" r="6" fill="url(#fxg-coin)" stroke="#8a5408" stroke-width="2.5"/><circle cx="92" cy="28" r="6" fill="url(#fxg-coin)" stroke="#8a5408" stroke-width="2.5"/>
+    <circle cx="50" cy="14" r="7" fill="url(#fxg-coin)" stroke="#8a5408" stroke-width="2.5"/>
+    <ellipse cx="50" cy="77" rx="8" ry="6" fill="#e5484d" stroke="#8a1820" stroke-width="2"/><ellipse cx="48" cy="75" rx="3" ry="2" fill="#fff" opacity=".8"/>
+    <circle cx="28" cy="77" r="4.5" fill="#4a7ae0" stroke="#1a3a8a" stroke-width="2"/><circle cx="72" cy="77" r="4.5" fill="#4a7ae0" stroke="#1a3a8a" stroke-width="2"/>
+    <circle cx="50" cy="52" r="5" fill="#e5484d" stroke="#8a1820" stroke-width="2"/>
+  </symbol>
+  <!-- A gold coin with a raised rim and a paw stamped in it. -->
+  <symbol id="fx-coin" viewBox="0 0 100 100" overflow="visible">
+    <circle cx="50" cy="50" r="44" fill="url(#fxg-coin)" stroke="#8a5408" stroke-width="4"/>
+    <circle cx="50" cy="50" r="33" fill="none" stroke="#b07810" stroke-width="3"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff3b0" stroke-width="1.5" opacity=".7"/>
+    <g fill="#c48a12"><ellipse cx="50" cy="58" rx="12" ry="10"/><circle cx="36" cy="44" r="5"/><circle cx="45" cy="37" r="5"/><circle cx="55" cy="37" r="5"/><circle cx="64" cy="44" r="5"/></g>
+    <path d="M22 36 A30 30 0 0 1 40 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+  <!-- A four-point sparkle, in the effect's colour with a white heart. -->
+  <symbol id="fx-spark" viewBox="0 0 100 100" overflow="visible">
+    <path d="M50 2 C54 38 62 46 98 50 C62 54 54 62 50 98 C46 62 38 54 2 50 C38 46 46 38 50 2 Z" fill="currentColor"/>
+    <path d="M50 22 C52 42 58 48 78 50 C58 52 52 58 50 78 C48 58 42 52 22 50 C42 48 48 42 50 22 Z" fill="#fff" opacity=".85"/>
+  </symbol>
+  <!-- Celestial: a glowing halo. -->
+  <symbol id="fx-halo" viewBox="0 0 100 100" overflow="visible">
+    <ellipse cx="50" cy="50" rx="44" ry="15" fill="none" stroke="#ffcc4a" stroke-width="13" opacity=".35"/>
+    <ellipse cx="50" cy="50" rx="44" ry="15" fill="none" stroke="url(#fxg-gold)" stroke-width="8"/>
+    <ellipse cx="50" cy="50" rx="44" ry="15" fill="none" stroke="#8a5408" stroke-width="1.5" opacity=".6"/>
+    <path d="M14 45 A44 15 0 0 1 60 35" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+  </symbol>
+  <!-- Samurai: a cherry blossom and a single petal. -->
+  <symbol id="fx-blossom" viewBox="0 0 100 100" overflow="visible">
+    <g id="fx-blossom-p" stroke="#d8608a" stroke-width="2.5" stroke-linejoin="round"><path d="M50 50 C36 34 38 10 46 6 L50 13 L54 6 C62 10 64 34 50 50 Z" fill="#ffc2d6"/></g>
+    <use href="#fx-blossom-p" transform="rotate(72 50 50)"/><use href="#fx-blossom-p" transform="rotate(144 50 50)"/><use href="#fx-blossom-p" transform="rotate(216 50 50)"/><use href="#fx-blossom-p" transform="rotate(288 50 50)"/>
+    <circle cx="50" cy="50" r="12" fill="#ff8fb4" opacity=".8"/>
+    <g stroke="#e0507a" stroke-width="2" stroke-linecap="round"><path d="M50 50 L50 36 M50 50 L63 46 M50 50 L58 61 M50 50 L42 61 M50 50 L37 46"/></g>
+    <g fill="#ffd34d"><circle cx="50" cy="35" r="3"/><circle cx="64" cy="45" r="3"/><circle cx="59" cy="62" r="3"/><circle cx="41" cy="62" r="3"/><circle cx="36" cy="45" r="3"/></g>
+  </symbol>
+  <symbol id="fx-petal" viewBox="0 0 100 100" overflow="visible">
+    <path d="M50 92 C22 70 24 22 42 8 L50 18 L58 8 C76 22 78 70 50 92 Z" fill="#ffc2d6" stroke="#d8608a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M50 84 L50 34" stroke="#ff8fb4" stroke-width="3" stroke-linecap="round"/><path d="M36 30 C34 44 36 56 42 66" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+  <!-- Captain Whiskers: a puff of cannon smoke. -->
+  <symbol id="fx-puff" viewBox="0 0 100 100" overflow="visible">
+    <g fill="url(#fxg-smoke)" stroke="#8a96a2" stroke-width="2.5"><circle cx="30" cy="60" r="20"/><circle cx="70" cy="60" r="20"/><circle cx="50" cy="40" r="25"/><circle cx="50" cy="66" r="20"/></g>
+    <path d="M36 30 A22 22 0 0 1 56 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <!-- A cut gem in the effect's colour, with lit and shaded facets. -->
+  <symbol id="fx-gem" viewBox="0 0 100 100" overflow="visible">
+    <path d="M24 18 H76 L96 42 L50 94 L4 42 Z" fill="currentColor" stroke="#1d1530" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M24 18 L36 42 H64 L76 18 Z" fill="#fff" opacity=".45"/><path d="M4 42 H36 L50 94 Z" fill="#fff" opacity=".25"/>
+    <path d="M64 42 H96 L50 94 Z" fill="#000" opacity=".22"/><path d="M76 18 L96 42 H64 Z" fill="#000" opacity=".12"/>
+    <path d="M36 42 L50 94 L64 42" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
+    <path d="M30 24 L40 36" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <!-- Pharaoh: a winged sun disc. -->
+  <symbol id="fx-wingsun" viewBox="0 0 100 100" overflow="visible">
+    <g stroke="#7a4a08" stroke-width="2" stroke-linejoin="round">
+      <path d="M38 50 C26 40 12 38 2 40 C8 46 10 48 6 52 C14 54 16 56 12 60 C22 62 30 60 38 56 Z" fill="url(#fxg-gold)"/>
+      <path d="M62 50 C74 40 88 38 98 40 C92 46 90 48 94 52 C86 54 84 56 88 60 C78 62 70 60 62 56 Z" fill="url(#fxg-gold)"/>
+    </g>
+    <g stroke="#2a4aa8" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M10 46 C20 44 28 46 36 50 M14 55 C22 55 30 54 37 53 M90 46 C80 44 72 46 64 50 M86 55 C78 55 70 54 63 53"/></g>
+    <circle cx="50" cy="50" r="15" fill="#e5484d" stroke="#7a4a08" stroke-width="3"/><circle cx="50" cy="50" r="15" fill="url(#fxg-shade)"/>
+    <circle cx="50" cy="50" r="19" fill="none" stroke="url(#fxg-gold)" stroke-width="4"/>
+  </symbol>
+  <!-- Kitsune: a wisp of foxfire in the effect's colour. -->
+  <symbol id="fx-foxfire" viewBox="0 0 100 100" overflow="visible">
+    <path d="M50 96 C24 96 16 72 26 54 C34 40 30 26 22 12 C44 20 52 32 54 46 C58 36 64 30 74 26 C70 40 86 52 82 72 C78 88 66 96 50 96 Z" fill="currentColor" opacity=".45"/>
+    <path d="M50 92 C30 92 24 74 32 60 C38 50 38 40 34 28 C48 36 54 46 54 56 C58 50 62 46 68 44 C66 54 76 62 72 76 C70 86 62 92 50 92 Z" fill="currentColor"/>
+    <path d="M50 88 C38 88 36 76 42 68 C46 62 46 58 46 52 C54 58 58 64 56 70 C60 68 62 66 64 64 C64 74 62 88 50 88 Z" fill="#fff" opacity=".9"/>
+  </symbol>
+  <!-- Viking: a round wooden shield with an iron boss. -->
+  <symbol id="fx-shield" viewBox="0 0 100 100" overflow="visible">
+    <circle cx="50" cy="50" r="44" fill="url(#fxg-wood)" stroke="#5a3010" stroke-width="3"/>
+    <path d="M30 10 V90 M50 6 V94 M70 10 V90" stroke="#6a3a14" stroke-width="2" opacity=".6"/>
+    <path d="M50 6 V94 M6 50 H94" stroke="#2a5ab8" stroke-width="10" opacity=".9"/>
+    <circle cx="50" cy="50" r="44" fill="none" stroke="#b8c4d0" stroke-width="6"/><circle cx="50" cy="50" r="44" fill="none" stroke="#5a6470" stroke-width="1.5"/>
+    <circle cx="50" cy="50" r="13" fill="#cfd8e2" stroke="#4a5460" stroke-width="3"/><circle cx="46" cy="46" r="4" fill="#fff"/>
+    <g fill="#e0e6ee"><circle cx="50" cy="12" r="2.5"/><circle cx="88" cy="50" r="2.5"/><circle cx="50" cy="88" r="2.5"/><circle cx="12" cy="50" r="2.5"/></g>
+  </symbol>
+  <!-- An ice crystal. -->
+  <symbol id="fx-snow" viewBox="0 0 100 100" overflow="visible">
+    <g id="fx-snow-arm" stroke-linecap="round"><path d="M50 50 V8 M50 22 L40 12 M50 22 L60 12 M50 36 L38 28 M50 36 L62 28" stroke="#2a7ad8" stroke-width="9"/><path d="M50 50 V8 M50 22 L40 12 M50 22 L60 12 M50 36 L38 28 M50 36 L62 28" stroke="#e6f6ff" stroke-width="4.5"/></g>
+    <use href="#fx-snow-arm" transform="rotate(60 50 50)"/><use href="#fx-snow-arm" transform="rotate(120 50 50)"/><use href="#fx-snow-arm" transform="rotate(180 50 50)"/><use href="#fx-snow-arm" transform="rotate(240 50 50)"/><use href="#fx-snow-arm" transform="rotate(300 50 50)"/>
+    <circle cx="50" cy="50" r="7" fill="#fff" stroke="#2a7ad8" stroke-width="3"/>
+  </symbol>
+  <!-- Wild Leopards: a paw print with rosettes, in the effect's colour. -->
+  <symbol id="fx-paw" viewBox="0 0 100 100" overflow="visible">
+    <g fill="currentColor" stroke="#5a3a10" stroke-width="3"><path d="M50 50 C66 50 80 64 78 78 C76 90 62 88 50 86 C38 88 24 90 22 78 C20 64 34 50 50 50 Z"/>
+      <ellipse cx="18" cy="42" rx="10" ry="13" transform="rotate(-20 18 42)"/><ellipse cx="38" cy="22" rx="10" ry="14" transform="rotate(-6 38 22)"/><ellipse cx="62" cy="22" rx="10" ry="14" transform="rotate(6 62 22)"/><ellipse cx="82" cy="42" rx="10" ry="13" transform="rotate(20 82 42)"/></g>
+    <g fill="none" stroke="#3a2208" stroke-width="3.5" stroke-linecap="round"><path d="M38 66 a6 6 0 1 1 10 4"/><path d="M58 62 a6 6 0 1 1 6 9"/><path d="M48 78 a5 5 0 1 1 8 3"/></g>
+    <path d="M32 58 C38 54 44 53 48 53" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+  <!-- Thunderstorm: a storm cloud with lightning, and a bolt on its own. -->
+  <symbol id="fx-storm" viewBox="0 0 100 100" overflow="visible">
+    <path d="M52 56 L38 82 L50 82 L42 100 L66 72 L54 72 L62 56 Z" fill="#ffe04a" stroke="#c88a00" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M52 60 L44 76" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <g fill="url(#fxg-cloud)" stroke="#3a4462" stroke-width="2.5"><circle cx="28" cy="46" r="16"/><circle cx="72" cy="46" r="16"/><circle cx="48" cy="34" r="22"/><rect x="20" y="40" width="60" height="22" rx="11"/></g>
+    <path d="M32 30 A20 20 0 0 1 52 16" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+  <symbol id="fx-bolt" viewBox="0 0 100 100" overflow="visible">
+    <path d="M60 2 L22 54 L46 54 L32 98 L82 40 L56 40 L74 2 Z" fill="#ffe04a" stroke="#c88a00" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M58 12 L36 46" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <!-- Jade Dynasty: a carved jade disc and a red lucky knot. -->
+  <symbol id="fx-bi" viewBox="0 0 100 100" overflow="visible">
+    <path d="M50 6 A44 44 0 1 1 49.9 6 Z M50 34 A16 16 0 1 0 50.1 34 Z" fill="url(#fxg-jade)" fill-rule="evenodd" stroke="#0e4a2e" stroke-width="3"/>
+    <circle cx="50" cy="50" r="31" fill="none" stroke="#0e4a2e" stroke-width="2" opacity=".5"/>
+    <g fill="#bff5da" opacity=".7"><circle cx="50" cy="16" r="3"/><circle cx="74" cy="26" r="3"/><circle cx="84" cy="50" r="3"/><circle cx="74" cy="74" r="3"/><circle cx="50" cy="84" r="3"/><circle cx="26" cy="74" r="3"/><circle cx="16" cy="50" r="3"/><circle cx="26" cy="26" r="3"/></g>
+    <path d="M18 34 A36 36 0 0 1 40 12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+  <symbol id="fx-knot" viewBox="0 0 100 100" overflow="visible">
+    <path d="M50 4 V16" stroke="#d82030" stroke-width="4"/>
+    <g transform="rotate(45 50 36)" fill="#e8343f" stroke="#8a1018" stroke-width="2.5"><rect x="32" y="18" width="36" height="36" rx="6"/></g>
+    <g stroke="#ffb0b0" stroke-width="2" opacity=".7"><path d="M38 30 L62 42 M38 42 L62 30"/></g>
+    <circle cx="50" cy="36" r="6" fill="#ffd34d" stroke="#a06a08" stroke-width="2"/>
+    <path d="M50 62 V66" stroke="#d82030" stroke-width="4"/><rect x="44" y="64" width="12" height="6" rx="2" fill="#ffd34d" stroke="#a06a08" stroke-width="1.5"/>
+    <g stroke="#d82030" stroke-width="2.5" stroke-linecap="round"><path d="M45 70 V96 M50 70 V98 M55 70 V96 M47.5 70 V97 M52.5 70 V97"/></g>
+  </symbol>
+  <!-- Masquerade: a feather and a filigree mask. -->
+  <symbol id="fx-feather" viewBox="0 0 100 100" overflow="visible">
+    <path d="M50 98 C50 70 50 40 52 6" fill="none" stroke="#f2c24a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M51 10 C72 22 74 52 62 72 C58 78 54 82 50 84 C40 76 30 60 32 40 C34 24 42 14 51 10 Z" fill="currentColor" stroke="#1a0614" stroke-opacity=".5" stroke-width="2"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"><path d="M51 22 L64 18 M51 32 L68 30 M51 42 L69 42 M51 52 L67 55 M51 62 L64 66 M51 22 L38 20 M51 32 L35 31 M51 42 L33 44 M51 52 L35 56 M51 62 L39 66"/></g>
+    <ellipse cx="51" cy="34" rx="8" ry="10" fill="#f2c24a"/><ellipse cx="51" cy="35" rx="4.5" ry="6" fill="#1a3a8a"/><ellipse cx="50" cy="33" rx="1.6" ry="2.2" fill="#fff"/>
+  </symbol>
+  <symbol id="fx-mask" viewBox="0 0 100 100" overflow="visible">
+    <path d="M6 40 C20 30 40 34 50 44 C60 34 80 30 94 40 C94 58 84 70 70 70 C60 70 54 62 50 56 C46 62 40 70 30 70 C16 70 6 58 6 40 Z" fill="#7a1a40" stroke="#f2c24a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M20 48 C26 42 34 42 40 50 C34 56 26 56 20 48 Z M80 48 C74 42 66 42 60 50 C66 56 74 56 80 48 Z" fill="#1a0614" stroke="#f2c24a" stroke-width="2.5"/>
+    <g fill="none" stroke="#ffe08a" stroke-width="1.8" stroke-linecap="round"><path d="M14 58 C18 64 24 64 26 60 M86 58 C82 64 76 64 74 60 M44 40 C46 36 50 36 50 40 C50 36 54 36 56 40"/></g>
+    <path d="M84 34 C88 22 96 14 98 4 C90 10 84 20 82 34 Z" fill="#a888e8" stroke="#f2c24a" stroke-width="2"/>
+    <path d="M14 38 C22 34 30 34 36 38" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  </symbol>
+  <!-- Phoenix: layered fire, the same in ice, and a fire feather. -->
+  <symbol id="fx-flame" viewBox="0 0 100 100" overflow="visible">
+    <path d="M50 98 C22 98 12 74 22 52 C28 40 26 28 20 14 C40 22 46 34 48 46 C52 30 60 16 72 6 C70 26 88 42 84 68 C82 86 70 98 50 98 Z" fill="url(#fxg-fire)" stroke="#b8200a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M50 94 C32 94 26 78 32 64 C36 56 36 48 34 40 C44 46 50 54 50 64 C54 54 60 46 66 40 C66 54 76 64 72 78 C70 88 62 94 50 94 Z" fill="url(#fxg-fire2)"/>
+    <path d="M50 92 C42 92 40 84 43 78 C46 72 48 70 48 64 C54 70 58 76 56 84 C56 88 54 92 50 92 Z" fill="#fffbe0"/>
+  </symbol>
+  <symbol id="fx-iceflame" viewBox="0 0 100 100" overflow="visible">
+    <path d="M50 98 C22 98 12 74 22 52 C28 40 26 28 20 14 C40 22 46 34 48 46 C52 30 60 16 72 6 C70 26 88 42 84 68 C82 86 70 98 50 98 Z" fill="url(#fxg-ice)" stroke="#0e3a9a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M50 94 C32 94 26 78 32 64 C36 56 36 48 34 40 C44 46 50 54 50 64 C54 54 60 46 66 40 C66 54 76 64 72 78 C70 88 62 94 50 94 Z" fill="url(#fxg-ice2)"/>
+    <path d="M50 92 C42 92 40 84 43 78 C46 72 48 70 48 64 C54 70 58 76 56 84 C56 88 54 92 50 92 Z" fill="#ffffff"/>
+  </symbol>
+  <!-- Eclipse: the moon over the sun, ringed in light, and a crescent moon. -->
+  <symbol id="fx-eclipse" viewBox="0 0 100 100" overflow="visible">
+    <circle cx="50" cy="50" r="48" fill="url(#fxg-corona)"/>
+    <g stroke="#fff3b0" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M50 4 V16 M50 84 V96 M4 50 H16 M84 50 H96 M18 18 L26 26 M74 74 L82 82 M82 18 L74 26 M18 82 L26 74"/></g>
+    <circle cx="50" cy="50" r="28" fill="#fff6c8"/><circle cx="50" cy="50" r="26" fill="#0a0814"/>
+    <circle cx="44" cy="44" r="14" fill="#1e1a34" opacity=".8"/><circle cx="73" cy="34" r="5" fill="#fff"/><path d="M73 24 V44 M63 34 H83" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="fx-moon" viewBox="0 0 100 100" overflow="visible">
+    <path d="M62 6 A44 44 0 1 0 94 70 A36 36 0 1 1 62 6 Z" fill="currentColor" stroke="#2a2a46" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="34" cy="56" r="6" fill="#000" opacity=".12"/><circle cx="46" cy="78" r="4" fill="#000" opacity=".12"/><circle cx="28" cy="34" r="4" fill="#000" opacity=".1"/>
+    <path d="M30 18 A40 40 0 0 0 14 50" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+  <!-- Unicorn: a rainbow on two clouds, and a heart. -->
+  <symbol id="fx-rainbow" viewBox="0 0 100 100" overflow="visible">
+    <g fill="none" stroke-width="7"><path d="M10 72 A40 40 0 0 1 90 72" stroke="#ffb8cc"/><path d="M17 72 A33 33 0 0 1 83 72" stroke="#ffd8a0"/><path d="M24 72 A26 26 0 0 1 76 72" stroke="#fff080"/><path d="M31 72 A19 19 0 0 1 69 72" stroke="#9af0c8"/><path d="M38 72 A12 12 0 0 1 62 72" stroke="#c4b4ff"/></g>
+    <path d="M14 66 A36 36 0 0 1 40 36" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+    <g fill="#fff" stroke="#d8c4e8" stroke-width="2.5"><path d="M2 80 a8 8 0 0 1 8 -10 a10 10 0 0 1 18 2 a7 7 0 0 1 2 14 H8 a6 6 0 0 1 -6 -6 Z"/><path d="M70 80 a8 8 0 0 1 8 -10 a10 10 0 0 1 18 2 a7 7 0 0 1 2 14 H76 a6 6 0 0 1 -6 -6 Z"/></g>
+  </symbol>
+  <symbol id="fx-heart" viewBox="0 0 100 100" overflow="visible">
+    <path d="M50 90 C20 70 4 54 6 34 C8 16 30 8 50 28 C70 8 92 16 94 34 C96 54 80 70 50 90 Z" fill="currentColor" stroke="#8a4aa8" stroke-opacity=".5" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M22 30 C24 22 32 20 38 24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+  </symbol>
+  <!-- Magma: a glowing lava bubble with a cracked crust. -->
+  <symbol id="fx-lava" viewBox="0 0 100 100" overflow="visible">
+    <circle cx="50" cy="50" r="46" fill="#ff7a1a" opacity=".3"/>
+    <path d="M50 10 C74 10 90 28 88 52 C86 76 70 90 50 90 C28 90 12 76 12 52 C12 28 28 10 50 10 Z" fill="url(#fxg-lava)" stroke="#5a1004" stroke-width="3"/>
+    <g fill="#2e1410" opacity=".85"><path d="M22 60 C30 54 36 62 44 58 C40 70 28 72 22 60 Z"/><path d="M58 70 C64 64 74 66 78 60 C76 72 66 80 58 70 Z"/><path d="M60 28 C66 30 70 36 74 34 C70 26 64 22 60 28 Z"/></g>
+    <g fill="none" stroke="#fff3a0" stroke-width="2" stroke-linecap="round"><path d="M28 62 L36 60 M64 70 L72 66"/></g>
+    <path d="M26 34 A28 28 0 0 1 46 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  </symbol>
+  <!-- Prism: a glass prism splitting a beam into a rainbow. -->
+  <symbol id="fx-prism" viewBox="0 0 100 100" overflow="visible">
+    <path d="M0 58 L40 52" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <g stroke-width="5" stroke-linecap="round"><path d="M58 50 L100 34" stroke="#ff6a6a"/><path d="M58 52 L100 42" stroke="#ffb03a"/><path d="M58 54 L100 50" stroke="#fff080"/><path d="M58 56 L100 58" stroke="#6af07a"/><path d="M58 58 L100 66" stroke="#6af0ff"/><path d="M58 60 L100 74" stroke="#a06aff"/></g>
+    <path d="M50 14 L86 82 H14 Z" fill="url(#fxg-glass)" stroke="#5a6aa8" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M50 14 L50 82 M50 14 L32 82" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M44 30 L26 66" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+</svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <!-- Neutral light and shade, laid over each cat's own fur color so they look round in every skin. -->
@@ -4475,155 +4632,131 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   }
   /* ---------- placing effects ----------
      Every Legendary and Mythic look has its own little effect when a cat is placed (FX, by look id). Epic looks keep
-     the plain burst above. Pieces are made by add(shape, w, h, keyframes, ms, delay, vars): shape is a class from the
-     .fx styles, w and h are shares of the square's width, and numbers in vars are lengths as shares of it too (written
-     to the style in px). Strings in vars pass through as they are: angles, colours, scales. v is 0 for Sunny, 1 for Luna. */
+     the plain burst above. Each effect is a few painted pieces (the fx-* artwork in the page) that pop up over the
+     square, rise and fade out within half a second. add(art, size, o) adds one: art is the fx-* name (or "glow" for a
+     soft light), size its width as a share of the square, and in o the start x0, y0 and rise dx, dy are shares of the
+     square too; rot is degrees, c the colour for pieces drawn in currentColor, t and d the time and delay in ms. */
   function placeFx(el, s, v) {
     var make = FX[s.id];
     if (!make) return burst(el, s.burst, 7, .9);
     if (!el || calm()) return;
-    // Sizes are shares of the square, a bit over it so the effect reads on the small 8x8 squares too; Mythic ones run bigger.
-    var r = el.getBoundingClientRect(), S = r.width * (s.r === "mythic" ? 1.35 : 1.2), box = document.createElement("div"), end = 0;
+    // A little bigger than the square, so the pieces read on the small 8x8 squares too; Mythic ones run bigger.
+    var r = el.getBoundingClientRect(), S = r.width * (s.r === "mythic" ? 1.5 : 1.35), box = document.createElement("div"), end = 0;
+    var L = function (f) { return (f * S).toFixed(1) + "px"; };
     box.className = "fx";
     box.style.cssText = "left:" + (r.left + r.width / 2).toFixed(1) + "px;top:" + (r.top + r.height / 2).toFixed(1) + "px";
-    function add(shape, w, h, anim, t, d, vars) {
-      var i = document.createElement("i"), W = w * S, H = h * S;
-      var css = "width:" + W.toFixed(1) + "px;height:" + H.toFixed(1) + "px;margin:" + (-H / 2).toFixed(1) + "px 0 0 " + (shape === "beam" ? 0 : -W / 2).toFixed(1) + "px" +
-        ";--k:" + anim + ";--t:" + t + "ms;--d:" + Math.round(d || 0) + "ms";
-      for (var k in vars) css += ";--" + k + ":" + (typeof vars[k] === "number" ? (vars[k] * S).toFixed(1) + "px" : vars[k]);
-      i.className = shape; i.style.cssText = css; box.appendChild(i);
-      end = Math.max(end, t + (d || 0));
+    function add(art, size, o) {
+      var i = document.createElement("i"), t = o.t || 440, d = Math.round(o.d || 0), h = L(size / 2);
+      var css = "width:" + L(size) + ";height:" + L(size) + ";margin:-" + h + " 0 0 -" + h + ";--t:" + t + "ms;--d:" + d + "ms" +
+        ";--x0:" + L(o.x0 || 0) + ";--y0:" + L(o.y0 || 0) + ";--dx:" + L(o.dx || 0) + ";--dy:" + L(o.dy == null ? -.7 : o.dy) + ";--rot:" + Math.round(o.rot || 0) + "deg";
+      if (o.c) css += ";--c:" + o.c;
+      if (o.s2) css += ";--s2:" + o.s2;
+      if (art === "glow") { i.className = "glow"; css += ";--k:fxGlow"; }
+      else i.innerHTML = '<svg viewBox="0 0 100 100"><use href="#fx-' + art + '"/></svg>';
+      i.style.cssText = css; box.appendChild(i);
+      end = Math.max(end, t + d);
     }
-    make(add, v, s.burst.c);
+    make(add, v);
     document.body.appendChild(box);
-    setTimeout(box.remove.bind(box), end + 80);
+    setTimeout(box.remove.bind(box), end + 60);
   }
   function rnd(a, b) { return a + Math.random() * (b - a); }
-  // n pieces thrown out all round, about dist from the centre.
-  function spray(add, shape, n, size, dist, cs, t, d, more) {
+  // n pieces spread across the square, each rising a little outwards with a turn of up to spin degrees.
+  function fan(add, art, n, size, cs, spin, more) {
     for (var k = 0; k < n; k++) {
-      var a = Math.PI * 2 * k / n + rnd(0, .6), dd = dist * rnd(.75, 1.2), o = { c: cs[k % cs.length], dx: Math.cos(a) * dd, dy: Math.sin(a) * dd, rot: Math.round(rnd(-180, 180)) + "deg" };
+      var x = n > 1 ? -.38 + .76 * k / (n - 1) : 0, o = { c: cs && cs[k % cs.length], x0: x + rnd(-.06, .06), y0: rnd(-.12, .18), dx: x * .55, dy: rnd(-.6, -.85), rot: rnd(-spin, spin), d: (k % 3) * 20 };
       for (var m in more) o[m] = more[m];
-      add(shape, size, size, "fxFly", t, d + (k % 3) * 25, o);
+      add(art, size * rnd(.85, 1.1), o);
     }
   }
-  // Coins, drops or gems tossed up and falling back.
-  function toss(add, shape, n, size, cs, t, flip) {
-    for (var k = 0; k < n; k++)
-      add(shape, size, size, "fxArc", t, k * 25, { c: cs[k % cs.length], dx: rnd(-.75, .75), up: rnd(-1.15, -.65), dn: rnd(.3, .65), flip: flip ? Math.round(rnd(360, 720)) + "deg" : "0deg" });
+  // The headline piece: pops up just above the cat's head and floats off.
+  function crest(add, art, size, more) {
+    var o = { x0: 0, y0: -.32, dy: -.42, s2: "1", t: 470 };
+    for (var m in more) o[m] = more[m];
+    add(art, size, o);
   }
-  function rays(add, n, len, cs, t, d, spin) {
-    for (var k = 0; k < n; k++) add("beam", len, .07, "fxBeam", t, d, { c: cs[k % cs.length], a: (k * 360 / n + rnd(-6, 6)).toFixed(0) + "deg", spin: spin });
-  }
+  function glow(add, c) { add("glow", 1, { c: c, dy: -.15, t: 380 }); }
   var FX = {
-    // A golden crown drops onto the cat's head and throws off sparkles.
-    royal: function (add, v, c) {
-      add("ring", .8, .8, "fxGrow", 650, 0, { c: "#ffd84d", bw: .06, s2: "1.6" });
-      add("crown", .5, .34, "fxDrop", 850, 0, { y0: -.5 });
-      spray(add, "star", 7, .15, .55, ["#ffd84d", "#fff3c2", "#e5484d"], 650, 220, { y0: -.5 });
+    // A jewelled crown rises off the cat, with gold sparkles and rubies.
+    royal: function (add) {
+      glow(add, "#ffd84d"); crest(add, "crown", .56);
+      fan(add, "spark", 4, .2, ["#ffd84d", "#ffffff"], 40, { d: 40 }); fan(add, "gem", 2, .17, ["#e5484d"], 30);
     },
-    // A fountain of gold coins, flipping as they fall.
+    // Gold coins with a paw stamp fly up and fade.
     lucky: function (add) {
-      add("glow", 1, 1, "fxFlash", 450, 0, { c: "#ffe27a", s2: "1.6", rot: "0deg" });
-      toss(add, "coin", 9, .2, ["#ffd451"], 850, true);
+      glow(add, "#ffe27a"); fan(add, "coin", 5, .3, null, 35); fan(add, "spark", 2, .18, ["#fff3b0"], 30, { d: 60 });
     },
-    // A halo floats up over the cat, with rainbow stars all round.
-    celestial: function (add, v, c) {
-      add("glow", .9, .9, "fxFlash", 600, 0, { c: "#fff6d8", s2: "1.5", rot: "0deg" });
-      add("ring", .62, .2, "fxShow", 900, 60, { c: "#ffe08a", bw: .05, y0: -.52 });
-      spray(add, "star", 8, .15, .75, c, 700, 100);
+    // A golden halo floats up, with rainbow sparkles.
+    celestial: function (add) {
+      glow(add, "#fff3c0"); crest(add, "halo", .62);
+      fan(add, "spark", 5, .19, ["#ff8fd0", "#ffd08a", "#a8f59a", "#8ae2ff", "#c49bff"], 40, { d: 30 });
     },
-    // Two quick sword slashes, then cherry petals drift down.
-    samurai: function (add, v, c) {
-      add("bar", 1.5, .07, "fxSlash", 420, 0, { c: "#ffd6e0", a: "-32deg" });
-      add("bar", 1.5, .07, "fxSlash", 420, 110, { c: "#ffffff", a: "32deg" });
-      for (var k = 0; k < 8; k++) add("petal", .15, .15, "fxFall", 1000, 120 + k * 40, { c: k % 2 ? "#ffd6e0" : "#ff9ec0", y0: rnd(-.5, -.1), dx: rnd(-.8, .8), dy: rnd(.45, .9), rot: Math.round(rnd(-320, 320)) + "deg" });
+    // Cherry blossoms and petals swirl up.
+    samurai: function (add) {
+      fan(add, "blossom", 3, .34, null, 70); fan(add, "petal", 4, .2, null, 100, { d: 40 });
     },
-    // A puff of cannon smoke and a handful of gold doubloons.
+    // Cannon smoke puffs up with gold doubloons and a ruby.
     pirate: function (add) {
-      for (var k = 0; k < 4; k++) add("glow", .5, .5, "fxRise", 850, k * 40, { c: "#e6ebef", x0: rnd(-.2, .2), dx: rnd(-.45, .45), dy: rnd(-.55, -.8), s2: "1.8" });
-      toss(add, "coin", 6, .18, ["#ffd451"], 800, true);
+      add("puff", .44, { x0: -.15, y0: 0, dx: -.15, dy: -.5, s2: "1.25" }); add("puff", .38, { x0: .18, y0: .08, dx: .15, dy: -.55, s2: "1.25", d: 40 });
+      fan(add, "coin", 3, .26, null, 35, { d: 30 }); add("gem", .18, { c: "#e5484d", x0: .05, y0: -.1, dy: -.75, rot: 20 });
     },
-    // Rays of a golden sun disc, with lapis and turquoise sand rising.
-    pharaoh: function (add, v, c) {
-      add("glow", .8, .8, "fxFlash", 650, 0, { c: "#ffd34d", s2: "1.4", rot: "0deg" });
-      rays(add, 12, .85, ["#ffd34d", "#fff3b0"], 700, 0, "20deg");
-      for (var k = 0; k < 7; k++) add("dot", .07, .07, "fxRise", 850, 120 + k * 45, { c: k % 2 ? "#4a78e0" : "#3ad0c0", x0: rnd(-.42, .42), y0: rnd(0, .3), dx: rnd(-.15, .15), dy: rnd(-.6, -.85), s2: "1" });
+    // A winged sun disc rises, with lapis and turquoise stones.
+    pharaoh: function (add) {
+      glow(add, "#ffd34d"); crest(add, "wingsun", .72); fan(add, "gem", 3, .18, ["#2a5ab8", "#3ad0c0"], 30);
     },
-    // Blue foxfire wisps circle the cat and float away.
+    // Foxfire wisps flicker up, blue with a little orange.
     kitsune: function (add) {
-      add("ring", .8, .8, "fxGrow", 650, 0, { c: "#ff7a3a", bw: .05, s2: "1.5" });
-      for (var k = 0; k < 5; k++) add("glow", .3, .3, "fxOrbit", 1000, k * 30, { c: k % 2 ? "#bfe0ff" : "#6aa8ff", a: k * 72 + "deg", r: .48, dy: -.35 });
+      fan(add, "foxfire", 5, .32, ["#6aa8ff", "#bfe0ff", "#ff7a3a"], 20);
     },
-    // A shield bash: a shockwave and flying ice shards.
+    // A round shield lifts off in a flurry of ice crystals.
     viking: function (add) {
-      add("ring", .7, .7, "fxGrow", 600, 0, { c: "#2a5ab8", bw: .07, s2: "1.7" });
-      add("ring", .7, .7, "fxGrow", 650, 120, { c: "#6ac8ff", bw: .05, s2: "1.9" });
-      spray(add, "shard", 7, .2, .85, ["#bfe8ff", "#6ac8ff"], 600, 40);
+      add("shield", .46, { y0: -.08, dy: -.55, s2: "1", t: 470 }); fan(add, "snow", 4, .25, null, 90, { d: 30 });
     },
-    // Three claw scratches and a few flecks of gold.
-    leopard: function (add, v, c) {
-      for (var k = 0; k < 3; k++) add("bar", .95, .07, "fxSlash", 520, k * 60, { c: k === 1 ? "#ffd34d" : "#e8a43c", a: "-58deg", x0: (k - 1) * .17 });
-      spray(add, "dot", 6, .09, .65, c, 600, 160);
+    // Rosette paw prints in gold and snow, stepping up and away.
+    leopard: function (add) {
+      fan(add, "paw", 4, .27, ["#f2c25a", "#eeeef0"], 25); fan(add, "spark", 2, .16, ["#2ab87a"], 30, { d: 60 });
     },
-    // A lightning bolt strikes the cat with a flash.
+    // A little storm cloud rises with lightning bolts crackling up beside it.
     storm: function (add) {
-      add("glow", 1, 1, "fxFlash", 500, 60, { c: "#fff6b0", s2: "1.8", rot: "0deg" });
-      add("bolt", .5, 1, "fxStrike", 700, 0, { c: "#ffe04a", y0: -.3 });
-      spray(add, "star", 5, .14, .6, ["#6ac8ff", "#ffffff"], 550, 90);
+      glow(add, "#fff6b0"); crest(add, "storm", .58); fan(add, "bolt", 3, .23, null, 20, { d: 30 });
     },
-    // Ripples spread like a still pond, and gold flecks rise.
+    // Carved jade discs and a red lucky knot float up.
     jade: function (add) {
-      ["#2aa874", "#7ad8ac", "#f2c24a"].forEach(function (c, k) { add("ring", .7, .7, "fxGrow", 850, k * 130, { c: c, bw: .05, s2: "1.8", o: ".9" }); });
-      for (var k = 0; k < 5; k++) add("dot", .08, .08, "fxRise", 800, 100 + k * 60, { c: k === 2 ? "#d82030" : "#f2c24a", x0: rnd(-.35, .35), y0: .1, dx: rnd(-.15, .15), dy: -.6, s2: "1" });
+      fan(add, "bi", 3, .3, null, 30); add("knot", .34, { x0: 0, y0: -.05, dy: -.65, d: 30 }); fan(add, "spark", 2, .16, ["#f2c24a"], 30, { d: 60 });
     },
-    // Feathers drift down through gold glitter.
+    // A feathered mask lifts off among feathers and gold glints.
     masque: function (add) {
-      spray(add, "star", 7, .13, .7, ["#f2c24a", "#fff3c2"], 650, 0);
-      for (var k = 0; k < 4; k++) add("feather", .14, .38, "fxFall", 1100, 60 + k * 60, { c: k % 2 ? "#a888e8" : "#c02a50", y0: -.6, dx: rnd(-.65, .65), dy: rnd(.8, 1), rot: Math.round(rnd(-130, 130)) + "deg" });
+      crest(add, "mask", .52); fan(add, "feather", 3, .32, ["#a888e8", "#c02a50"], 30, { d: 20 }); fan(add, "spark", 2, .16, ["#f2c24a"], 30, { d: 60 });
     },
-    // Mythic: flames leap up (Sunny) or icy flames (Luna), with embers.
+    // Mythic: flames leap up, fire for Sunny and ice for Luna, with sparks.
     phoenix: function (add, v) {
-      var p = v === 1 ? ["#7fc4ff", "#3aa0ff", "#ffffff", "#bfe6ff"] : ["#ffd24a", "#ff7a1a", "#fff1a0", "#ff4a1a"];
-      add("ring", .9, .9, "fxGrow", 650, 0, { c: p[0], bw: .05, s2: "1.9" });
-      for (var k = 0; k < 7; k++) add("flame", .3, .52, "fxRise", 800, Math.abs(k - 3) * 45, { c: p[k % 2], x0: (k - 3) * .14, y0: -.15, dx: rnd(-.08, .08), dy: rnd(-.6, -.8) + Math.abs(k - 3) * .14, s2: "1.2" });
-      for (var j = 0; j < 10; j++) add("dot", .075, .075, "fxRise", 900, rnd(100, 300), { c: p[2 + j % 2], x0: rnd(-.5, .5), y0: rnd(-.1, .3), dx: rnd(-.35, .35), dy: rnd(-.8, -1.3), s2: "1" });
+      var ice = v === 1;
+      glow(add, ice ? "#7fc4ff" : "#ff8a1a");
+      for (var k = 0; k < 5; k++) add(ice ? "iceflame" : "flame", .36 - Math.abs(k - 2) * .05, { x0: (k - 2) * .17, y0: .1, dx: (k - 2) * .05, dy: -.8 + Math.abs(k - 2) * .1, rot: (k - 2) * 8, d: Math.abs(k - 2) * 20 });
+      fan(add, "spark", 4, .15, ice ? ["#bfe6ff", "#ffffff"] : ["#ffd24a", "#fff1a0"], 40, { d: 50 });
     },
-    // Mythic: a bright glint, then cut gems burst out and twinkle.
-    crystal: function (add, v, c) {
-      add("star", .9, .9, "fxFlash", 500, 0, { c: "#ffffff", s2: "1.6", rot: "90deg" });
-      add("ring", .8, .8, "fxGrow", 700, 60, { c: "#d9c8ff", bw: .045, s2: "1.8" });
-      spray(add, "shard", 10, .2, .95, ["#ffa6d2", "#8fb0ff", "#d9c8ff", "#ffffff"], 700, 60, { rot: "90deg" });
-      for (var k = 0; k < 4; k++) add("star", .15, .15, "fxFlash", 400, 250 + k * 70, { c: "#ffffff", x0: rnd(-.7, .7), y0: rnd(-.7, .7), s2: "1.2" });
+    // Mythic: cut gems burst up in pink, blue and lilac, with white glints.
+    crystal: function (add) {
+      glow(add, "#ffffff"); fan(add, "gem", 6, .24, ["#ffa6d2", "#8fb0ff", "#d9c8ff", "#ffffff"], 60); fan(add, "spark", 3, .2, ["#ffffff"], 40, { d: 50 });
     },
-    // Mythic: a moon slides across a blazing corona, then rays of light break out.
+    // Mythic: the eclipse rises, ringed in light, with crescent moons.
     eclipse: function (add, v) {
-      var p = v === 1 ? ["#cfd8ff", "#ffffff"] : ["#ffb02a", "#fff3a0"];
-      add("glow", 1.2, 1.2, "fxShow", 900, 0, { c: p[0] });
-      add("disc", .5, .5, "fxSlide", 650, 0, { c: "#07060f", c2: p[1], x0: -.75 });
-      rays(add, 12, .95, p, 650, 330, "30deg");
-      add("ring", .7, .7, "fxGrow", 600, 330, { c: p[1], bw: .05, s2: "1.8" });
+      glow(add, v === 1 ? "#cfd8ff" : "#ffb02a"); crest(add, "eclipse", .64);
+      fan(add, "moon", 2, .24, [v === 1 ? "#cfd8ff" : "#fff3b0"], 30, { d: 30 }); fan(add, "spark", 3, .16, ["#fff3a0", "#ffffff"], 40, { d: 50 });
     },
-    // Mythic: a rainbow rises over the cat, with pastel stars.
-    unicorn: function (add, v, c) {
-      ["#ffb8cc", "#fff080", "#9af0c8", "#d0bcff"].forEach(function (col, k) { add("arc", 1.35 - k * .16, 1.35 - k * .16, "fxShow", 950, k * 60, { c: col, bw: .07, y0: -.05 }); });
-      spray(add, "star", 10, .14, .9, c, 750, 150);
-      for (var k = 0; k < 3; k++) add("star", .18, .18, "fxFlash", 450, 300 + k * 110, { c: "#ffffff", x0: rnd(-.6, .6), y0: rnd(-.7, -.2), s2: "1.2" });
+    // Mythic: a rainbow on two clouds rises, with pastel hearts and sparkles.
+    unicorn: function (add) {
+      crest(add, "rainbow", .74); fan(add, "heart", 3, .2, ["#ffb8cc", "#d0bcff", "#9af0c8"], 30, { d: 30 });
+      fan(add, "spark", 3, .17, ["#fff080", "#ffffff", "#ffb8cc"], 40, { d: 50 });
     },
-    // Mythic: molten drops splash up and fall, under a hot glow.
+    // Mythic: molten lava bubbles rise and glow.
     magma: function (add) {
-      add("glow", 1.1, 1.1, "fxFlash", 550, 0, { c: "#ff6a00", s2: "1.5", rot: "0deg" });
-      add("ring", .8, .8, "fxGrow", 650, 0, { c: "#ffd24a", bw: .06, s2: "1.6" });
-      toss(add, "dot", 11, .11, ["#ff6a00", "#ffd24a", "#fff0a0"], 850);
-      for (var k = 0; k < 2; k++) add("glow", .45, .45, "fxRise", 900, 150 + k * 100, { c: "#c86aff", x0: k ? .25 : -.25, dx: k ? .15 : -.15, dy: -.75, s2: "1.6" });
+      glow(add, "#ff6a00"); fan(add, "lava", 5, .28, null, 30); fan(add, "spark", 3, .15, ["#ffd24a", "#c86aff"], 40, { d: 50 });
     },
-    // Mythic: rainbow beams fan out and turn, with a chrome glint.
-    prism: function (add, v, c) {
-      var bow = ["#ff6a6a", "#ffb03a", "#fff080", "#6af07a", "#6af0ff", "#6a8aff", "#d06aff"];
-      for (var k = 0; k < 7; k++) add("beam", 1.05, .11, "fxBeam", 800, k * 25, { c: bow[k], a: Math.round(k * 360 / 7) + "deg", spin: "70deg" });
-      add("star", .8, .8, "fxFlash", 500, 0, { c: "#ffffff", s2: "1.5", rot: "45deg" });
-      add("ring", .7, .7, "fxGrow", 650, 80, { c: "#6af0ff", bw: .045, s2: "1.9" });
-      spray(add, "star", 6, .13, .8, c, 650, 180);
+    // Mythic: a glass prism rises splitting light, with rainbow gems.
+    prism: function (add) {
+      glow(add, "#6af0ff"); crest(add, "prism", .56); fan(add, "gem", 4, .2, ["#ff6a6a", "#fff080", "#6af0ff", "#d06aff"], 50, { d: 30 });
+      fan(add, "spark", 2, .16, ["#ffffff"], 40, { d: 50 });
     }
   };
   /* ---------- sound and music ----------
