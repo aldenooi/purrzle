@@ -3396,7 +3396,7 @@ function set(i, v) {
 if (play.done || play.givens[i] !== -1 || play.board[i] === v) return;
 play.history.push([i, play.board[i]]);
 play.board[i] = v;
-Audio.sfx(v === -1 ? "clear" : "place");
+if (v === -1) Audio.sfx("clear"); else Audio.sfx("place", { id: save.skin, v: v });
 Haptic.go("tap");
 render(i); persist();
 if (v !== -1) lineSparkle(i);
@@ -4366,12 +4366,64 @@ src.buffer = buf; src.playbackRate.value = rate || 1; g.gain.value = vol;
 src.connect(g); g.connect(dryBus); src.start(t);
 return true;
 }
-function placeNote(t) {
+/* Legendary and Mythic looks give their cat its own placing sound instead of the bubble pop, to go with its
+placing effect (FX). Each is built from the same little synth parts as the rest of the sounds, and r shifts it
+to a random note of the same pentatonic scale, so a run of taps still sounds like a tune. Kept under half a second. */
+function whoosh(t, dur, vol, f0, f1, q) {
+var src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+src.buffer = noiseBuf; f.type = "bandpass"; f.Q.value = q || 1.5;
+f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * .3); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+src.connect(f); f.connect(g); g.connect(sfxBus); src.start(t); src.stop(t + dur + .02);
+}
+function horn(f, t, dur, vol) {
+var o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+o.type = "sawtooth"; o.frequency.value = f; lp.type = "lowpass"; lp.Q.value = 2;
+lp.frequency.setValueAtTime(f * 1.5, t); lp.frequency.linearRampToValueAtTime(f * 5, t + .06); lp.frequency.exponentialRampToValueAtTime(f * 1.5, t + dur);
+g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .03); g.gain.setValueAtTime(vol, t + dur * .6); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+o.connect(lp); lp.connect(g); g.connect(sfxBus); o.start(t); o.stop(t + dur + .05);
+}
+function bell(f, t, dur, vol) {
+note(sfxBus, f, t, dur, "sine", vol);
+note(sfxBus, f * 2.76, t, dur * .4, "sine", vol * .3);
+note(sfxBus, f * 5.4, t, dur * .2, "sine", vol * .12);
+}
+var PLACE_SOUNDS = {
+royal: function (t, r) { horn(392 * r, t, .14, .07); horn(523.3 * r, t + .1, .26, .08); pluck(sfxBus, 2093 * r, t + .12, .06, .4); },
+lucky: function (t, r) { noise(sfxBus, t, .05, .2, 6000, 2); pluck(sfxBus, 1318.5 * r, t, .2, .4); pluck(sfxBus, 1760 * r, t + .07, .2, .5); noise(sfxBus, t + .08, .18, .06, 9000, 3); },
+celestial: function (t, r) { [1, 1.25, 1.5, 2].forEach(function (m, k) { bell(784 * r * m, t + k * .045, .45, .07); }); note(sfxBus, 392 * r, t, .45, "triangle", .05); },
+samurai: function (t, r) { whoosh(t, .16, .2, 900, 6000, 1.2); pluck(sfxBus, 659.3 * r, t + .08, .22, .45); pluck(sfxBus, 880 * r, t + .13, .1, .35); },
+pirate: function (t, r) { noise(sfxBus, t, .32, .35, 160, .7); note(sfxBus, 110, t, .3, "sine", .25, 55); pluck(sfxBus, 1568 * r, t + .1, .12, .4); },
+pharaoh: function (t, r) { noise(sfxBus, t, .12, .1, 5000, 1); pluck(sfxBus, 659.3 * r, t, .18, .3); pluck(sfxBus, 698.5 * r, t + .08, .16, .3); pluck(sfxBus, 880 * r, t + .16, .14, .4); },
+kitsune: function (t, r) { whoosh(t, .3, .1, 400, 2400, 2); note(sfxBus, 880 * r, t, .4, "sine", .1, 1320 * r); bell(1760 * r, t + .1, .3, .05); },
+viking: function (t, r) { horn(196 * r, t, .32, .1); horn(294 * r, t, .32, .05); [2637, 3136].forEach(function (f, k) { pluck(sfxBus, f * r, t + .12 + k * .06, .05, .3); }); },
+leopard: function (t, r) { noise(sfxBus, t, .05, .25, 700, 2); meow(t + .02, 330 * r, .22, .3, "grumpy"); },
+storm: function (t, r) { noise(sfxBus, t, .06, .3, 3200, 1); noise(sfxBus, t + .04, .4, .3, 140, .6); pluck(sfxBus, 1174.7 * r, t, .08, .3); },
+jade: function (t, r) { bell(1046.5 * r, t, .45, .1); note(sfxBus, 261.6 * r, t, .45, "sine", .08, 255 * r); pluck(sfxBus, 1568 * r, t + .09, .1, .35); },
+masque: function (t, r) { [784, 987.8, 1174.7].forEach(function (f, k) { note(sfxBus, f * r, t + k * .05, .22, "triangle", .1); note(sfxBus, f * r * 2, t + k * .05, .1, "square", .015); }); },
+phoenix: function (t, r, v) {
+if (v === 1) { whoosh(t, .25, .14, 3000, 9000, 2); [2093, 2637, 3136].forEach(function (f, k) { bell(f * r, t + k * .05, .3, .05); }); return; }
+whoosh(t, .35, .25, 300, 2500, .9); note(sfxBus, 523.3 * r, t + .03, .35, "triangle", .12, 1046.5 * r);
+},
+crystal: function (t, r) { bell(2093 * r, t, .4, .09); bell(2637 * r, t + .06, .35, .07); bell(3520 * r, t + .12, .3, .05); },
+eclipse: function (t, r) { note(sfxBus, 220 * r, t, .45, "sine", .22, 110 * r); whoosh(t, .3, .06, 2000, 400, 2); bell(1568 * r, t + .14, .32, .07); },
+unicorn: function (t, r) { [1, 1.125, 1.25, 1.5, 1.6875, 2].forEach(function (m, k) { pluck(sfxBus, 784 * r * m, t + k * .035, .1, .45); }); },
+magma: function (t, r) { note(sfxBus, 180 * r, t, .14, "sine", .3, 520 * r); note(sfxBus, 240 * r, t + .1, .12, "sine", .2, 640 * r); noise(sfxBus, t, .35, .15, 120, .7); },
+prism: function (t, r) { note(sfxBus, 800 * r, t, .2, "triangle", .08, 2400 * r); [1568, 1975.5, 2349.3].forEach(function (f, k) { bell(f * r, t + .08 + k * .04, .3, .05); }); }
+};
+var PLACE_LOUD = { royal: 1.9, lucky: 1, celestial: 1.8, samurai: 1.2, pirate: 1.2, pharaoh: 1.1, kitsune: 2.6, viking: 1.5, leopard: 2.9, storm: 3.4,
+jade: 1.7, masque: 2.6, phoenix: 2.8, crystal: 2.3, eclipse: 1.3, unicorn: 1.1, magma: 1.4, prism: 3.1 };
+function placeNote(t, skin) {
 var rate = Math.pow(2, PENTATONIC[Math.floor(Math.random() * PENTATONIC.length)] / 12);
+if (skin && PLACE_SOUNDS[skin.id]) {
+var bus = sfxBus, g = ctx.createGain(); g.gain.value = PLACE_LOUD[skin.id] || 1; g.connect(bus); sfxBus = g;
+try { PLACE_SOUNDS[skin.id](t, rate, skin.v); } finally { sfxBus = bus; }
+return;
+}
 if (!clip("place", t, rate, .6)) pluck(sfxBus, 1046.5 * rate, t, .3, .5);
 }
 var SFX = {
-place: function (t) { placeNote(t); },
+place: function (t, skin) { placeNote(t, skin); },
 pop: function (t) { if (!clip("pop", t, 1, .5)) noise(sfxBus, t, .04, .3, 2400, 1.5); },
 clear: function (t) { noise(sfxBus, t, .06, .25, 900, 2); },
 tap: function (t) { noise(sfxBus, t, .04, .3, 2400, 1.5); },
