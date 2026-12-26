@@ -245,3 +245,15 @@ test("Restart asks first, then empties the board and resets the clock", async t 
   // Saved too (saves wait 400ms), so a reload doesn't bring the old board back.
   await page.waitForFunction(() => { const p = JSON.parse(localStorage.getItem("tango:v2")).play; return p.elapsed === 0 && !p.history.length; }, null, { timeout: 3000 });
 });
+
+test("placing a Legendary or Mythic cat plays its own effect, then tidies up", async t => {
+  for (const skin of ["storm", "phoenix"]) {
+    const page = await open(t, Object.assign({}, PLAYER, { owned: ["cozy", skin], skin }), { reducedMotion: "no-preference" });
+    await page.click("#h-play");
+    const empty = await page.evaluate(() => [...document.querySelectorAll("#board .cell")].findIndex(c => /empty/.test(c.getAttribute("aria-label"))));
+    await page.click("#c" + empty);
+    assert.ok(await page.locator(".fx i").count() >= 6, skin + ": effect pieces on screen");
+    assert.equal(await page.locator(".bp").count(), 0, skin + ": no plain burst");
+    await page.waitForFunction(() => !document.querySelector(".fx"), null, { timeout: 2500 });
+  }
+});

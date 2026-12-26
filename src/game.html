@@ -1264,6 +1264,64 @@ html.on-home .top3 { padding-top: min(12px, 1.4svh); }
   animation: bp .7s cubic-bezier(.2, .7, .3, 1) forwards; }
 .bp-star, .bp-spark { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 0; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
 .bp-coin { width: 12px; height: 12px; margin: -6px 0 0 -6px; background: radial-gradient(circle at 35% 30%, #fff6c2, #ffd451 45%, #c98a12); box-shadow: inset 0 0 0 1px #a8700f; }
+/* Placing a Legendary or Mythic cat plays that look's own effect (FX in the script). .fx is a point at the square's
+   centre; its pieces are sized from the square and move only with transform and opacity, so the phone's graphics chip
+   runs them without repainting the board. Every piece plays once and is removed within a second. */
+.fx { position: fixed; z-index: 42; width: 0; height: 0; pointer-events: none; }
+.fx i { position: absolute; left: 0; top: 0; display: block; pointer-events: none; opacity: 0; background: var(--c);
+  animation: var(--k) var(--t) var(--d, 0ms) var(--e, cubic-bezier(.2, .7, .3, 1)) forwards; }
+.fx .dot { border-radius: 50%; }
+.fx .glow { background: radial-gradient(circle, var(--c) 0 22%, color-mix(in srgb, var(--c) 45%, transparent) 42%, transparent 70%); }
+.fx .star { clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+.fx .ring { background: none; border: var(--bw, 3px) solid var(--c); border-radius: 50%; box-sizing: border-box; }
+.fx .coin { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6c2, #ffd451 45%, #c98a12); box-shadow: inset 0 0 0 1.5px #a8700f; }
+.fx .crown { background: linear-gradient(#fff3b0, #ffd84d 40%, #e0a020); clip-path: polygon(0 100%, 0 25%, 22% 60%, 35% 8%, 50% 50%, 65% 8%, 78% 60%, 100% 25%, 100% 100%); }
+.fx .bolt { background: linear-gradient(90deg, #fff7c0, var(--c)); clip-path: polygon(58% 0, 18% 56%, 46% 56%, 32% 100%, 84% 38%, 54% 38%, 72% 0); }
+.fx .flame { border-radius: 50% 50% 46% 46% / 72% 72% 28% 28%; background: radial-gradient(ellipse 50% 60% at 50% 68%, #fffbe0 0 18%, var(--c) 48%, transparent 100%); }
+.fx .petal { border-radius: 80% 0 80% 0; }
+.fx .shard { background: linear-gradient(135deg, #fff 0 18%, var(--c) 45%, color-mix(in srgb, var(--c) 60%, #000) 100%); clip-path: polygon(50% 0, 100% 45%, 50% 100%, 0 45%); }
+.fx .feather { border-radius: 50% 50% 50% 50% / 85% 85% 15% 15%; background: linear-gradient(90deg, var(--c) 0 46%, #fff8 46% 54%, var(--c) 54%); }
+.fx .bar { border-radius: 99px; background: linear-gradient(90deg, transparent, var(--c) 30%, #fff 50%, var(--c) 70%, transparent); }
+.fx .beam { transform-origin: 0 50%; background: linear-gradient(90deg, transparent 15%, var(--c) 45%, transparent); }
+.fx .disc { border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c2, #fff) 60%, transparent); }
+.fx .arc { background: none; border: var(--bw) solid var(--c); border-bottom-color: transparent; border-left-color: transparent; border-radius: 50%; box-sizing: border-box; rotate: -45deg; }
+/* Out from the centre (or from --x0, --y0) to --dx, --dy, spinning by --rot. */
+@keyframes fxFly { 0% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(.3); opacity: 1; } 70% { opacity: 1; }
+  100% { transform: translate(calc(var(--x0, 0px) + var(--dx)), calc(var(--y0, 0px) + var(--dy))) scale(1) rotate(var(--rot, 120deg)); opacity: 0; } }
+/* Thrown up and falling back: up to --up, landing at --dx, --dn. --flip turns coins over. */
+@keyframes fxArc { 0% { transform: translate(0, 0) scale(.5); opacity: 1; } 40% { transform: translate(calc(var(--dx) * .55), var(--up)) scale(1) rotateY(calc(var(--flip, 0deg) * .5)); }
+  80% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dn)) scale(.9) rotateY(var(--flip, 0deg)); opacity: 0; } }
+/* A ring or glow growing from small to --s2 and fading. */
+@keyframes fxGrow { 0% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(.2); opacity: var(--o, 1); } 100% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(var(--s2, 1.6)); opacity: 0; } }
+/* Rising and drifting sideways, like embers, sand or smoke. */
+@keyframes fxRise { 0% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(.4); opacity: 0; } 20% { opacity: 1; }
+  100% { transform: translate(calc(var(--x0, 0px) + var(--dx)), calc(var(--y0, 0px) + var(--dy))) scale(var(--s2, .6)) rotate(var(--rot, 0deg)); opacity: 0; } }
+/* Drifting down with a sway, like petals and feathers. */
+@keyframes fxFall { 0% { transform: translate(0, var(--y0, 0)) rotate(0) scale(.4); opacity: 0; } 15% { opacity: 1; transform: translate(calc(var(--dx) * .3), var(--y0, 0)) rotate(calc(var(--rot) * .2)) scale(1); }
+  50% { transform: translate(calc(var(--dx) * .8), calc(var(--y0, 0px) + var(--dy) * .45)) rotate(calc(var(--rot) * -.3)); } 80% { opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--y0, 0px) + var(--dy))) rotate(var(--rot)); opacity: 0; } }
+/* Dropping in from above to --y0, a little squash, then fading: the crown, the lightning. */
+@keyframes fxDrop { 0% { transform: translate(var(--x0, 0), calc(var(--y0, 0px) - 40px)) scale(1.3); opacity: 0; } 25% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(1); opacity: 1; }
+  35% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(1.12, .88); } 48% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(1); } 75% { opacity: 1; }
+  100% { transform: translate(var(--x0, 0), calc(var(--y0, 0px) - 6px)) scale(1); opacity: 0; } }
+@keyframes fxStrike { 0% { transform: translate(var(--x0, 0), calc(var(--y0, 0px) - 30px)) scaleY(.3); opacity: 0; } 12% { transform: translate(var(--x0, 0), var(--y0, 0)) scaleY(1); opacity: 1; }
+  22% { opacity: .25; } 32% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--x0, 0), var(--y0, 0)); opacity: 0; } }
+/* A quick bright pop at a point. */
+@keyframes fxFlash { 0% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(.3) rotate(0); opacity: 0; } 25% { opacity: 1; }
+  100% { transform: translate(var(--x0, 0), var(--y0, 0)) scale(var(--s2, 1.4)) rotate(var(--rot, 45deg)); opacity: 0; } }
+/* A slash or scratch drawn across at angle --a. */
+@keyframes fxSlash { 0% { transform: translate(var(--x0, 0), var(--y0, 0)) rotate(var(--a)) scaleX(0); opacity: 1; } 35% { transform: translate(var(--x0, 0), var(--y0, 0)) rotate(var(--a)) scaleX(1); opacity: 1; }
+  100% { transform: translate(var(--x0, 0), var(--y0, 0)) rotate(var(--a)) scaleX(1) scaleY(.3); opacity: 0; } }
+/* A ray from the centre at angle --a, turning by --spin. */
+@keyframes fxBeam { 0% { transform: rotate(var(--a)) scaleX(.2); opacity: 0; } 30% { opacity: 1; } 100% { transform: rotate(calc(var(--a) + var(--spin, 0deg))) scaleX(1); opacity: 0; } }
+/* Circling the cat at radius --r from angle --a, drifting up and out. */
+@keyframes fxOrbit { 0% { transform: rotate(var(--a)) translateX(var(--r)) scale(.3); opacity: 0; } 25% { opacity: 1; transform: rotate(calc(var(--a) + 60deg)) translateX(var(--r)) scale(1); }
+  100% { transform: translateY(var(--dy)) rotate(calc(var(--a) + 260deg)) translateX(calc(var(--r) * 1.35)) scale(.4); opacity: 0; } }
+/* Sliding in from --x0 to the centre and fading: the moon crossing the sun. */
+@keyframes fxSlide { 0% { transform: translate(var(--x0), var(--y0, 0)); opacity: 0; } 20% { opacity: 1; } 55% { transform: translate(0, var(--y0, 0)); } 80% { opacity: 1; } 100% { transform: translate(0, var(--y0, 0)) scale(1.05); opacity: 0; } }
+/* Fading in where it stands, holding, rising off. */
+@keyframes fxShow { 0% { transform: translate(0, var(--y0, 0)) scale(.6); opacity: 0; } 25% { transform: translate(0, var(--y0, 0)) scale(1); opacity: 1; } 70% { opacity: 1; }
+  100% { transform: translate(0, calc(var(--y0, 0px) - 8px)) scale(1.04); opacity: 0; } }
 /* Sparks drawn into the Mystery Box while it shakes. */
 .bp-in { animation: bpIn .6s ease-in forwards; }
 @keyframes bpIn { 0% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(0, 0) scale(.2); opacity: 0; } }
@@ -2842,7 +2900,8 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
   var T = TangoCore, N = 6;
   var PUZZLE_V = 3; // bump when level generation changes so saved boards restart
   // Every cat look. r is its rarity: Mystery Boxes hand them out at the odds in BOX below.
-  // Rare and up wear fur patterns, Epic adds moving effects and a burst on every tap, Legendary adds shining fur and a glow.
+  // Rare and up wear fur patterns, Epic adds moving effects and a burst on every tap, Legendary adds shining fur, a glow
+  // and its own effect when a cat is placed (FX).
   var SKINS = [
     { id: "cozy", name: "Cozy", tag: "Classic kitties", r: "starter", v: { muted: "#746d68", bg: "#f6f5f3", surface: "#ffffff", cell: "#ffffff", ink: "#3f3a36", accent: "#f5a35b", "on-accent": "#ffffff", line: "#e9e6e2", sun: "#e38b3e", "sun-core": "#ffc583", moon: "#a9c3d4", "eye2-base": "#34495a", alt: "#6fb6dc" } },
     { id: "sakura", name: "Sakura", tag: "Cherry blossoms", r: "common", v: { "eye2-base": "initial", muted: "#8c5871", bg: "#ffe3ee", surface: "#fffafc", cell: "#ffeef4", ink: "#57243b", accent: "#e3528f", "on-accent": "#ffffff", line: "#f4c2d4", sun: "#e0703a", "sun-core": "#ffb48a", moon: "#8c5aa5" } },
@@ -3592,7 +3651,7 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       if (el._label !== label) { el._label = label; el.setAttribute("aria-label", label); }
       el.classList.toggle("pop", i === changed);
     });
-    if (changed != null && !reveal && play.board[changed] !== -1) burst(cells[changed], skinOf(save.skin).burst, 7, .9);
+    if (changed != null && !reveal && play.board[changed] !== -1) placeFx(cells[changed], skinOf(save.skin), play.board[changed]);
     marks.forEach(function (m, j) { m.classList.toggle("bad", shown.edges.has(j)); });
     drawErrLines(res);
     var bands = drawBands();
@@ -4414,6 +4473,159 @@ html.on-game .board-wrap:has(.board.solved) { box-shadow: 0 0 0 3px var(--star),
       setTimeout(i.remove.bind(i), 760);
     }
   }
+  /* ---------- placing effects ----------
+     Every Legendary and Mythic look has its own little effect when a cat is placed (FX, by look id). Epic looks keep
+     the plain burst above. Pieces are made by add(shape, w, h, keyframes, ms, delay, vars): shape is a class from the
+     .fx styles, w and h are shares of the square's width, and numbers in vars are lengths as shares of it too (written
+     to the style in px). Strings in vars pass through as they are: angles, colours, scales. v is 0 for Sunny, 1 for Luna. */
+  function placeFx(el, s, v) {
+    var make = FX[s.id];
+    if (!make) return burst(el, s.burst, 7, .9);
+    if (!el || calm()) return;
+    // Sizes are shares of the square, a bit over it so the effect reads on the small 8x8 squares too; Mythic ones run bigger.
+    var r = el.getBoundingClientRect(), S = r.width * (s.r === "mythic" ? 1.35 : 1.2), box = document.createElement("div"), end = 0;
+    box.className = "fx";
+    box.style.cssText = "left:" + (r.left + r.width / 2).toFixed(1) + "px;top:" + (r.top + r.height / 2).toFixed(1) + "px";
+    function add(shape, w, h, anim, t, d, vars) {
+      var i = document.createElement("i"), W = w * S, H = h * S;
+      var css = "width:" + W.toFixed(1) + "px;height:" + H.toFixed(1) + "px;margin:" + (-H / 2).toFixed(1) + "px 0 0 " + (shape === "beam" ? 0 : -W / 2).toFixed(1) + "px" +
+        ";--k:" + anim + ";--t:" + t + "ms;--d:" + Math.round(d || 0) + "ms";
+      for (var k in vars) css += ";--" + k + ":" + (typeof vars[k] === "number" ? (vars[k] * S).toFixed(1) + "px" : vars[k]);
+      i.className = shape; i.style.cssText = css; box.appendChild(i);
+      end = Math.max(end, t + (d || 0));
+    }
+    make(add, v, s.burst.c);
+    document.body.appendChild(box);
+    setTimeout(box.remove.bind(box), end + 80);
+  }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  // n pieces thrown out all round, about dist from the centre.
+  function spray(add, shape, n, size, dist, cs, t, d, more) {
+    for (var k = 0; k < n; k++) {
+      var a = Math.PI * 2 * k / n + rnd(0, .6), dd = dist * rnd(.75, 1.2), o = { c: cs[k % cs.length], dx: Math.cos(a) * dd, dy: Math.sin(a) * dd, rot: Math.round(rnd(-180, 180)) + "deg" };
+      for (var m in more) o[m] = more[m];
+      add(shape, size, size, "fxFly", t, d + (k % 3) * 25, o);
+    }
+  }
+  // Coins, drops or gems tossed up and falling back.
+  function toss(add, shape, n, size, cs, t, flip) {
+    for (var k = 0; k < n; k++)
+      add(shape, size, size, "fxArc", t, k * 25, { c: cs[k % cs.length], dx: rnd(-.75, .75), up: rnd(-1.15, -.65), dn: rnd(.3, .65), flip: flip ? Math.round(rnd(360, 720)) + "deg" : "0deg" });
+  }
+  function rays(add, n, len, cs, t, d, spin) {
+    for (var k = 0; k < n; k++) add("beam", len, .07, "fxBeam", t, d, { c: cs[k % cs.length], a: (k * 360 / n + rnd(-6, 6)).toFixed(0) + "deg", spin: spin });
+  }
+  var FX = {
+    // A golden crown drops onto the cat's head and throws off sparkles.
+    royal: function (add, v, c) {
+      add("ring", .8, .8, "fxGrow", 650, 0, { c: "#ffd84d", bw: .06, s2: "1.6" });
+      add("crown", .5, .34, "fxDrop", 850, 0, { y0: -.5 });
+      spray(add, "star", 7, .15, .55, ["#ffd84d", "#fff3c2", "#e5484d"], 650, 220, { y0: -.5 });
+    },
+    // A fountain of gold coins, flipping as they fall.
+    lucky: function (add) {
+      add("glow", 1, 1, "fxFlash", 450, 0, { c: "#ffe27a", s2: "1.6", rot: "0deg" });
+      toss(add, "coin", 9, .2, ["#ffd451"], 850, true);
+    },
+    // A halo floats up over the cat, with rainbow stars all round.
+    celestial: function (add, v, c) {
+      add("glow", .9, .9, "fxFlash", 600, 0, { c: "#fff6d8", s2: "1.5", rot: "0deg" });
+      add("ring", .62, .2, "fxShow", 900, 60, { c: "#ffe08a", bw: .05, y0: -.52 });
+      spray(add, "star", 8, .15, .75, c, 700, 100);
+    },
+    // Two quick sword slashes, then cherry petals drift down.
+    samurai: function (add, v, c) {
+      add("bar", 1.5, .07, "fxSlash", 420, 0, { c: "#ffd6e0", a: "-32deg" });
+      add("bar", 1.5, .07, "fxSlash", 420, 110, { c: "#ffffff", a: "32deg" });
+      for (var k = 0; k < 8; k++) add("petal", .15, .15, "fxFall", 1000, 120 + k * 40, { c: k % 2 ? "#ffd6e0" : "#ff9ec0", y0: rnd(-.5, -.1), dx: rnd(-.8, .8), dy: rnd(.45, .9), rot: Math.round(rnd(-320, 320)) + "deg" });
+    },
+    // A puff of cannon smoke and a handful of gold doubloons.
+    pirate: function (add) {
+      for (var k = 0; k < 4; k++) add("glow", .5, .5, "fxRise", 850, k * 40, { c: "#e6ebef", x0: rnd(-.2, .2), dx: rnd(-.45, .45), dy: rnd(-.55, -.8), s2: "1.8" });
+      toss(add, "coin", 6, .18, ["#ffd451"], 800, true);
+    },
+    // Rays of a golden sun disc, with lapis and turquoise sand rising.
+    pharaoh: function (add, v, c) {
+      add("glow", .8, .8, "fxFlash", 650, 0, { c: "#ffd34d", s2: "1.4", rot: "0deg" });
+      rays(add, 12, .85, ["#ffd34d", "#fff3b0"], 700, 0, "20deg");
+      for (var k = 0; k < 7; k++) add("dot", .07, .07, "fxRise", 850, 120 + k * 45, { c: k % 2 ? "#4a78e0" : "#3ad0c0", x0: rnd(-.42, .42), y0: rnd(0, .3), dx: rnd(-.15, .15), dy: rnd(-.6, -.85), s2: "1" });
+    },
+    // Blue foxfire wisps circle the cat and float away.
+    kitsune: function (add) {
+      add("ring", .8, .8, "fxGrow", 650, 0, { c: "#ff7a3a", bw: .05, s2: "1.5" });
+      for (var k = 0; k < 5; k++) add("glow", .3, .3, "fxOrbit", 1000, k * 30, { c: k % 2 ? "#bfe0ff" : "#6aa8ff", a: k * 72 + "deg", r: .48, dy: -.35 });
+    },
+    // A shield bash: a shockwave and flying ice shards.
+    viking: function (add) {
+      add("ring", .7, .7, "fxGrow", 600, 0, { c: "#2a5ab8", bw: .07, s2: "1.7" });
+      add("ring", .7, .7, "fxGrow", 650, 120, { c: "#6ac8ff", bw: .05, s2: "1.9" });
+      spray(add, "shard", 7, .2, .85, ["#bfe8ff", "#6ac8ff"], 600, 40);
+    },
+    // Three claw scratches and a few flecks of gold.
+    leopard: function (add, v, c) {
+      for (var k = 0; k < 3; k++) add("bar", .95, .07, "fxSlash", 520, k * 60, { c: k === 1 ? "#ffd34d" : "#e8a43c", a: "-58deg", x0: (k - 1) * .17 });
+      spray(add, "dot", 6, .09, .65, c, 600, 160);
+    },
+    // A lightning bolt strikes the cat with a flash.
+    storm: function (add) {
+      add("glow", 1, 1, "fxFlash", 500, 60, { c: "#fff6b0", s2: "1.8", rot: "0deg" });
+      add("bolt", .5, 1, "fxStrike", 700, 0, { c: "#ffe04a", y0: -.3 });
+      spray(add, "star", 5, .14, .6, ["#6ac8ff", "#ffffff"], 550, 90);
+    },
+    // Ripples spread like a still pond, and gold flecks rise.
+    jade: function (add) {
+      ["#2aa874", "#7ad8ac", "#f2c24a"].forEach(function (c, k) { add("ring", .7, .7, "fxGrow", 850, k * 130, { c: c, bw: .05, s2: "1.8", o: ".9" }); });
+      for (var k = 0; k < 5; k++) add("dot", .08, .08, "fxRise", 800, 100 + k * 60, { c: k === 2 ? "#d82030" : "#f2c24a", x0: rnd(-.35, .35), y0: .1, dx: rnd(-.15, .15), dy: -.6, s2: "1" });
+    },
+    // Feathers drift down through gold glitter.
+    masque: function (add) {
+      spray(add, "star", 7, .13, .7, ["#f2c24a", "#fff3c2"], 650, 0);
+      for (var k = 0; k < 4; k++) add("feather", .14, .38, "fxFall", 1100, 60 + k * 60, { c: k % 2 ? "#a888e8" : "#c02a50", y0: -.6, dx: rnd(-.65, .65), dy: rnd(.8, 1), rot: Math.round(rnd(-130, 130)) + "deg" });
+    },
+    // Mythic: flames leap up (Sunny) or icy flames (Luna), with embers.
+    phoenix: function (add, v) {
+      var p = v === 1 ? ["#7fc4ff", "#3aa0ff", "#ffffff", "#bfe6ff"] : ["#ffd24a", "#ff7a1a", "#fff1a0", "#ff4a1a"];
+      add("ring", .9, .9, "fxGrow", 650, 0, { c: p[0], bw: .05, s2: "1.9" });
+      for (var k = 0; k < 7; k++) add("flame", .3, .52, "fxRise", 800, Math.abs(k - 3) * 45, { c: p[k % 2], x0: (k - 3) * .14, y0: -.15, dx: rnd(-.08, .08), dy: rnd(-.6, -.8) + Math.abs(k - 3) * .14, s2: "1.2" });
+      for (var j = 0; j < 10; j++) add("dot", .075, .075, "fxRise", 900, rnd(100, 300), { c: p[2 + j % 2], x0: rnd(-.5, .5), y0: rnd(-.1, .3), dx: rnd(-.35, .35), dy: rnd(-.8, -1.3), s2: "1" });
+    },
+    // Mythic: a bright glint, then cut gems burst out and twinkle.
+    crystal: function (add, v, c) {
+      add("star", .9, .9, "fxFlash", 500, 0, { c: "#ffffff", s2: "1.6", rot: "90deg" });
+      add("ring", .8, .8, "fxGrow", 700, 60, { c: "#d9c8ff", bw: .045, s2: "1.8" });
+      spray(add, "shard", 10, .2, .95, ["#ffa6d2", "#8fb0ff", "#d9c8ff", "#ffffff"], 700, 60, { rot: "90deg" });
+      for (var k = 0; k < 4; k++) add("star", .15, .15, "fxFlash", 400, 250 + k * 70, { c: "#ffffff", x0: rnd(-.7, .7), y0: rnd(-.7, .7), s2: "1.2" });
+    },
+    // Mythic: a moon slides across a blazing corona, then rays of light break out.
+    eclipse: function (add, v) {
+      var p = v === 1 ? ["#cfd8ff", "#ffffff"] : ["#ffb02a", "#fff3a0"];
+      add("glow", 1.2, 1.2, "fxShow", 900, 0, { c: p[0] });
+      add("disc", .5, .5, "fxSlide", 650, 0, { c: "#07060f", c2: p[1], x0: -.75 });
+      rays(add, 12, .95, p, 650, 330, "30deg");
+      add("ring", .7, .7, "fxGrow", 600, 330, { c: p[1], bw: .05, s2: "1.8" });
+    },
+    // Mythic: a rainbow rises over the cat, with pastel stars.
+    unicorn: function (add, v, c) {
+      ["#ffb8cc", "#fff080", "#9af0c8", "#d0bcff"].forEach(function (col, k) { add("arc", 1.35 - k * .16, 1.35 - k * .16, "fxShow", 950, k * 60, { c: col, bw: .07, y0: -.05 }); });
+      spray(add, "star", 10, .14, .9, c, 750, 150);
+      for (var k = 0; k < 3; k++) add("star", .18, .18, "fxFlash", 450, 300 + k * 110, { c: "#ffffff", x0: rnd(-.6, .6), y0: rnd(-.7, -.2), s2: "1.2" });
+    },
+    // Mythic: molten drops splash up and fall, under a hot glow.
+    magma: function (add) {
+      add("glow", 1.1, 1.1, "fxFlash", 550, 0, { c: "#ff6a00", s2: "1.5", rot: "0deg" });
+      add("ring", .8, .8, "fxGrow", 650, 0, { c: "#ffd24a", bw: .06, s2: "1.6" });
+      toss(add, "dot", 11, .11, ["#ff6a00", "#ffd24a", "#fff0a0"], 850);
+      for (var k = 0; k < 2; k++) add("glow", .45, .45, "fxRise", 900, 150 + k * 100, { c: "#c86aff", x0: k ? .25 : -.25, dx: k ? .15 : -.15, dy: -.75, s2: "1.6" });
+    },
+    // Mythic: rainbow beams fan out and turn, with a chrome glint.
+    prism: function (add, v, c) {
+      var bow = ["#ff6a6a", "#ffb03a", "#fff080", "#6af07a", "#6af0ff", "#6a8aff", "#d06aff"];
+      for (var k = 0; k < 7; k++) add("beam", 1.05, .11, "fxBeam", 800, k * 25, { c: bow[k], a: Math.round(k * 360 / 7) + "deg", spin: "70deg" });
+      add("star", .8, .8, "fxFlash", 500, 0, { c: "#ffffff", s2: "1.5", rot: "45deg" });
+      add("ring", .7, .7, "fxGrow", 650, 80, { c: "#6af0ff", bw: .045, s2: "1.9" });
+      spray(add, "star", 6, .13, .8, c, 650, 180);
+    }
+  };
   /* ---------- sound and music ----------
      Everything is synthesized with Web Audio except the placing pop and the Settings pop, short clips inlined at build time.
      iOS only allows audio after a tap, so the context starts on the first touch. */
